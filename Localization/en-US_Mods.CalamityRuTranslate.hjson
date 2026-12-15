@@ -1,119 +1,115 @@
 Configs: {
     TRuConfig: {
-        DisplayName: Конфигурация
+        DisplayName: Клиентская конфигурация
         
         Headers: {
             Font: Шрифт
             Other: Прочее
-            LocalizationSettings: Локализация модов
+            LocalizationSettings: Переводы Project tRU
         }
         
         NewRussianTerrariaFont: {
             Label: Шрифт JetBrains Mono
-            Tooltip:
-                '''
-                Если вам не нравится новый шрифт, который применяет русификатор
-                и вы хотите играть со своим, вы можете его отключить.
-                '''
+            Tooltip: Заменяет стандартный шрифт игры на JetBrains Mono.
         }
         
         ColoredDamageTypes: {
-            Label: Цветной тип урона
-            Tooltip: Если вам не нравятся цветные типы урона на оружиях, вы можете их отключить.
+            Label: Цветные названия типов урона
+            Tooltip: Выделяет цветом тип урона в описаниях оружия.
         }
         
         ArmorSetBonusPreview: {
-            Label: Предварительный просмотр бонуса комплекта брони
-            Tooltip: Показывает бонус комплекта брони на шлемах при удержании клавиши.
+            Label: Просмотр бонуса комплекта брони
+            Tooltip: Показывает бонус комплекта брони в описании шлема, пока вы удерживаете клавишу автовыбора.
         }
         
         WikithisInfo: {
-            Label: Wikipedia предметов
+            Label: Русская вики Calamity
             Tooltip:
                 '''
-                Для работы требуется мод Wikithis.
-                Позволяет быстро перейти из игры на статью предмета в русской вики.
+                Позволяет открывать статьи русской вики Calamity прямо из игры.
+                Требуется мод Wikithis.
                 '''
         }
         
         RandomDeathText: {
-            Label: Забавные фразы смерти
-            Tooltip: Добавляет несколько новых забавных фраз смерти, когда игрок умирает.
+            Label: Забавные сообщения о смерти
+            Tooltip: Добавляет забавные сообщения на экран смерти.
         }
         
         YharonCover: {
-            Label: Русский кавер для темы Ярона
-            Tooltip: Заменяет оригинальную песню на русский кавер.
+            Label: Русский кавер на тему Ярона
+            Tooltip: Заменяет музыку второй фазы боя с Яроном русским кавером.
         }
         
         StarsAboveStarfarerVoices: {
             Label: Русская озвучка The Stars Above
-            Tooltip: Заменяет оригинальную озвучку на русскую.
+            Tooltip: Включает русскую озвучку в The Stars Above.
         }
         
         SolynVoices: {
-            Label: Русская озвучка Солин из Calamity: Wrath of the Gods
-            Tooltip: Воспроизводит реплики Солин.
+            Label: Русская озвучка Солин
+            Tooltip: Включает русскую озвучку реплик Солин в Calamity: Wrath of the Gods.
         }
         
         CalamityModLocalization: {
             Label: Calamity Mod
-            Tooltip: Выключает перевод Calamity Mod.
+            Tooltip: Включает русский перевод Calamity Mod.
         }
         
         CalamityModMusicLocalization: {
             Label: Calamity Mod Music
-            Tooltip: Выключает перевод Calamity Mod Music.
+            Tooltip: Включает русский перевод Calamity Mod Music.
         }
         
         FargowiltasLocalization: {
             Label: Fargo's Mutant
-            Tooltip: Выключает перевод Fargo's Mutant.
+            Tooltip: Включает русский перевод Fargo's Mutant.
         }
         
         FargowiltasSoulsLocalization: {
             Label: Fargo's Souls
-            Tooltip: Выключает перевод Fargo's Souls.
+            Tooltip: Включает русский перевод Fargo's Souls.
         }
         
         InfernumModeLocalization: {
             Label: Infernum Mode
-            Tooltip: Выключает перевод Infernum Mode.
+            Tooltip: Включает русский перевод Infernum Mode.
         }
         
         ThoriumModLocalization: {
             Label: Thorium Mod
-            Tooltip: Выключает перевод Thorium Mod.
+            Tooltip: Включает русский перевод Thorium Mod.
         }
         
         NoxusBossLocalization: {
             Label: Calamity: Wrath of the Gods
-            Tooltip: Выключает перевод Calamity: Wrath of the Gods.
+            Tooltip: "Включает русский перевод Calamity: Wrath of the Gods."
         }
         
         StarsAboveLocalization: {
             Label: The Stars Above
-            Tooltip: Выключает перевод The Stars Above.
+            Tooltip: Включает русский перевод The Stars Above.
         }
         
         RedemptionLocalization: {
             Label: Mod of Redemption
-            Tooltip: Выключает перевод Mod of Redemption.
+            Tooltip: Включает русский перевод Mod of Redemption.
         }
         
         CatalystLocalization: {
             Label: Catalyst Mod
-            Tooltip: Выключает перевод Catalyst Mod.
+            Tooltip: Включает русский перевод Catalyst Mod.
         }
         
         PathOfTerrariaLocalization: {
-            Label: Path Of Terraria
-            Tooltip: Выключает перевод Path Of Terraria.
+            Label: Path of Terraria
+            Tooltip: Включает русский перевод Path of Terraria.
         }
         
         VanillaLocalization: {
-            Label: Vanilla
-            Tooltip: Выключает новый ванильный перевод.
+            Label: Terraria
+            Tooltip: Включает русский перевод Terraria от Project tRU.
         }
     }
 }

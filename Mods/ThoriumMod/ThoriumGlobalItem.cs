@@ -126,7 +126,7 @@ public class ThoriumGlobalItem : GlobalItem
                 tooltips.ReplaceText("Right click to blow a larger bubble that stuns enemies or replenishes ally breath", "Нажмите ПКМ, чтобы надуть огромный пузырь, который оглушает врагов или восстанавливает запас воздуха союзника");
                 tooltips.ReplaceText("Right click to spit a bouncing globule of blood at the cost of 4 life", "Нажмите ПКМ, чтобы выплюнуть отскакивающую каплю крови за 4 единицы здоровья");
                 tooltips.ReplaceText("Right click to belch a volley of coins", "Нажмите ПКМ, чтобы изрыгнуть залп монет");
-                tooltips.ReplaceText("Right click to harden your carapace, giving you damage reduction and a thorns effect briefly", "Нажмите ПКМ, чтобы укрепить свой панцирь, временно увеличив сопротивление урону и добавив эффект шипов");
+                tooltips.ReplaceText("Right click to harden your carapace, giving you damage reduction and a thorns effect briefly", "Нажмите ПКМ, чтобы укрепить свой панцирь, временно увеличив стойкость к урону и добавив эффект шипов");
                 tooltips.ReplaceText("Right click to drop a large scale timed explosive", "Нажмите ПКМ, чтобы установить большой взрывчатый заряд с таймером");
                 tooltips.ReplaceText("Allows you to use unique abilities while transformed", "Позволяет использовать уникальные способности после превращения");
             });
