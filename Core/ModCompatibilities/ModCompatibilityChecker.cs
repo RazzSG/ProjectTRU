@@ -24,7 +24,7 @@ public class ModCompatibilityChecker : ModSystem
         new("NoxusBoss", new Version(1, 2, 31), TRuConfig.Instance.NoxusBossLocalization),
         new("Redemption", new Version(0, 8, 0, 4501), TRuConfig.Instance.RedemptionLocalization),
         new("StarsAbove", new Version(2, 1, 8, 4), TRuConfig.Instance.StarsAboveLocalization),
-        new("ThoriumMod", new Version(1, 7, 2, 7), TRuConfig.Instance.ThoriumModLocalization),
+        new("ThoriumMod", new Version(1, 7, 3, 0), TRuConfig.Instance.ThoriumModLocalization),
         new("PathOfTerraria", new Version(0, 3, 12), TRuConfig.Instance.PathOfTerrariaLocalization)
     ];
 

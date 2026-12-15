@@ -95,13 +95,8 @@ internal static class TranslationHelper
 
     internal static void WikithisRedirect(string[] ids, string wikiPage, bool isItem = true)
     {
-        foreach (var id in ids)
-        {
-            int type = isItem
-                ? ModContent.Find<ModItem>("CalamityMod", id).Type
-                : ModContent.Find<ModNPC>("CalamityMod", id).Type;
-            ModInstances.Wikithis.Call(isItem ? 1 : 2, type, wikiPage, GameCulture.CultureName.Russian);
-        }
+        foreach (string id in ids)
+            WikithisRedirect(id, wikiPage, isItem);
     }
 
     internal static void WikithisRedirect(string id, string wikiPage, bool isItem = true)

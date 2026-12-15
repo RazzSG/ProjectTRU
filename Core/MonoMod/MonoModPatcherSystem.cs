@@ -40,8 +40,7 @@ public class MonoModPatcherSystem : ModSystem
 
                 if (patcher is ILPatcher { AutoLoad: true } ilPatcher)
                     MonoModHooks.Modify(ilPatcher.ModifiedMethod, ilPatcher.PatchMethod);
-
-                if (patcher is OnPatcher { AutoLoad: true } onPatcher)
+                else if (patcher is OnPatcher { AutoLoad: true } onPatcher)
                     MonoModHooks.Add(onPatcher.ModifiedMethod, onPatcher.Delegate);
             }
             catch (Exception e)

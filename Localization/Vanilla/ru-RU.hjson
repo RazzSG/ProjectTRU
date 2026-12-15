@@ -8421,7 +8421,7 @@
         BloodMoonRising: "{$PaintingArtist.Garner}"
         BloodMoonStarter:
             '''
-            Вызывает кровавую луну
+            Начинает событие «Кровавая луна»
             «Какая кошмарная ночь для проклятия»
             '''
         BloodMummyBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.BloodMummy}"
@@ -9756,7 +9756,7 @@
         Glowstick: Светится в жидкостях
         GnomeBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.Gnome}"
         GoblinArcherBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.GoblinArcher}"
-        GoblinBattleStandard: Вызывает армию гоблинов
+        GoblinBattleStandard: Начинает событие «Армия гоблинов»
         GoblinPeonBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.GoblinPeon}"
         GoblinScoutBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.GoblinScout}"
         GoblinSharkBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.GoblinShark}"
@@ -10842,7 +10842,7 @@
         NailheadBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.Nailhead}"
         NanoBullet: Накладывает дебафф «{$BuffName.Confused}» и отскакивает от блоков
         NaturesGift: Снижает расход маны на 6%
-        NaughtyPresent: Вызывает морозную луну
+        NaughtyPresent: Начинает событие «Морозная луна»
         Nazar: Даёт невосприимчивость к дебаффу «{$BuffName.Cursed}»
         NebulaArcanum: «Создаёт поток астральной энергии, преследующий врагов»
         NebulaBeastBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.NebulaBeast}"
@@ -11141,7 +11141,7 @@
         PirateCorsairBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.PirateCorsair}"
         PirateCrossbowerBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.PirateCrossbower}"
         PirateDeadeyeBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.PirateDeadeye}"
-        PirateMap: Вызывает нашествие пиратов
+        PirateMap: Начинает событие «Нашествие пиратов»
         PirateShipMountItem:
             '''
             Призывает ездовую чёрную метку
@@ -11243,7 +11243,7 @@
         PsychoBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.Psycho}"
         PsychoKnife: Позволяет передвигаться незаметно
         PulseBow: Заряжает стрелы при выстреле
-        PumpkinMoonMedallion: Вызывает тыквенную луну
+        PumpkinMoonMedallion: Начинает событие «Тыквенная луна»
         PumpkinPie:
             '''
             {$CommonItemTooltip.MediumStats}
@@ -11791,7 +11791,7 @@
         SnowFallBlock: Намного круче, чем снежный шар
         SnowFallWall: Намного круче, чем снежный шар
         SnowFlinxBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.SnowFlinx}"
-        SnowGlobe: Призывает морозный легион
+        SnowGlobe: Начинает событие «Морозный легион»
         SnowSolution:
             '''
             Используется «Очистителем»
@@ -11826,7 +11826,7 @@
         SolarMonolith: «Содержит частицу энергии солнечной башни»
         SolarSolenianBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.SolarSolenian}"
         SolarSrollerBanner: "{$CommonItemTooltip.BannerBonus}{$NPCName.SolarSroller}"
-        SolarTablet: Вызывает солнечное затмение
+        SolarTablet: Начинает событие «Солнечное затмение»
         Solidifier: Используется для создания объектов
         SomethingEvilisWatchingYou: "{$PaintingArtist.Moosdijk}"
         SonarPotion: Отображает рыбу, попавшуюся на крючок

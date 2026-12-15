@@ -186,9 +186,9 @@ public class ThoriumGlobalItem : GlobalItem
         {
             ItemHelper.TranslateTooltip(tooltips, "HealerAmount", tooltip =>
             {
-                int healBonus = 10 + 4 * Main.LocalPlayer.GetThoriumPlayer().healBonus;
-                string seconds = LocalizedText.ApplyPluralization("{^0:секунду;секунды;секунд}", healBonus);
-                tooltip.Text = $"Увеличивает урон всех ближайших союзников на 20% на [c/5aff5a:{healBonus}] {seconds}";
+                int duration = DreamMegaphone.BuffTimeBase + DreamMegaphone.BuffTimeBonus * Main.LocalPlayer.GetThoriumPlayer().healBonus;
+                string seconds = LocalizedText.ApplyPluralization("{^0:секунду;секунды;секунд}", duration);
+                tooltip.Text = $"На [c/5aff5a:{duration}] {seconds} увеличивает ваш урон и урон всех ближайших союзников на {DreamMegaphone.BuffDamageBonus}%";
             });
         }
         
@@ -311,7 +311,7 @@ public class ThoriumGlobalItem : GlobalItem
             });
         }
         
-        if (item.type == ModContent.ItemType<MusicPlayerDamageReduction>() || item.type == ModContent.ItemType<TunePlayerDamageReduction>())
+        if (item.type == ModContent.ItemType<MusicPlayerDamageResistance>() || item.type == ModContent.ItemType<TunePlayerDamageResistance>())
         {
             ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
             {

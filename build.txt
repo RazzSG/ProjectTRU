@@ -1,6 +1,6 @@
 displayName = Project tRU
 author = tRU Team
-version = 3.2.1.154
+version = 3.2.1.155
 hideCode = true
 hideResources = true
 translationMod = true
