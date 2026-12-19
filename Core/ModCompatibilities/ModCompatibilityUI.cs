@@ -87,28 +87,18 @@ public class ModCompatibilityUI : UIState
         {
             Main.menuMode = 10;
             Main.gameMenu = true;
-            WorldGen.SaveAndQuit();
+            WorldGen.SaveAndQuit(() => Main.QueueMainThreadAction(ShowModInBrowser));
         });
-        
-        Main.OnPostDraw += WaitForMenuTransitionThenOpenBrowser;
     }
-    
-    private void WaitForMenuTransitionThenOpenBrowser(GameTime gameTime)
-    {
-        if (Main.menuMode == 10)
-            return;
-        
-        Main.OnPostDraw -= WaitForMenuTransitionThenOpenBrowser;
 
-        Main.RunOnMainThread(() =>
-        {
-            Main.menuMode = 10007;
-            
-            Assembly tmlAssembly = typeof(ModLoader).Assembly;
-            object modBrowserInstance = tmlAssembly.GetType("Terraria.ModLoader.UI.Interface").GetMemberValue<object>("modBrowser");
-            object filterTextBoxInstance = modBrowserInstance?.GetMemberValue<object>("FilterTextBox");
-            filterTextBoxInstance?.SetMemberValue("Text", "");
-            filterTextBoxInstance?.SetMemberValue("Text", ModToUpdate);
-        });
+    private void ShowModInBrowser()
+    {
+        Main.menuMode = 10007;
+
+        Assembly tmlAssembly = typeof(ModLoader).Assembly;
+        object modBrowserInstance = tmlAssembly.GetType("Terraria.ModLoader.UI.Interface").GetMemberValue<object>("modBrowser");
+        object filterTextBoxInstance = modBrowserInstance?.GetMemberValue<object>("FilterTextBox");
+        filterTextBoxInstance?.SetMemberValue("Text", "");
+        filterTextBoxInstance?.SetMemberValue("Text", ModToUpdate);
     }
 }

@@ -6,7 +6,7 @@ public partial class StarsAboveSystem
 {
     public void StellarNovasStats()
     {
-        if (StarsAbovePlayer.novaUIActive)
+        if (StarsAbovePlayer.novaUIActive && StarsAbovePlayer.chosenStellarNova != 0)
         {   
             string baseStatsFormat = "{0}: {1}\nБазовый расход энергии: {2}";
             string modStatsFormat = "\n\n{0}: {1}\nШанс крит. удара: {2}%\n{3}: {4}\nДлительность эффекта: {5}с\n{6}";

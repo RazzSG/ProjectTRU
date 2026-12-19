@@ -17,6 +17,7 @@ public class LineSelectTooltipProcessor : ModSystem
     
     public override void OnLocalizationsLoaded()
     {
+        ItemTooltip.RemoveGlobalProcessor(ProcessTooltipReferences);
         ItemTooltip.AddGlobalProcessor(ProcessTooltipReferences);
     }
 

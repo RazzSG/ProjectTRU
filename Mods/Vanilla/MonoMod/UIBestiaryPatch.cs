@@ -37,6 +37,24 @@ public class UIBestiaryPatch : ILoadable
         IL_UIBestiaryEntryInfoPage.ctor -= UIBestiaryEntryInfoPage;
         IL_UIBestiaryNPCEntryPortrait.ctor -= UIBestiaryNPCEntryPortrait;
         IL_NPCPortraitInfoElement.ProvideUIElement -= NPCPortraitInfoElementOnProvideUIElement;
+
+        // История интерфейса Terraria может хранить закрытую страницу бестиария.
+        if (Main.BestiaryUI != null)
+            UnsubscribeStats(Main.BestiaryUI);
+
+        void UnsubscribeStats(UIElement element)
+        {
+            if (element is UIImage)
+            {
+                element.OnUpdate -= ShowStats_Attack;
+                element.OnUpdate -= ShowStats_Defense;
+                element.OnUpdate -= ShowStats_Life;
+                element.OnUpdate -= ShowStats_Knockback;
+            }
+
+            foreach (UIElement child in element.Children)
+                UnsubscribeStats(child);
+        }
     }
     
     private void NPCPortraitInfoElementOnProvideUIElement(ILContext il)

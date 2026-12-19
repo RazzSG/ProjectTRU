@@ -10,6 +10,7 @@ using StarsAbove;
 using StarsAbove.Systems;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 using Terraria.UI;
@@ -41,7 +42,31 @@ public partial class StarsAboveSystem : ModSystem
     
     public override void PostSetupContent()
     {
+        if (Main.dedServ)
+            return;
+
         DrawPatch.CacheTextures(ModInstances.StarsAbove, "Assets/Sprites/StarsAbove");
+        StarsAboveUI ui = ModContent.GetInstance<StarsAboveUI>();
+        if (ui.GetMemberValue<UIState>("StellarNovaUI") is UIState stellarNova)
+            SetupStellarNovaUI(stellarNova);
+        
+        UIElement tsukiyomi = ui.GetMemberValue<UIState>("CutsceneUI")?.GetMemberValue<UIElement>("_tsukiCutsceneVideo");
+        tsukiyomi?.GetType().FindProperty("StartSound")?.SetValue(tsukiyomi, null);
+    }
+
+    private static void SetupStellarNovaUI(UIState ui)
+    {
+        ui.GetMemberValue<UIElement>("area").Height.Set(730f, 0f);
+        ui.GetMemberValue<UIText>("abilityDescription").Top.Set(375f, 0f);
+        ui.GetMemberValue<UIText>("baseStats").SetText(string.Empty, 0.625f, false);
+        ui.GetMemberValue<UIText>("modStats").SetText(string.Empty, 0.625f, false);
+        ui.GetMemberValue<UIText>("setBonusInfo").MarginTop = 3f;
+        
+        foreach (FieldInfo field in ui.GetType().GetFields(ReflectionHelper.UniversalFlags))
+        {
+            if (field.FieldType == typeof(UIImageButton) && field.GetValue(ui) is UIImageButton button && button.Left.Pixels == 864f)
+                button.Left.Set(908f, 0f);
+        }
     }
 
     public override void PreUpdatePlayers()
@@ -101,7 +126,7 @@ public partial class StarsAboveSystem : ModSystem
                     "Yojimbo's Introduction (Eridani)" => "Знакомство с Йодзимбо (Эридани)",
                     "Yojimbo: About the galaxy..." => "Йодзимбо: О галактике...",
                     "Yojimbo: About the Empire..." => "Йодзимбо: Об империи...",
-                    "Yojimbo: About the Ardor..." => "Йодзимбо: О Коллапсе...",
+                    "Yojimbo: About the Ardor..." => "Йодзимбо: Об Ардоре...",
                     "Garridine's Introduction (Asphodene)" => "Знакомство с Гарридиной (Асфодена)",
                     "Garridine's Introduction (Eridani)" => "Знакомство с Гарридиной (Эридани)",
                     _ => archiveListing.Name

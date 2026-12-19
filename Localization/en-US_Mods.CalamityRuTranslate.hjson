@@ -84,7 +84,7 @@ Configs: {
         
         NoxusBossLocalization: {
             Label: Calamity: Wrath of the Gods
-            Tooltip: "Включает русский перевод Calamity: Wrath of the Gods."
+            Tooltip: Включает русский перевод Calamity: Wrath of the Gods.
         }
         
         StarsAboveLocalization: {

@@ -58,6 +58,7 @@ public class AddNewMessagePatch : ILoadable
             // StarsAbove
             "The expanse around you begins to contract..." => "Окружающее пространство начинает сжиматься...",
             "The Stellar Array reaches new heights!" => "Звёздный ряд достигает новых высот!",
+            "no target" => "Цель не найдена",
             
             // Boss Checklist
             "Истинный глаз Ктулху вырвался из головы Лунный лорд!" => "Истинный глаз Ктулху вырвался из головы Лунного лорда!",

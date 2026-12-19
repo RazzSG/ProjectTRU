@@ -17,6 +17,7 @@ public class DynamicArgumentProcessor : ModSystem
     
     public override void OnLocalizationsLoaded()
     {
+        ItemTooltip.RemoveGlobalProcessor(ProcessArguments);
         ItemTooltip.AddGlobalProcessor(ProcessArguments);
     }
 

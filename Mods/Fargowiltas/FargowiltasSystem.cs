@@ -1,7 +1,8 @@
 ﻿using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
-using Fargowiltas.UI;
+using Fargowiltas.Content.UI;
+using Fargowiltas.Content.UI.StatSheet;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -16,10 +17,9 @@ public class FargowiltasSystem : ModSystem
 
     public override void PostAddRecipes()
     {
-        StatSheetUI statSheet = global::Fargowiltas.Fargowiltas.UserInterfaceManager.StatSheet;
-        const float backWidth = 840f;
-        
-        statSheet.BackPanel.Width.Set(backWidth, 0f);
-        statSheet.InnerPanel.Width.Set(backWidth - 12f, 0f);
+        StatSheetUI statSheetUI = FargoUIManager.Get<StatSheetUI>();
+        statSheetUI.BackWidth = 780;
+        statSheetUI.BackPanel.Width.Set(statSheetUI.BackWidth, 0f);
+        statSheetUI.InnerPanel.Width.Set(statSheetUI.BackWidth - 12f, 0f);
     }
 }

@@ -32,38 +32,11 @@ public class UIWorldCreationPatch : ILoadable
         orig.Invoke(self);
 
         UIElement root = self.Children.FirstOrDefault();
-        if (root == null || root.Width.Pixels != 500f)
+        if (root == null || root.Width.Pixels != 500f || root.Width.Percent != 0f)
             return;
-        
-        const float extraWidth = 120f;
+
         root.Width = StyleDimension.FromPixels(620f);
-        
-        foreach (UIElement element in Descendants(self))
-        {
-            string typeName = element.GetType().FullName;
-
-            if (typeName == "FargoSeeds.UI.WorldGenMenu.UIWorldGenTab")
-            {
-                element.Left.Set(element.Left.Pixels + extraWidth / 2f, element.Left.Percent);
-            }
-            else if (typeName is "FargoSeeds.UI.WorldGenMenu.UIWorldGenToggle" or "FargoSeeds.UI.WorldGenMenu.UIWorldGenSlider")
-            {
-                element.Width.Set(element.Width.Pixels + extraWidth / 2f, element.Width.Percent);
-            }
-        }
-
         self.Recalculate();
-    }
-
-    private static IEnumerable<UIElement> Descendants(UIElement parent)
-    {
-        foreach (UIElement child in parent.Children)
-        {
-            yield return child;
-
-            foreach (UIElement descendant in Descendants(child))
-                yield return descendant;
-        }
     }
 
     private static void UIWorldCreationOnAddDescriptionPanel(On_UIWorldCreation.orig_AddDescriptionPanel orig, UIWorldCreation self, UIElement container, float accumulatedHeight, string tagGroup)

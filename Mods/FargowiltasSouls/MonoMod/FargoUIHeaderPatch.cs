@@ -3,7 +3,7 @@ using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
 using CalamityRuTranslate.Core.MonoMod;
-using FargowiltasSouls.Content.UI.Elements;
+using Fargowiltas.Content.UI;
 using MonoMod.Cil;
 
 namespace CalamityRuTranslate.Mods.FargowiltasSouls.MonoMod;

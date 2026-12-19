@@ -1,9 +1,12 @@
 ﻿using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
+using Fargowiltas.Content.UI;
 using FargowiltasSouls.Content.UI;
+using FargowiltasSouls.Content.UI.SoulToggler;
 using Terraria;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace CalamityRuTranslate.Mods.FargowiltasSouls;
 
@@ -17,12 +20,10 @@ public class FargowiltasSoulsSystem : ModSystem
     public override void PostAddRecipes()
     {
         const float backWidth = 540f;
-        SoulToggler soulToggler = FargoUIManager.Get<SoulToggler>();
-        soulToggler.BackPanel.Width.Set(backWidth, 0f);
-        soulToggler.InnerPanel.Width.Set(backWidth - 12f, 0f);
-        soulToggler.Scrollbar.Left.Set(soulToggler.InnerPanel.Width.Pixels - soulToggler.Scrollbar.Width.Pixels - 18f, 0f);
-        soulToggler.PresetPanel.Width.Set(backWidth - 10f, 0f);
-        soulToggler.ToggleList.Width.Set(soulToggler.InnerPanel.Width.Pixels - soulToggler.InnerPanel.PaddingLeft * 2f - soulToggler.Scrollbar.Width.Pixels, 0f);
+        SoulTogglerUI soulToggler = FargoUIManager.Get<SoulTogglerUI>();
+        soulToggler.GetMemberValue<UIElement>("BackPanel").Width.Set(backWidth, 0f);
+        soulToggler.GetMemberValue<UIElement>("InnerPanel").Width.Set(backWidth - 12f, 0f);
+        soulToggler.GetMemberValue<UIElement>("PresetPanel").Width.Set(backWidth - 20f, 0f);
         FargoUIManager.Get<DifficultySelectionMenu>().BackPanel.Width.Set(200f, 0f);
     }
 }

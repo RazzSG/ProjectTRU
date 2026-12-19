@@ -271,4 +271,31 @@ public class StarsAboveSoundRegistry
     public static readonly SoundStyle EridaniMenu4 = new($"{BASEPATH}/OtherVoiceLines/EridaniMenu4");
     public static readonly SoundStyle EridaniMenu5 = new($"{BASEPATH}/OtherVoiceLines/EridaniMenu5");
     public static readonly SoundStyle EridaniMenuCombat0 = new($"{BASEPATH}/OtherVoiceLines/EridaniMenuCombat0");
+    
+    public static readonly SoundStyle GoddessOfMemory_AReverieForAllWeHaveLost = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/AReverieForAllWeHaveLost", 2);
+    public static readonly SoundStyle GoddessOfMemory_Attack = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/Attack", 4);
+    public static readonly SoundStyle GoddessOfMemory_BaskInWarmth = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/BaskInWarmth");
+    public static readonly SoundStyle GoddessOfMemory_Beginnings = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/Beginnings");
+    public static readonly SoundStyle GoddessOfMemory_BeSilent = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/BeSilent", 2);
+    public static readonly SoundStyle GoddessOfMemory_FateItself = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/FateItself", 2);
+    public static readonly SoundStyle GoddessOfMemory_FierceGrunt = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/FierceGrunt1");
+    public static readonly SoundStyle GoddessOfMemory_ForVictoryIRenderUpMyAll = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/ForVictoryIRenderUpMyAll");
+    public static readonly SoundStyle GoddessOfMemory_GoddessOfMemoryDeathQuote = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/GoddessOfMemoryDeathQuote");
+    public static readonly SoundStyle GoddessOfMemory_HeavyAttack3 = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/HeavyAttack3");
+    public static readonly SoundStyle GoddessOfMemory_HopeGrantMeStrength = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/HopeGrantMeStrength");
+    public static readonly SoundStyle GoddessOfMemory_IHaveNoRegrets = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/IHaveNoRegrets");
+    public static readonly SoundStyle GoddessOfMemory_IWillRememberYou = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/IWillRememberYou", 2);
+    public static readonly SoundStyle GoddessOfMemory_LongJourney = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/LongJourney");
+    public static readonly SoundStyle GoddessOfMemory_LookToTheHeavens = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/LookToTheHeavens", 2);
+    public static readonly SoundStyle GoddessOfMemory_MayTheStarsAboveBeMyWitness = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/MayTheStarsAboveBeMyWitness");
+    public static readonly SoundStyle GoddessOfMemory_MemoryWroughtByMyHand = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/MemoryWroughtByMyHand");
+    public static readonly SoundStyle GoddessOfMemory_PowerFromBeyond = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/PowerFromBeyond");
+    public static readonly SoundStyle GoddessOfMemory_TheseMemoriesAreMineToCommand = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/TheseMemoriesAreMineToCommand");
+    public static readonly SoundStyle GoddessOfMemory_SeeToYourEnd = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/SeeToYourEnd");
+    public static readonly SoundStyle GoddessOfMemory_SoItHasComeToThis = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/SoItHasComeToThis");
+    public static readonly SoundStyle GoddessOfMemory_StrongAttack = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/StrongAttack", 2);
+    public static readonly SoundStyle GoddessOfMemory_StruggleAllYoudLike = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/StruggleAllYoudLike", 2);
+    public static readonly SoundStyle GoddessOfMemory_TheBitterCold = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/TheBitterCold");
+    public static readonly SoundStyle GoddessOfMemory_VeryWell = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/VeryWell");
+    public static readonly SoundStyle GoddessOfMemory_WontLetYouStopMe = new($"{BASEPATH}/VoiceLines/GoddessOfMemory/WontLetYouStopMe", 2);
 }
