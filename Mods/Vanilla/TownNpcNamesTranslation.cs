@@ -62,6 +62,7 @@ public class TownNpcNamesTranslation : GlobalNPC
             {"Cybil", "Сибил"},
             {"Ruth", "Рут"},
             {"Kanna", "Канна"},
+            {"Elliada", "Эллиада"},
         },
         [NPCID.GoblinTinkerer] = new Dictionary<string, string>
         {
@@ -177,7 +178,6 @@ public class TownNpcNamesTranslation : GlobalNPC
         {
             {"Sans Undertale", "Санс Андертейлов"},
             {"Papyrus Undertale", "Папирус Андертейлов"},
-            {"Gaster Undertale", "Гастер Андертейлов"},
             {"Mr. Bones", "Мистер Бонс"},
             {"Freakbob", "Фрикбоб"},
             {"Bone Cold Steve Austin", "Ледяная Кость Стив Остин"},
@@ -218,7 +218,6 @@ public class TownNpcNamesTranslation : GlobalNPC
         {
             {"Emmett", "Эммет"},
             {"Bagman", "Бэгмен"},
-            {"Casino King Gray", "Казино Кинг Грей"},
             {"Old Man Scrooge", "Старик Скрудж"},
             {"Jerry Atric", "Джерри Атрик"},
             {"22 Platinum Coin Guy", "Парень с 22 платиновыми монетами"},
@@ -306,7 +305,7 @@ public class TownNpcNamesTranslation : GlobalNPC
             {"Katsafaros", "Катсафарос"},
             {"Bear", "Миша"},
             {"Storm", "Шторм"},
-            {"Hognar the Wicked", "Хогнар Нечестивый"},
+            {"Hognar", "Хогнар"},
             {"Felix", "Феликс"},
             {"Tardo", "Тардо"},
             {"Lucerne", "Люцерн"},
@@ -338,6 +337,7 @@ public class TownNpcNamesTranslation : GlobalNPC
             {"Poco", "Поко"},
             {"Puffer", "Пуффер"},
             {"W53 Nuclear Bomb", "Ядерная бомба W53"},
+            {"windy", "Винди"},
         },
         [NPCID.TownSlimeBlue] = new Dictionary<string, string>
         {
@@ -350,10 +350,7 @@ public class TownNpcNamesTranslation : GlobalNPC
         },
     };
     
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.townNPC || entity.type == NPCID.SkeletonMerchant;
-    }
+    public override bool AppliesToEntity(NPC entity, bool lateInstantiation) => _townNpcNames.ContainsKey(entity.type);
     
     public override bool IsLoadingEnabled(Mod mod)
     {

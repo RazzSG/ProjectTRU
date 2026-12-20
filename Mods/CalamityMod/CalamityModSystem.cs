@@ -33,9 +33,6 @@ public class CalamityModSystem : ModSystem
 
     public override void OnLocalizationsLoaded()
     {
-        if (!TranslationHelper.IsRussianLanguage)
-            return;
-
         TryGetDialogue tryGetDialogue = ModInstances.Calamity.Code.GetType("CalamityMod.Dialogues.DialogueLoader")?.GetMethod(nameof(TryGetDialogue))?.CreateDelegate<TryGetDialogue>();
         if (tryGetDialogue == null)
             return;

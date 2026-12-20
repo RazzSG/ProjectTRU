@@ -19,7 +19,7 @@ public class ModCompatibilityChecker : ModSystem
         new("CalamityMod", new Version(2, 2, 4), TRuConfig.Instance.CalamityModLocalization),
         new("CatalystMod", new Version(1, 1, 8), TRuConfig.Instance.CatalystLocalization),
         new("Fargowiltas", new Version(3, 4, 0, 1), TRuConfig.Instance.FargowiltasLocalization),
-        new("FargowiltasSouls", new Version(2, 0, 0, 2), TRuConfig.Instance.FargowiltasSoulsLocalization),
+        new("FargowiltasSouls", new Version(2, 0, 0, 3), TRuConfig.Instance.FargowiltasSoulsLocalization),
         new("InfernumMode", new Version(2, 0, 1, 34), TRuConfig.Instance.InfernumModeLocalization),
         new("NoxusBoss", new Version(1, 2, 31), TRuConfig.Instance.NoxusBossLocalization),
         new("Redemption", new Version(0, 8, 0, 5010), TRuConfig.Instance.RedemptionLocalization),

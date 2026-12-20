@@ -7,25 +7,32 @@ namespace CalamityRuTranslate.Mods.Vanilla.MonoMod;
 
 public class UIManageControlsPatch : ILoadable
 {
-    private UIElement OuterContainer => Main.ManageControlsMenu.GetMemberValue<UIElement>("_outerContainer");
+    private UIElement _container;
+    private (StyleDimension Width, StyleDimension MaxWidth) _originalSize;
 
-    public bool IsLoadingEnabled(Mod mod)
-    {
-        return TranslationHelper.IsRussianLanguage && !Main.dedServ;
-    }
-    
+    public bool IsLoadingEnabled(Mod mod) => TranslationHelper.IsRussianLanguage && !Main.dedServ;
+
     public void Load(Mod mod)
     {
-        // Исправляет баг с двойным UI
-        Main.ManageControlsMenu.RemoveAllChildren();
-        Main.ManageControlsMenu.Initialize();
-        OuterContainer?.Width.Set(700f, 0.8f);
-        OuterContainer?.MaxWidth.Set(700f, 0f);
+        Main.ManageControlsMenu.OnDraw += ExpandMenu;
     }
 
     public void Unload()
     {
-        OuterContainer?.Width.Set(600f, 0.8f);
-        OuterContainer?.MaxWidth.Set(600f, 0f);
+        Main.ManageControlsMenu.OnDraw -= ExpandMenu;
+        if (_container != null)
+            (_container.Width, _container.MaxWidth) = _originalSize;
+    }
+
+    private void ExpandMenu(UIElement menu)
+    {
+        menu.OnDraw -= ExpandMenu;
+        _container = menu.GetMemberValue<UIElement>("_outerContainer");
+        if (_container == null)
+            return;
+
+        _originalSize = (_container.Width, _container.MaxWidth);
+        _container.Width = _container.MaxWidth = StyleDimension.FromPixels(800f);
+        _container.Recalculate();
     }
 }

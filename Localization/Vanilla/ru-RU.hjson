@@ -14709,7 +14709,7 @@
         BlueWires: Синие провода
         DarknessDanger: Какая непроглядная тьма... вы чувствуете опасность...
         DarknessSafe: Опасность тьмы миновала.
-        DroppedCoins: Вы потеряли {0}
+        DroppedCoins: Потеряно: {0}
         EnemiesDefeatedAnnouncement: "{1} повержен(а) {0} раз(а)!"
         EnemiesDefeatedByAnnouncement: "{2} повержен(а) игроком {0} {1} раз(а)!"
         FinalWave: Последняя волна

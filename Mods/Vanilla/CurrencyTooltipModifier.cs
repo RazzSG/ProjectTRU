@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using CalamityRuTranslate.Common.Utilities;
+using CalamityRuTranslate.Core.Config;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -9,42 +10,35 @@ namespace CalamityRuTranslate.Mods.Vanilla;
 
 public class CurrencyTooltipModifier : GlobalItem
 {
-    private static readonly Regex CurrencyRegex = new(@"(\d+)\s*(платин\.|зол\.|сереб\.|медн\.)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    
-    public override bool IsLoadingEnabled(Mod mod)
-    {
-        return TranslationHelper.IsRussianLanguage;
-    }
+    private static readonly Regex CurrencyRegex = new(@"([0-9]+)\s*(\p{L}+\.)", RegexOptions.Compiled);
+
+    public override bool IsLoadingEnabled(Mod mod) => TranslationHelper.IsRussianLanguage && TRuConfig.Instance.VanillaLocalization;
 
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "Price", tooltip =>
+        ItemHelper.TranslateTooltip(tooltips, static line => line.Name == "Price", tooltip =>
         {
             int lastValue = 0;
-            
-            string newText = CurrencyRegex.Replace(tooltip.Text, m =>
+            string price = CurrencyRegex.Replace(tooltip.Text, match =>
             {
-                int value = int.Parse(m.Groups[1].Value);
-                string suffix = m.Groups[2].Value.ToLower();
-                lastValue = value;
-
-                string pattern = suffix switch
+                string key = match.Groups[2].Value.ToLowerInvariant() switch
                 {
-                    "платин." => "{^0:платиновая;платиновые;платиновых}",
-                    "зол." => "{^0:золотая;золотые;золотых}",
-                    "сереб." => "{^0:серебряная;серебряные;серебряных}",
-                    "медн." => "{^0:медная;медные;медных}",
-                    _ => suffix
+                    "платин." => "Currency.Platinum",
+                    "зол." => "Currency.Gold",
+                    "сереб." => "Currency.Silver",
+                    "медн." => "Currency.Copper",
+                    _ => null
                 };
 
-                return $"{value} {LocalizedText.ApplyPluralization(pattern, value)}";
+                if (key == null || !int.TryParse(match.Groups[1].ValueSpan, out int value))
+                    return match.Value;
+
+                lastValue = value;
+                return Language.GetTextValue(key, value).TrimEnd();
             });
-            
+
             if (lastValue > 0)
-            {
-                string coinSuffix = LocalizedText.ApplyPluralization("{^0:монета;монеты;монет}", lastValue);
-                tooltip.Text = newText.TrimEnd('.') + coinSuffix;
-            }
+                tooltip.Text = price.TrimEnd() + LocalizedText.ApplyPluralization(" {^0:монета;монеты;монет}", lastValue);
         });
     }
 }

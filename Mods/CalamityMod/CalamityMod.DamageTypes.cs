@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using CalamityMod;
 using CalamityRuTranslate.Common.Utilities;
-using CalamityRuTranslate.Core.Config;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
@@ -10,36 +9,18 @@ namespace CalamityRuTranslate.Mods.CalamityMod;
 
 public partial class CalamityModGlobalItem
 {
-    public void ModifyDamageTypes(Item item, List<TooltipLine> tooltips)
+    private static void ModifyDamageTypes(Item item, List<TooltipLine> tooltips)
     {
-        ItemHelper.TranslateTooltip(tooltips, "Damage", tooltip =>
+        ItemHelper.TranslateTooltip(tooltips, x => x.Mod == "Terraria" && x.Name == "Damage", tooltip =>
         {
             if (item.CountsAsClass<RogueDamageClass>())
-            {
-                if (TRuConfig.Instance.ColoredDamageTypes)
-                    tooltip.OverrideColor = new Color(255, 184, 108);
-            }
+                tooltip.OverrideColor = new Color(255, 184, 108);
 
             if (item.CountsAsClass<TrueMeleeDamageClass>() || item.CountsAsClass<TrueMeleeNoSpeedDamageClass>())
-            {
-                if (TRuConfig.Instance.ColoredDamageTypes)
-                    tooltip.OverrideColor = new Color(255, 85, 85);
-            }
-            
-            if (item.CountsAsClass<MeleeRangedHybridDamageClass>())
-            {
-                if (TRuConfig.Instance.ColoredDamageTypes)
-                {
-                    string[] parts = tooltip.Text.Split('/');
-                    if (parts.Length == 2)
-                    {
-                        string meleeColor = "FF5555";
-                        string rangedColor = "50FA7B";
-                        
-                        tooltip.Text = $"[c/{meleeColor}:{parts[0]}]/[c/{rangedColor}:{parts[1]}]";
-                    }
-                }
-            }
+                tooltip.OverrideColor = new Color(255, 85, 85);
+
+            if (item.CountsAsClass<MeleeRangedHybridDamageClass>() && tooltip.Text.Split('/') is [string melee, string ranged])
+                tooltip.Text = $"[c/FF5555:{melee}]/[c/50FA7B:{ranged}]";
         });
     }
 }

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using CalamityMod.Items;
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Armor.GemTech;
 using CalamityMod.Items.SummonItems;
@@ -17,66 +16,52 @@ public partial class CalamityModGlobalItem : GlobalItem
     {
         return ModInstances.Calamity != null && TRuConfig.Instance.CalamityModLocalization && TranslationHelper.IsRussianLanguage;
     }
-    
+
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
-        ModifyDamageTypes(item, tooltips);
-        
-        if (item.type == ModContent.ItemType<SandstormsCore>())
+        if (TRuConfig.Instance.ColoredDamageTypes)
+            ModifyDamageTypes(item, tooltips);
+
+        if (item.ModItem is SandstormsCore)
         {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
-            {
-                tooltips.ReplaceText("Пустыня", "пустыне");
-                tooltips.ReplaceText("Астральная пустыня", "астральной пустыне");
-            });
+            tooltips.ReplaceText("Пустыня", "пустыне");
+            tooltips.ReplaceText("Астральная пустыня", "астральной пустыне");
         }
-        
-        CalamityGlobalItem calamityGlobalItem = item.GetGlobalItem<CalamityGlobalItem>();
-        
-        if (calamityGlobalItem.donorItem)
+
+        if (item.ModItem is ScionsCurio)
+            tooltips.ReplaceText(" DPS", " ед. урона в секунду");
+
+        if (item.ModItem is GemTechHeadgear or GemTechBodyArmor or GemTechSchynbaulds)
         {
-            if (item.type == ModContent.ItemType<GemTechHeadgear>() ||
-                item.type == ModContent.ItemType<GemTechBodyArmor>() ||
-                item.type == ModContent.ItemType<GemTechSchynbaulds>())
+            TooltipLine donorLine = tooltips.Find(x => x.Name == "CalamityMod:DonorItem");
+            if (donorLine != null)
             {
-                int donorIndex = tooltips.FindIndex(x => x.Name == "CalamityMod:DonorItem");
-                
-                if (donorIndex != -1)
-                {
-                    TooltipLine donorLine = tooltips[donorIndex];
-                    tooltips.RemoveAt(donorIndex);
-                    
-                    int lastSetBonusIndex = tooltips.FindLastIndex(x => x.Name.Contains("SetBonus") || x.Name == "CalamityMod:HoldShiftExtensionIndicator");
-                    
-                    if (lastSetBonusIndex != -1)
-                        tooltips.Insert(++lastSetBonusIndex, donorLine);
-                    else
-                        tooltips.Add(donorLine);
-                }
+                tooltips.Remove(donorLine);
+                int lastSetBonusIndex = tooltips.FindLastIndex(x => x.Name.Contains("SetBonus") || x.Name == "CalamityMod:HoldShiftExtensionIndicator");
+                tooltips.Insert(lastSetBonusIndex == -1 ? tooltips.Count : lastSetBonusIndex + 1, donorLine);
             }
         }
-        
-        if (item.type == ModContent.ItemType<ScionsCurio>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip4", _ =>
-            {
-                tooltips.ReplaceText("DPS", "ед. урона в секунду");
-            });
-        }
-        
-        int kbIndex = tooltips.FindIndex(x => x.FullName == "Terraria/Knockback");
-        string[] tagsToMove = ["CalamityMod:FlatSummonTag", "CalamityMod:MultiplicativeSummonTag", "CalamityMod:CritSummonTag"];
 
         if (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed)
         {
-            foreach (string tagName in tagsToMove)
+            TooltipLine previousLine = tooltips.Find(x => x.Mod == "Terraria" && x.Name == "Knockback");
+            if (previousLine != null)
             {
-                int currentIndex = tooltips.FindIndex(x => x.Name == tagName);
-                if (currentIndex != -1)
+                TooltipLine[] tags =
+                [
+                    tooltips.Find(x => x.Name == "CalamityMod:FlatSummonTag"),
+                    tooltips.Find(x => x.Name == "CalamityMod:MultiplicativeSummonTag"),
+                    tooltips.Find(x => x.Name == "CalamityMod:CritSummonTag")
+                ];
+
+                foreach (TooltipLine tag in tags)
                 {
-                    TooltipLine line = tooltips[currentIndex];
-                    tooltips.RemoveAt(currentIndex);
-                    tooltips.Insert(++kbIndex, line);
+                    if (tag == null)
+                        continue;
+
+                    tooltips.Remove(tag);
+                    tooltips.Insert(tooltips.IndexOf(previousLine) + 1, tag);
+                    previousLine = tag;
                 }
             }
         }

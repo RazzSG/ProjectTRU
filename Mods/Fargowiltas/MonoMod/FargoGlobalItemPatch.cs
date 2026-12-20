@@ -5,6 +5,8 @@ using CalamityRuTranslate.Core.Config;
 using CalamityRuTranslate.Core.MonoMod;
 using Fargowiltas.Content.Items;
 using MonoMod.Cil;
+using Terraria;
+using Terraria.ID;
 
 namespace CalamityRuTranslate.Mods.Fargowiltas.MonoMod;
 
@@ -16,6 +18,8 @@ public class FargoGlobalItemPatch : ILPatcher
 
     public override ILContext.Manipulator PatchMethod { get; } = il =>
     {
-        TranslationHelper.ModifyIL(il, "Skeleton Merchant", "Скелет-торговец");
+        ILCursor cursor = new ILCursor(il);
+        cursor.GotoNext(MoveType.After, i => i.MatchLdstr("Skeleton Merchant"));
+        cursor.EmitDelegate((string _) => Lang.GetNPCNameValue(NPCID.SkeletonMerchant));
     };
 }
