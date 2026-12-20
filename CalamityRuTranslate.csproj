@@ -27,7 +27,7 @@
       <HintPath>..\ModAssemblies\PathOfTerraria_v0.3.9.dll</HintPath>
     </Reference>
     <Reference Include="Redemption">
-      <HintPath>..\ModAssemblies\Redemption_v0.8.0.4500.dll</HintPath>
+      <HintPath>..\ModAssemblies\Redemption_v0.8.0.5000.dll</HintPath>
     </Reference>
     <Reference Include="SpiritMod">
       <HintPath>..\ModAssemblies\SpiritMod_v1.5.0.38.dll</HintPath>

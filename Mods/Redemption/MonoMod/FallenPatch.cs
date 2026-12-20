@@ -20,3 +20,16 @@ public class FallenPatch : ILPatcher
         TranslationHelper.ModifyIL(il, "Happins", "Хэппинс");
     };
 }
+
+public class FallenPortraitPatch : ILPatcher
+{
+    public override bool AutoLoad => ModInstances.Redemption != null && TRuConfig.Instance.RedemptionLocalization && TranslationHelper.IsRussianLanguage;
+
+    public override MethodInfo ModifiedMethod => typeof(Fallen).FindMethod(nameof(Fallen.HasPortrait));
+
+    public override ILContext.Manipulator PatchMethod { get; } = il =>
+    {
+        TranslationHelper.ModifyIL(il, "Tenvon", "Тенвон");
+        TranslationHelper.ModifyIL(il, "Happins", "Хэппинс");
+    };
+}

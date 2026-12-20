@@ -1,4 +1,6 @@
-﻿using CalamityRuTranslate.Common.Utilities;
+﻿using System;
+using System.Globalization;
+using CalamityRuTranslate.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Terraria.GameContent.UI.Chat;
 using Terraria.ModLoader;
@@ -92,14 +94,14 @@ public class AddNewMessagePatch : ILoadable
             "Rain clouds cover the sky." => "Дождевые тучи затягивают небо.",
             
             // Redemption
-            "A sleeping stone appears..." => "Появляются дремлющие валуны...",
-            "A Shadesoul Gateway has been opened..." => "Врата пустой души распахнулись...",
-            "A Shadesoul Gateway has been closed..." => "Врата пустой души закрылись...",
-            "A Shadesoul Gateway has faded by itself..." => "Врата пустой души исчезли сами собой...",
-            "The fowl legion charges in!" => "Кудах-легион идёт в наступление!",
-            
+            "A sleeping stone appears..." => "Появляется дремлющий валун...",
+            "Nebuleus is nowhere to be found..." => "Небулеус нигде нет...",
+
             // Path Of Terraria
             "Something tells me I shouldn't break this yet." => "Что-то подсказывает мне, что это пока не стоит разрушать.",
+
+            // Универсальный перевод часов для всех модов в 24-часовой формат
+            _ when DateTime.TryParseExact(text, "'Time: 'h:mm tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime time) => $"Время: {time:H:mm}",
             _ => text
         };
 

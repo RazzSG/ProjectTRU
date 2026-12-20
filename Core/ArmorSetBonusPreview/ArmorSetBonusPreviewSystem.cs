@@ -924,9 +924,9 @@ public class ArmorSetBonusPreviewSystem : ModSystem
 
             if (ModInstances.Redemption != null)
             {
-                bonus += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.SolarCelestial",
-                    Language.GetTextValue("Mods.Redemption.Items.Celestial.DisplayName"),
-                    Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"))}";
+                bonus += Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.SolarCelestial",
+                    Language.GetTextValue("Mods.Redemption.Items.Cosmic.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"));
             }
             
             return bonus;
@@ -2112,18 +2112,32 @@ public class ArmorSetBonusPreviewSystem : ModSystem
 
                 return bonus;
             }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/PetrifiedWoodHead"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.PetrifiedWood");
+
+                return bonus;
+            }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/CommonGuardHelm1"), () =>
             {
-                string args = Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName");
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.CommonGuardHelm1", $"[{args}]");
-                
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.CommonGuardHelm1", keybind);
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/CommonGuardHelm2"), () =>
             {
-                string args = Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName");
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.CommonGuardHelm2", $"[{args}]");
-                
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.CommonGuardHelm2", keybind);
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/SoulSoldierHelmet"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.SoulSoldier");
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/PureIronHelmet"), () =>
@@ -2131,7 +2145,15 @@ public class ArmorSetBonusPreviewSystem : ModSystem
                 string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.PureIron.Bonus",
                     Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"),
                     Language.GetTextValue("Mods.Redemption.Items.Ice.DisplayName"));
-                
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/AntiquePureIronHelmet"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.PureIron.Bonus",
+                    Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Ice.DisplayName"));
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/DragonLeadSkull"), () =>
@@ -2139,72 +2161,121 @@ public class ArmorSetBonusPreviewSystem : ModSystem
                 string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.DragonLead.Bonus",
                     Language.GetTextValue("Mods.Redemption.Items.Ice.DisplayName"),
                     Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"));
-                
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/SkySquiresHelm"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.SkySquires.Bonus",
+                    Language.GetTextValue("Mods.Redemption.Items.Wind.DisplayName"));
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/XenomiteHelmet"), () =>
             {
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenomite.Bonus1") +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenomite.Press") +
-                               "[Особая способность]" +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenomite.Bonus2");
-                
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenomite.Bonus", keybind);
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/XeniumVisor"), () =>
             {
-                object[] args = [
-                    $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]",
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenium", keybind,
                     Language.GetTextValue("Mods.Redemption.Items.Poison.DisplayName"),
-                    Language.GetTextValue("Mods.Redemption.Items.Explosive.DisplayName"),
-                ];
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Xenium", args);
-                
+                    Language.GetTextValue("Mods.Redemption.Items.Explosive.DisplayName"));
+
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightCowl"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/GraveKeeperVeil"), () =>
             {
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Press") +
-                               "[Особая способность]" +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support") +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Cowl");
-                
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.GraveKeeper");
+
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightCasque"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/DevilishHorns"), () =>
             {
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Press") +
-                               "[Особая способность]" +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support") +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Casque");
-                
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Devilish",
+                    Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Wind.DisplayName"));
+
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightHelm"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/WanderingSoulHood"), () =>
             {
-                string bonus =  Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Press") +
-                                "[Особая способность]" +
-                                Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support") +
-                                Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Helm");
-                
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.WanderingSoul");
+
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightHood"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/PlagueSurgeonHood"), () =>
             {
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Press") +
-                               "[Особая способность]" +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support") +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Hood");
-                
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.PlagueSurgeon");
+
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightVisor"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/WispHead"), () =>
             {
-                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Press") +
-                               "[Особая способность]" +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support") +
-                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Visor");
-                
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Wisp",
+                    Language.GetTextValue("Mods.Redemption.Items.Arcane.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/BlackholeHead"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Blackhole", keybind);
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/ShadeHead"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Shade", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Shadow.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/LightningQuartzVisor"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.LightningQuartz", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Thunder.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/ShinkiteHelmet"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Shinkite", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Fire.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Holy.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/VortiHat"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Vorti", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Cosmic.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HikariteHelmet"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hikarite", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Holy.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Shadow.DisplayName"));
+
                 return bonus;
             }));
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/ElderWoodHelmet"), () =>
@@ -2212,11 +2283,93 @@ public class ArmorSetBonusPreviewSystem : ModSystem
                 string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.ElderWood",
                     Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"),
                     Language.GetTextValue("Mods.Redemption.Items.Poison.DisplayName"));
-                
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/FlockHead"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.FlockKeeper", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/FlockHead2"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.FlockKeeper", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/BloodThresherHead"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.BloodThresher", keybind,
+                    Language.GetTextValue("Mods.Redemption.Items.Blood.DisplayName"),
+                    Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/OmegaOverseerHead"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.OmegaOverseer",
+                    Language.GetTextValue("Mods.Redemption.Items.Thunder.DisplayName"));
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightCasque"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support", keybind) +
+                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Casque");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightCowl"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support", keybind) +
+                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Cowl");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightHelm"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support", keybind) +
+                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Helm");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightHood"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support", keybind) +
+                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Hood");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("Redemption/HardlightVisor"), () =>
+            {
+                List<string> keys = global::Redemption.Redemption.RedeSpecialAbility.GetAssignedKeys();
+                string keybind = keys.Count > 0 ? keys[^1] : $"[{Language.GetTextValue("Mods.Redemption.Keybinds.SpecialAbilityKey.DisplayName")}]";
+                string bonus = Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Support", keybind) +
+                               Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.Hardlight.Visor");
+
                 return bonus;
             }));
         }
-        
+
         if (ModInstances.Catalyst != null)
         {
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("CatalystMod/IntergelacticHeadMelee"), () =>

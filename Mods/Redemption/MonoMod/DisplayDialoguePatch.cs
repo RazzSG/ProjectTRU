@@ -27,6 +27,16 @@ public class DisplayDialoguePatch : OnPatcher
             "Octavia..." => "Октавия...",
             _ => text
         };
+
+        whosespeaking = whosespeaking switch
+        {
+            "Girus:" => "Гирус:",
+            "Adam:" => "Адам:",
+            "Ohm:" => "Ом:",
+            "Volt:" => "Вольт:",
+            "Ampere:" => "Ампер:",
+            _ => whosespeaking
+        };
         
         orig.Invoke(self, text, displayTime, fadeTime, fontScale, whosespeaking, shakestrength, textColor, shadowColor, textPosition, speakerPosition, font, id, sound);
     }

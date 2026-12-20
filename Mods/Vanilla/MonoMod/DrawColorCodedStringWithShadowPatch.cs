@@ -31,26 +31,7 @@ public class DrawColorCodedStringWithShadowPatch : ILoadable
             // IL hook ломает логику
             text = text.Replace("'s Gateway", " - Врата");
         }
-        
-        // Redemption
-        if (text.Contains("Сопротивление школам") || text.Contains("Урон школ"))
-        {
-            text = text.Replace("Школы тайн", "Школа тайн");
-            text = text.Replace("Школы огня", "Школа огня");
-            text = text.Replace("Школы воды", "Школа воды");
-            text = text.Replace("Школы льда", "Школа льда");
-            text = text.Replace("Школы земли", "Школа земли");
-            text = text.Replace("Школы воздуха", "Школа воздуха");
-            text = text.Replace("Школы молнии", "Школа молнии");
-            text = text.Replace("Школы святости", "Школа святости");
-            text = text.Replace("Школы тени", "Школа тени");
-            text = text.Replace("Школы природы", "Школа природы");
-            text = text.Replace("Школы яда", "Школа яда");
-            text = text.Replace("Школы крови", "Школа крови");
-            text = text.Replace("Школы псионики", "Школа псионики");
-            text = text.Replace("Школы космоса", "Школа космоса");
-        }
-        
+
         return orig.Invoke(spritebatch, font, text, position, basecolor, rotation, origin, basescale, maxwidth, spread);
     }
 }
