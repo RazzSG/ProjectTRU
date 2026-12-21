@@ -19,10 +19,10 @@ public class RedemptionGlobalNPC : GlobalNPC
 
     public override void ModifyTypeName(NPC npc, ref string typeName)
     {
-        if (npc.ModNPC == null || npc.ModNPC.Mod != ModInstances.Redemption)
+        if (npc.ModNPC?.Mod != ModInstances.Redemption)
             return;
 
-        if (npc.type == ModContent.NPCType<Blobble>() && typeName == "Serbble")
+        if (npc.ModNPC is Blobble && typeName == "Serbble")
             typeName = "Сербень";
 
         if (npc.ModNPC is BloodskullGhost && npc.ai[0] >= 0 && npc.ai[0] < Main.maxPlayers)

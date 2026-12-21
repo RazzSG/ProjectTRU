@@ -18,7 +18,7 @@ namespace CalamityRuTranslate.Mods.Redemption;
 
 public class RedemptionSystem : ModSystem
 {
-    public static Dictionary<SoundStyle, SoundStyle> SoundMap = new();
+    public static readonly Dictionary<SoundStyle, SoundStyle> SoundMap = new();
     
     public override bool IsLoadingEnabled(Mod mod)
     {
@@ -27,15 +27,12 @@ public class RedemptionSystem : ModSystem
 
     public override void PostAddRecipes()
     {
-        SoundMap = new()
-        {
-            { CustomSounds.Pixie1, RedemptionSoundRegistry.Pixie1 },
-            { CustomSounds.Pixie2, RedemptionSoundRegistry.Pixie2 },
-            { CustomSounds.Pixie3, RedemptionSoundRegistry.Pixie3 },
-        };
-
         if (Main.dedServ)
             return;
+
+        SoundMap[CustomSounds.Pixie1] = RedemptionSoundRegistry.Pixie1;
+        SoundMap[CustomSounds.Pixie2] = RedemptionSoundRegistry.Pixie2;
+        SoundMap[CustomSounds.Pixie3] = RedemptionSoundRegistry.Pixie3;
 
         HashSet<AutoUIState> states = typeof(UISystem).GetMemberValue<HashSet<AutoUIState>>("UIStates");
         UIImage panel = states.OfType<ElementPanelUI>().Single().BgSprite;

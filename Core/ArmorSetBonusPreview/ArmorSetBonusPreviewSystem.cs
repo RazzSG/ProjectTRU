@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
+using FargowiltasSouls.Content.Items.Armor.Adept;
+using FargowiltasSouls.Content.Items.Armor.Eridanus;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -317,14 +319,14 @@ public class ArmorSetBonusPreviewSystem : ModSystem
         {
             string beetleScaleMail = $"Если надета {Language.GetTextValue("ItemName.BeetleScaleMail")}: {Language.GetTextValue("ArmorSetBonus.BeetleDamage")}";
             string beetleShell = $"Если надет {Language.GetTextValue("ItemName.BeetleShell")}: {Language.GetTextValue("ArmorSetBonus.BeetleDefense")}";
-            string bonus = $"{beetleScaleMail}\n{beetleShell}";
 
             if (ModInstances.Redemption != null)
             {
-                bonus += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"))}";
+                beetleScaleMail += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"))}";
+                beetleScaleMail += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"))}";
             }
 
-            return bonus;
+            return $"{beetleScaleMail}\n{beetleShell}";
         }));
         ArmorSetBonuses.Add(new ArmorSetBonusData(ItemID.WizardHat, () =>
         {
@@ -417,7 +419,12 @@ public class ArmorSetBonusPreviewSystem : ModSystem
             {
                 bonus = Language.GetTextValue("Mods.CalamityMod.Vanilla.Armor.SetBonus.Frost", 20);
             }
-            
+
+            if (ModInstances.Redemption != null)
+            {
+                bonus += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Ice.DisplayName"))}";
+            }
+
             return bonus;
         }));
         ArmorSetBonuses.Add(new ArmorSetBonusData(ItemID.AncientCobaltHelmet, () =>
@@ -541,6 +548,7 @@ public class ArmorSetBonusPreviewSystem : ModSystem
             if (ModInstances.Redemption != null)
             {
                 bonus += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Nature.DisplayName"))}";
+                bonus += $"\n{Language.GetTextValue("Mods.Redemption.GenericTooltips.ArmorSetBonus.VanillaArmor.Resistance", 20, Language.GetTextValue("Mods.Redemption.Items.Earth.DisplayName"))}";
             }
             
             return bonus;
@@ -1566,8 +1574,7 @@ public class ArmorSetBonusPreviewSystem : ModSystem
         {
             ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/EridanusHat"), () =>
             {
-                string reversedUpDown = Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.UP" : "Key.DOWN");
-                string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.EridanusOff", reversedUpDown);
+                string bonus = EridanusHat.getSetBonusString(Main.LocalPlayer);
 
                 return bonus;
             }));
@@ -1578,7 +1585,7 @@ public class ArmorSetBonusPreviewSystem : ModSystem
 
                 return bonus;
             }));
-            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/MutantMask"), () =>
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/EternalFlame"), () =>
             {
                 string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.Mutant");
 
@@ -1595,6 +1602,31 @@ public class ArmorSetBonusPreviewSystem : ModSystem
             {
                 string reversedUpDown = Language.GetTextValue(Main.ReversedUpDownArmorSetBonuses ? "Key.UP" : "Key.DOWN");
                 string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.Nekomi", reversedUpDown);
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/SquirrelHelmet"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.Squirrel");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/BrambleBattlemageHat"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.BrambleBattlemage");
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/AdeptGlasses"), () =>
+            {
+                object[] args = [AdeptGlasses.DamageBonus * 100, AdeptGlasses.CritBonus, AdeptGlasses.DefenseBonus, AdeptGlasses.CritBonusAlly];
+                string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.Adept", args);
+
+                return bonus;
+            }));
+            ArmorSetBonuses.Add(new ArmorSetBonusData(TranslationHelper.GetItemID("FargowiltasSouls/ExplorerHat"), () =>
+            {
+                string bonus = Language.GetTextValue("Mods.FargowiltasSouls.SetBonus.Explorer");
 
                 return bonus;
             }));

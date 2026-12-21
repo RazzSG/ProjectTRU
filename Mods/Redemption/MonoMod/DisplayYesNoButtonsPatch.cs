@@ -24,33 +24,14 @@ public class DisplayYesNoButtonsPatch : OnPatcher
         textScale = textScale is 0.6f or 0.75f ? 0.4f : textScale;
         textScale2 = textScale2 is 0.6f or 0.75f ? 0.4f : textScale2;
 
-        if (textOffset.HasValue)
+        if (textOffset is Vector2 yes && yes.Y is 15f or 28f)
         {
-            if (yesText == Language.GetTextValue("Mods.Redemption.GenericTerms.Choice.CallDraw"))
-            {
-                textOffset = textOffset.Value.Y switch
-                {
-                    28f => textOffset.Value with { Y = 23f },
-                    _ => textOffset
-                };
-            }
-            textOffset = textOffset.Value.Y switch
-            {
-                28f => textOffset.Value with { Y = 45f },
-                15f => textOffset.Value with { Y = 45f },
-                _ => textOffset
-            };
+            bool callDraw = yes.Y == 28f && yesText == Language.GetTextValue("Mods.Redemption.GenericTerms.Choice.CallDraw");
+            textOffset = yes with { Y = callDraw ? 23f : 45f };
         }
 
-        if (textOffset2.HasValue)
-        {
-            textOffset2 = textOffset2.Value.Y switch
-            {
-                28f => textOffset2.Value with { Y = 45f },
-                15f => textOffset2.Value with { Y = 45f },
-                _ => textOffset2
-            };
-        }
+        if (textOffset2 is Vector2 no && no.Y is 15f or 28f)
+            textOffset2 = no with { Y = 45f };
 
         orig.Invoke(player, yesText, noText, textOffset, textOffset2, textScale, textScale2);
     }

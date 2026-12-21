@@ -10,15 +10,9 @@ namespace CalamityRuTranslate.Mods.Redemption;
 
 public partial class RedemptionGlobalItem
 {
-    public void ModifyDamageTypes(Item item, List<TooltipLine> tooltips)
+    private void ModifyDamageTypes(Item item, List<TooltipLine> tooltips)
     {
-        ItemHelper.TranslateTooltip(tooltips, "Damage", tooltip =>
-        {
-            if (item.CountsAsClass<RitualistClass>())
-            {
-                if (TRuConfig.Instance.ColoredDamageTypes)
-                    tooltip.OverrideColor = new Color(251, 170, 7);
-            }
-        });
+        if (TRuConfig.Instance.ColoredDamageTypes && item.CountsAsClass<RitualistClass>())
+            ItemHelper.TranslateTooltip(tooltips, x => x.Mod == "Terraria" && x.Name == "Damage", line => line.OverrideColor = new Color(251, 170, 7));
     }
 }

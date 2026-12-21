@@ -31,7 +31,11 @@ public class ChatUIPatch : OnPatcher
 
     private static void Translate(Dialogue dialogue)
     {
-        dialogue.text = dialogue.text switch
+        const string mopLine = "[0.3] Darn mops hittin' my noggin!";
+        bool hitByMop = dialogue.text.EndsWith(mopLine, StringComparison.Ordinal);
+        string text = hitByMop ? dialogue.text[..^mopLine.Length] : dialogue.text;
+
+        dialogue.text = text switch
         {
             "Oru'takh!" => "Ору'такх!",
             "Eye beam!" => "Лазер!",
@@ -40,12 +44,6 @@ public class ChatUIPatch : OnPatcher
             "Yowch!" => "Ауч!",
             "Ow!" => "Ох!",
             "Arg!" => "Арг!",
-            "Oof![0.3] Darn mops hittin' my noggin!" => "Уф![0.3] Чёртовы швабры бьют по голове!",
-            "Owch![0.3] Darn mops hittin' my noggin!" => "Ой![0.3] Чёртовы швабры бьют по голове!",
-            "Yowch![0.3] Darn mops hittin' my noggin!" => "Ауч![0.3] Чёртовы швабры бьют по голове!",
-            "Ow![0.3] Darn mops hittin' my noggin!" => "Ох![0.3] Чёртовы швабры бьют по голове!",
-            "Arg![0.3] Darn mops hittin' my noggin!" => "Арг![0.3] Чёртовы швабры бьют по голове!",
-            "Damn it![0.3] Darn mops hittin' my noggin!" => "Чёрт возьми![0.3] Чёртовы швабры бьют по голове!",
             "Ah!" => "Ах!",
             "D'oh!" => "Д'ох!",
             "Oops!" => "Упс!",
@@ -58,7 +56,10 @@ public class ChatUIPatch : OnPatcher
             "Gor'on!" => "Гор'он!",
             "[@d]Mubirok abo,[0.2][@c] lo tasium ye!" => "[@d]Мубирок або,[0.2][@c] ло тасиум йе!",
             ".^0.3^..^0.05^ [@e]Ta baadurlo ye." => ".^0.3^..^0.05^ [@e]Та баадурло йе.",
-            _ => dialogue.text
+            _ => text
         };
+
+        if (hitByMop)
+            dialogue.text += "[0.3] Чёртовы швабры бьют по голове!";
     }
 }
