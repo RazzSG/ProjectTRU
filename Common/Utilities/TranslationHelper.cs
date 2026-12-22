@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
+using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -13,130 +11,62 @@ internal static class TranslationHelper
 {
     internal static bool IsRussianLanguage => LanguageManager.Instance.ActiveCulture == GameCulture.FromCultureName(GameCulture.CultureName.Russian);
 
-    internal static void ModifyIL(ILContext il, string orig, string replace, int iterations = 1)
+    internal static void ModifyIL(ILContext il, string orig, string replace, int occurrence = 1)
     {
-        ILCursor cursor = new ILCursor(il);
-
-        for (int i = 0; i < iterations; i++)
-        {
-            if (!cursor.TryGotoNext(MoveType.After,x => x.MatchLdstr(orig)))
-            {
-                throw new Exception($"[IL] Не удалось заменить '{orig}' на '{replace}' в методе [c/70FF8D:{il.Method.Name}]!");
-            }
-        }
-
-        cursor.Emit(OpCodes.Pop);
+        ILCursor cursor = BeginReplacement(il, orig, replace, occurrence, i => i.MatchLdstr(orig));
         cursor.Emit(OpCodes.Ldstr, replace);
     }
 
-    internal static void ModifyIL(ILContext il, int orig, int replace, int iterations = 1)
+    internal static void ModifyIL(ILContext il, int orig, int replace, int occurrence = 1)
     {
-        ILCursor cursor = new ILCursor(il);
-
-        for (int i = 0; i < iterations; i++)
-        {
-            if (!cursor.TryGotoNext(MoveType.After, x => x.MatchLdcI4(orig)))
-            {
-                throw new Exception($"[IL] Не удалось заменить '{orig}' на '{replace}' в методе [c/70FF8D:{il.Method.Name}]");
-            }
-        }
-
-        cursor.Emit(OpCodes.Pop);
+        ILCursor cursor = BeginReplacement(il, orig, replace, occurrence, i => i.MatchLdcI4(orig));
         cursor.Emit(OpCodes.Ldc_I4, replace);
     }
 
-    internal static void ModifyIL(ILContext il, float orig, float replace, int iterations = 1)
+    internal static void ModifyIL(ILContext il, float orig, float replace, int occurrence = 1)
     {
-        ILCursor cursor = new ILCursor(il);
-
-        for (int i = 0; i < iterations; i++)
-        {
-            if (!cursor.TryGotoNext(MoveType.After, x => x.MatchLdcR4(orig)))
-            {
-                throw new Exception($"[IL] Не удалось заменить '{orig}' на '{replace}' в методе [c/70FF8D:{il.Method.Name}]");
-            }
-        }
-
-        cursor.Emit(OpCodes.Pop);
+        ILCursor cursor = BeginReplacement(il, orig, replace, occurrence, i => i.MatchLdcR4(orig));
         cursor.Emit(OpCodes.Ldc_R4, replace);
     }
-    
-    internal static void ModifyIL(ILContext il, double orig, double replace, int iterations = 1)
+
+    internal static void ModifyIL(ILContext il, double orig, double replace, int occurrence = 1)
     {
-        ILCursor cursor = new ILCursor(il);
-
-        for (int i = 0; i < iterations; i++)
-        {
-            if (!cursor.TryGotoNext(MoveType.After, x => x.MatchLdcR8(orig)))
-            {
-                throw new Exception($"[IL] Не удалось заменить '{orig}' на '{replace}' в методе [c/70FF8D:{il.Method.Name}]");
-            }
-        }
-
-        cursor.Emit(OpCodes.Pop);
+        ILCursor cursor = BeginReplacement(il, orig, replace, occurrence, i => i.MatchLdcR8(orig));
         cursor.Emit(OpCodes.Ldc_R8, replace);
     }
-    
-    internal static void ModifyIL(ILContext il, FieldInfo orig, FieldInfo replace, int iterations = 1)
-    {
-        ILCursor cursor = new ILCursor(il);
 
-        for (int i = 0; i < iterations; i++)
+    private static ILCursor BeginReplacement(ILContext il, object orig, object replace, int occurrence, Func<Instruction, bool> match)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(occurrence, 1);
+        ILCursor cursor = new(il);
+
+        for (int i = 0; i < occurrence; i++)
         {
-            if (!cursor.TryGotoNext(MoveType.After, x => x.MatchLdsflda(orig)))
-            {
-                throw new Exception($"[IL] Не удалось заменить '{orig}' на '{replace}' в методе [c/70FF8D:{il.Method.Name}]");
-            }
+            if (!cursor.TryGotoNext(MoveType.After, match))
+                throw new InvalidOperationException($"[IL] Не удалось заменить '{orig}' на '{replace}' (вхождение {occurrence}) в методе {il.Method.FullName}");
         }
 
         cursor.Emit(OpCodes.Pop);
-        cursor.Emit(OpCodes.Ldsflda, replace);
-    }
-
-    internal static void WikithisRedirect(string[] ids, string wikiPage, bool isItem = true)
-    {
-        foreach (string id in ids)
-            WikithisRedirect(id, wikiPage, isItem);
-    }
-
-    internal static void WikithisRedirect(string id, string wikiPage, bool isItem = true)
-    {
-        int type = isItem
-            ? ModContent.Find<ModItem>("CalamityMod", id).Type
-            : ModContent.Find<ModNPC>("CalamityMod", id).Type;
-        ModInstances.Wikithis.Call(isItem ? 1 : 2, type, wikiPage, GameCulture.CultureName.Russian);
+        return cursor;
     }
 
     internal static string GetTextValue(string name, string suffix)
     {
-        return Language.GetTextValue(GetTextFromModItem(name, suffix).Key);
+        return GetTextFromModItem(name, suffix).Value;
     }
-    
+
     internal static string GetTextValue(string name, string suffix, params object[] args)
     {
-        return Language.GetTextValue(GetTextFromModItem(name, suffix).Key, args);
+        return GetTextFromModItem(name, suffix).Format(args);
     }
-    
-    internal static LocalizedText GetTextFromModItem(string name, string suffix)
+
+    private static LocalizedText GetTextFromModItem(string name, string suffix)
     {
-        return ModContent.GetModItem(ModContent.Find<ModItem>(name).Type).GetLocalization(suffix);
+        return ModContent.TryFind(name, out ModItem item) ? item.GetLocalization(suffix) : LocalizedText.Empty;
     }
 
     internal static int GetItemID(string fullName)
     {
-        return ModContent.Find<ModItem>(fullName).Type;
-    }
-    
-    public static List<int> GetItemTypesFromMod(string[] itemNames, string modName)
-    {
-        return itemNames
-            .Select(itemName =>
-            {
-                ModContent.TryFind($"{modName}/{itemName}", out ModItem modItem);
-                return modItem;
-            })
-            .Where(modItem => modItem != null)
-            .Select(modItem => modItem.Type)
-            .ToList();
+        return ModContent.TryFind(fullName, out ModItem item) ? item.Type : ItemID.None;
     }
 }

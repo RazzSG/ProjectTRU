@@ -10014,12 +10014,12 @@ Items: {
     }
 
     LabChest: {
-        DisplayName: Высокозащищённый ящик лаборатории
+        DisplayName: Лабораторный ящик повышенной защиты
         Tooltip: ""
     }
 
     LabChest2: {
-        DisplayName: Особый ящик лаборатории
+        DisplayName: Особый лабораторный ящик
         Tooltip: ""
     }
 
@@ -10074,7 +10074,7 @@ Items: {
     }
 
     ElderWoodChair: {
-        DisplayName: Кресло из древнего дерева
+        DisplayName: Стул из древнего дерева
         Tooltip: ""
     }
 
@@ -10149,7 +10149,7 @@ Items: {
     }
 
     BrokenLabBackDoor2: {
-        DisplayName: Повреждённая запасная дверь лаборатории
+        DisplayName: Повреждённая запасная лабораторная дверь
         Tooltip: ""
     }
 
@@ -10178,77 +10178,77 @@ Items: {
     }
 
     LabBackDoor: {
-        DisplayName: Запасная дверь лаборатории
+        DisplayName: Запасная лабораторная дверь
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
     LabBackDoor2: {
-        DisplayName: Запасная дверь лаборатории
+        DisplayName: Запасная лабораторная дверь
         Tooltip: ""
     }
 
     LabCeilingLamp: {
-        DisplayName: Потолочная лампа лаборатории
+        DisplayName: Лабораторная потолочная лампа
         Tooltip: ""
     }
 
     LabCeilingMonitor: {
-        DisplayName: Потолочный монитор лаборатории
+        DisplayName: Лабораторный потолочный монитор
         Tooltip: ""
     }
 
     LabChair: {
-        DisplayName: Стул лаборатории
+        DisplayName: Лабораторный стул
         Tooltip: ""
     }
 
     LabComputer: {
-        DisplayName: Компьютер лаборатории
+        DisplayName: Лабораторный компьютер
         Tooltip: ""
     }
 
     LabCrate: {
-        DisplayName: Ящик лаборатории
+        DisplayName: Лабораторный ящик
         Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
     }
 
     LabCrate2: {
-        DisplayName: Укреплённый ящик лаборатории
+        DisplayName: Укреплённый лабораторный ящик
         Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
     }
 
     LabDoor: {
-        DisplayName: Маленькая дверь лаборатории
+        DisplayName: Маленькая лабораторная дверь
         Tooltip: ""
     }
 
     LabIntercom: {
-        DisplayName: Переговорное устройство лаборатории
+        DisplayName: Лабораторное переговорное устройство
         Tooltip: ""
     }
 
     LabPlatform: {
-        DisplayName: Платформа лаборатории
+        DisplayName: Лабораторная платформа
         Tooltip: ""
     }
 
     LabRail_L: {
-        DisplayName: Ограждение лаборатории (Левая секция)
+        DisplayName: Лабораторное ограждение (Левая секция)
         Tooltip: ""
     }
 
     LabRail_Mid: {
-        DisplayName: Ограждение лаборатории (Средняя секция)
+        DisplayName: Лабораторное ограждение (Средняя секция)
         Tooltip: ""
     }
 
     LabRail_R: {
-        DisplayName: Ограждение лаборатории (Правая секция)
+        DisplayName: Лабораторное ограждение (Правая секция)
         Tooltip: ""
     }
 
     LabReactor: {
-        DisplayName: Реактор лаборатории
+        DisplayName: Лабораторный реактор
         Tooltip: ""
     }
 
@@ -10268,22 +10268,22 @@ Items: {
     }
 
     LabTable: {
-        DisplayName: Стол лаборатории
+        DisplayName: Лабораторный стол
         Tooltip: ""
     }
 
     LabToilet: {
-        DisplayName: Унитаз лаборатории
+        DisplayName: Лабораторный унитаз
         Tooltip: ""
     }
 
     LabWallFan: {
-        DisplayName: Настенный вентилятор лаборатории
+        DisplayName: Лабораторный настенный вентилятор
         Tooltip: ""
     }
 
     LabWorkbench: {
-        DisplayName: Верстак лаборатории
+        DisplayName: Лабораторный верстак
         Tooltip: ""
     }
 
@@ -10788,7 +10788,7 @@ Items: {
     }
 
     ShadestonePillar1: {
-        DisplayName: Большой мракокаменный столб
+        DisplayName: Большая мракокаменная колонна
         Tooltip:
             '''
             4x20
@@ -10797,7 +10797,7 @@ Items: {
     }
 
     ShadestonePillar2: {
-        DisplayName: Большой мракокаменный столб
+        DisplayName: Большая мракокаменная колонна
         Tooltip:
             '''
             4x10
@@ -10806,7 +10806,7 @@ Items: {
     }
 
     ShadestonePillar: {
-        DisplayName: Мракокаменный столб
+        DisplayName: Мракокаменная колонна
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
@@ -11243,7 +11243,7 @@ Items: {
     }
 
     IrradiatedLivingWoodWall: {
-        DisplayName: Облучённая стена живого дерева
+        DisplayName: Стена из облучённого живого дерева
         Tooltip: ""
     }
 
@@ -11273,22 +11273,22 @@ Items: {
     }
 
     LabPlating: {
-        DisplayName: Панель лаборатории
+        DisplayName: Лабораторная панель
         Tooltip: ""
     }
 
     LabPlatingUnsafe: {
-        DisplayName: Панель лаборатории (Небезопасная)
+        DisplayName: Лабораторная панель (Небезопасная)
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
     LabPlatingWall: {
-        DisplayName: Стена с лабораторными панелями
+        DisplayName: Стена из лабораторных панелей
         Tooltip: ""
     }
 
     LabTank: {
-        DisplayName: Резервуар лаборатории
+        DisplayName: Лабораторный резервуар
         Tooltip:
             '''
             «Наполнен зелёной жижей»
@@ -11321,7 +11321,7 @@ Items: {
     }
 
     OvergrownLabPlating: {
-        DisplayName: Заросшая панель лаборатории (Небезопасная)
+        DisplayName: Заросшая лабораторная панель (Небезопасная)
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
@@ -13900,7 +13900,7 @@ Items: {
     }
 
     BrokenLabBackDoor: {
-        DisplayName: Повреждённая запасная дверь лаборатории
+        DisplayName: Повреждённая запасная лабораторная дверь
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
@@ -13924,7 +13924,7 @@ Items: {
     }
 
     LabBossDoor: {
-        DisplayName: Вертикальная укреплённая дверь лаборатории
+        DisplayName: Вертикальная укреплённая лабораторная дверь
         Tooltip:
             '''
             Закрывается при появлении босса
@@ -13933,7 +13933,7 @@ Items: {
     }
 
     LabBossDoorH: {
-        DisplayName: Горизонтальная укреплённая дверь лаборатории
+        DisplayName: Горизонтальная укреплённая лабораторная дверь
         Tooltip:
             '''
             Закрывается во время сражений с любым мини-боссом или боссом лаборатории
@@ -13961,12 +13961,12 @@ Items: {
     }
 
     MossTube: {
-        DisplayName: Покрытая мхом лабораторная капсула
+        DisplayName: Замшелая лабораторная капсула
         Tooltip: ""
     }
 
     MossyLabTable: {
-        DisplayName: Замшелый стол лаборатории
+        DisplayName: Замшелый лабораторный стол
         Tooltip: ""
     }
 
@@ -13976,7 +13976,7 @@ Items: {
     }
 
     WideLabConsole: {
-        DisplayName: Широкая консоль лаборатории
+        DisplayName: Широкая лабораторная консоль
         Tooltip: ""
     }
 
@@ -14025,7 +14025,7 @@ Items: {
     }
 
     ShadesteelGate: {
-        DisplayName: Мракостальные врата
+        DisplayName: Мракостальные ворота
         Tooltip: "{$SpecialTooltips.Unbreakable5000}"
     }
 
@@ -14035,7 +14035,7 @@ Items: {
     }
 
     ShadestoneGate: {
-        DisplayName: Мракокаменные врата
+        DisplayName: Мракокаменные ворота
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
@@ -14080,12 +14080,12 @@ Items: {
     }
 
     IrradiatedDirtWall: {
-        DisplayName: Стена из облучённой земли
+        DisplayName: Облучённая земляная стена
         Tooltip: ""
     }
 
     IrradiatedEbonstoneWall: {
-        DisplayName: Стена из облучённого эбонита
+        DisplayName: Облучённая эбонитовая стена
         Tooltip: ""
     }
 
@@ -14095,7 +14095,7 @@ Items: {
     }
 
     IrradiatedIceWall: {
-        DisplayName: Стена из облучённого льда
+        DisplayName: Облучённая ледяная стена
         Tooltip: ""
     }
 
@@ -14105,27 +14105,27 @@ Items: {
     }
 
     IrradiatedSandstoneWall: {
-        DisplayName: Стена из облучённого песчаника
+        DisplayName: Облучённая песчаниковая стена
         Tooltip: ""
     }
 
     IrradiatedSnowWall: {
-        DisplayName: Стена из облучённого снега
+        DisplayName: Облучённая снежная стена
         Tooltip: ""
     }
 
     LabPlatingWallUnsafe: {
-        DisplayName: Стена лаборатории (Небезопасная)
+        DisplayName: Лабораторная стена (Небезопасная)
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
     MossyLabPlatingWall: {
-        DisplayName: Мшистая стена лаборатории (Небезопасная)
+        DisplayName: Замшелая лабораторная стена (Небезопасная)
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
     MossyLabWall: {
-        DisplayName: Мшистая стена лаборатории (Полная) (Небезопасная)
+        DisplayName: Замшелая лабораторная стена (Полная) (Небезопасная)
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
@@ -14407,7 +14407,7 @@ Items: {
     }
 
     LabPlatingUnsafe2: {
-        DisplayName: Небезопасная панель лаборатории
+        DisplayName: Небезопасная лабораторная панель
         Tooltip: ""
     }
 
@@ -14417,7 +14417,7 @@ Items: {
     }
 
     LabTank2: {
-        DisplayName: Резервуар лаборатории
+        DisplayName: Лабораторный резервуар
         Tooltip: «Наполнен жижей»
     }
 
@@ -14427,7 +14427,7 @@ Items: {
     }
 
     OvergrownLabPlating2: {
-        DisplayName: Заросшая панель лаборатории
+        DisplayName: Заросшая лабораторная панель
         Tooltip: ""
     }
 
@@ -14655,7 +14655,7 @@ Items: {
     }
 
     ShinkiteBrickOrnateWall: {
-        DisplayName: Стена из декоративного шинкитового кирпича
+        DisplayName: Декоративная шинкитовая кирпичная стена
         Tooltip: ""
     }
 
@@ -14819,7 +14819,7 @@ Items: {
     }
 
     MossyLabPlatingWallUnsafe: {
-        DisplayName: Небезопасная стена из мшистых лабораторных панелей
+        DisplayName: Небезопасная стена из замшелых лабораторных панелей
         Tooltip: ""
     }
 
@@ -14829,7 +14829,7 @@ Items: {
     }
 
     VentWallSafe: {
-        DisplayName: Вентиляционная стена лаборатории
+        DisplayName: Лабораторная стена с вентиляцией
         Tooltip: ""
     }
 
@@ -15380,7 +15380,7 @@ Items: {
     }
 
     BastionGate: {
-        DisplayName: Врата бастиона
+        DisplayName: Ворота бастиона
         Tooltip: ""
     }
 
@@ -15806,7 +15806,7 @@ Items: {
     }
 
     SilverwoodLamp: {
-        DisplayName: Торшер из сребродрева
+        DisplayName: Напольная лампа из сребродрева
         Tooltip: ""
     }
 
@@ -16199,7 +16199,7 @@ Items: {
     }
 
     StalkerGate: {
-        DisplayName: Врата Мастера на все руки
+        DisplayName: Ворота Мастера на все руки
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
@@ -16354,7 +16354,7 @@ Items: {
     }
 
     SilverwoodLeafWall: {
-        DisplayName: Стена из листьев живого сребродрева
+        DisplayName: Стена из листвы живого сребродрева
         Tooltip: ""
     }
 
@@ -16633,12 +16633,12 @@ Items: {
     }
 
     TempleGate: {
-        DisplayName: Врата разрушенного храма
+        DisplayName: Ворота разрушенного храма
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
     TempleGate2: {
-        DisplayName: Врата разрушенного храма (другой вариант)
+        DisplayName: Ворота разрушенного храма (другой вариант)
         Tooltip: "{$SpecialTooltips.Unbreakable}"
     }
 
@@ -17798,7 +17798,7 @@ Items: {
     }
 
     ShadestoneBigBrickWall: {
-        DisplayName: Стена из крупных мракокаменных кирпичей
+        DisplayName: Мракокаменная кирпичная стена с крупной кладкой
         Tooltip: ""
     }
 
@@ -17915,7 +17915,7 @@ Items: {
     }
 
     BlackholeLamp: {
-        DisplayName: Торшер чёрной дыры
+        DisplayName: Напольная лампа чёрной дыры
         Tooltip: ""
     }
 
@@ -17970,7 +17970,7 @@ Items: {
     }
 
     BlackholeFragmentBlock: {
-        DisplayName: Блок из фрагментов чёрной дыры
+        DisplayName: Блок с фрагментом чёрной дыры
         Tooltip: ""
     }
 
@@ -18071,7 +18071,7 @@ Items: {
     }
 
     ShadestonePillarSafe: {
-        DisplayName: Мракокаменный столб
+        DisplayName: Мракокаменная колонна
         Tooltip: ""
     }
 
@@ -18260,7 +18260,7 @@ Items: {
     }
 
     OnyxwoodLamp: {
-        DisplayName: Торшер из ониксового дерева
+        DisplayName: Напольная лампа из ониксового дерева
         Tooltip: ""
     }
 
@@ -18310,7 +18310,7 @@ Items: {
     }
 
     Onyxwood: {
-        DisplayName: Ониксовое дерево
+        DisplayName: Ониксовая древесина
         Tooltip: ""
     }
 
@@ -19138,7 +19138,7 @@ Items: {
     }
 
     CyberCeilingLamp: {
-        DisplayName: Потолочный киберсветильник
+        DisplayName: Потолочная киберлампа
         Tooltip: ""
     }
 
@@ -19163,7 +19163,7 @@ Items: {
     }
 
     CyberLamp: {
-        DisplayName: Киберторшер
+        DisplayName: Напольная киберлампа
         Tooltip: ""
     }
 
@@ -19330,12 +19330,12 @@ Items: {
     }
 
     WastelandFountain: {
-        DisplayName: Фонтан с водой пустоши
+        DisplayName: Фонтан воды пустоши
         Tooltip: ""
     }
 
     SoullessCavernsFountain: {
-        DisplayName: Фонтан с бездушной водой
+        DisplayName: Фонтан бездушной воды
         Tooltip: ""
     }
 
@@ -19643,7 +19643,7 @@ Items: {
     }
 
     DarkShinkiteBrickWall: {
-        DisplayName: Стена из тёмного шинкитового кирпича
+        DisplayName: Тёмная шинкитовая кирпичная стена
         Tooltip: ""
     }
 
@@ -19777,7 +19777,7 @@ Items: {
     }
 
     SlateBigBrickWall: {
-        DisplayName: Стена из крупных сланцевых кирпичей
+        DisplayName: Сланцевая кирпичная стена с крупной кладкой
         Tooltip: ""
     }
 
@@ -20393,7 +20393,7 @@ Items: {
     }
 
     GildedSlateBrickWall: {
-        DisplayName: Стена из позолоченного сланцевого кирпича
+        DisplayName: Позолоченная сланцевая кирпичная стена
         Tooltip: ""
     }
 
@@ -22700,15 +22700,15 @@ Tiles: {
     }
 
     LabChestTileLocked: {
-        ContainerName: Высокозащищённый ящик
-        MapEntry0: Высокозащищённый ящик
-        MapEntry1: Запертый высокозащищённый ящик
+        ContainerName: Лабораторный ящик повышенной защиты
+        MapEntry0: Лабораторный ящик повышенной защиты
+        MapEntry1: Запертый лабораторный ящик повышенной защиты
     }
 
     LabChestTileLocked2: {
-        ContainerName: Высокозащищённый ящик
-        MapEntry0: Высокозащищённый ящик
-        MapEntry1: Запертый высокозащищённый ящик
+        ContainerName: Особый лабораторный ящик
+        MapEntry0: Особый лабораторный ящик
+        MapEntry1: Запертый особый лабораторный ящик
     }
 
     PetrifiedWoodChestTile: {
@@ -22742,15 +22742,15 @@ Tiles: {
     }
 
     HolochestTile_Locked.MapEntry: Запертый голографический сундук
-    LabChestTileLocked_Locked.MapEntry: Запертый высокозащищённый ящик
-    LabChestTileLocked2_Locked.MapEntry: Запертый высокозащищённый ящик
+    LabChestTileLocked_Locked.MapEntry: Запертый лабораторный ящик повышенной защиты
+    LabChestTileLocked2_Locked.MapEntry: Запертый особый лабораторный ящик
     ArchclothThroneTile.MapEntry: "{$Items.ArchclothThrone.DisplayName}"
     BabyHiveTile.MapEntry: "{$Items.BabyHive.DisplayName}"
     BigMaceTurretTile.MapEntry: "{$Items.BigMaceTurret.DisplayName}"
     BiohazardSignTile.MapEntry: "{$Items.BiohazardSign.DisplayName}"
     BotHangerTile.MapEntry: Отсек для дронов
-    BrokenLabBackDoor2Tile.MapEntry: Повреждённая дверь лаборатории
-    BrokenLabBackDoorTile.MapEntry: Повреждённая дверь лаборатории
+    BrokenLabBackDoor2Tile.MapEntry: Повреждённая запасная лабораторная дверь
+    BrokenLabBackDoorTile.MapEntry: Повреждённая запасная лабораторная дверь
     ElectricitySignTile.MapEntry: "{$Items.ElectricitySign.DisplayName}"
     EmptyBotHangerTile.MapEntry: "{$Items.EmptyBotHanger.DisplayName}"
     GirusCorruptorTile.MapEntry: "{$Items.GirusCorruptor.DisplayName}"
@@ -22761,10 +22761,10 @@ Tiles: {
     InfectedCorpse3Tile.MapEntry: Заражённый труп
     JanitorEquipmentTile.MapEntry: "{$Items.JanitorEquipment.DisplayName}"
     KariBedTile.MapEntry: "{$Items.KariBed.DisplayName}"
-    LabBackDoor2Tile.MapEntry: Лабораторная дверь
-    LabBackDoorTile.MapEntry: Лабораторная дверь
-    LabBossDoorTile.MapEntry: Укреплённая дверь лаборатории
-    LabBossDoorTileH.MapEntry: Укреплённая дверь лаборатории
+    LabBackDoor2Tile.MapEntry: Запасная лабораторная дверь
+    LabBackDoorTile.MapEntry: Запасная лабораторная дверь
+    LabBossDoorTile.MapEntry: Укреплённая лабораторная дверь
+    LabBossDoorTileH.MapEntry: Укреплённая лабораторная дверь
     LabCabinetTile.MapEntry: "{$Items.LabCabinet.DisplayName}"
     LabCeilingLampTile.MapEntry: "{$Items.LabCeilingLamp.DisplayName}"
     LabCeilingMonitorTile.MapEntry: "{$Items.LabCeilingMonitor.DisplayName}"
@@ -22775,9 +22775,9 @@ Tiles: {
     LabKeycardDoorClosed.MapEntry: "{$Items.LabKeycardDoor.DisplayName}"
     LabKeycardDoorOpen.MapEntry: "{$Items.LabKeycardDoor.DisplayName}"
     LabPhotoTile.MapEntry: Повреждённая фотография
-    LabRailTile_L.MapEntry: Ограждение лаборатории
-    LabRailTile_Mid.MapEntry: Ограждение лаборатории
-    LabRailTile_R.MapEntry: Ограждение лаборатории
+    LabRailTile_L.MapEntry: Лабораторное ограждение
+    LabRailTile_Mid.MapEntry: Лабораторное ограждение
+    LabRailTile_R.MapEntry: Лабораторное ограждение
     LabReactorTile.MapEntry: "{$Items.LabReactor.DisplayName}"
     LabReceptionCouchTile.MapEntry: "{$Items.LabReceptionCouch.DisplayName}"
     LabReceptionDeskTile.MapEntry: "{$Items.LabReceptionDesk.DisplayName}"
@@ -22873,9 +22873,9 @@ Tiles: {
     PlantMatterTile.MapEntry: "{$Items.PlantMatter.DisplayName}"
     PrisonBarsBeamTile.MapEntry: "{$Items.PrisonBars.DisplayName}"
     PrisonBarsTile.MapEntry: "{$Items.PrisonBars.DisplayName}"
-    ShadestoneBrickMossyTile.MapEntry: Мшистый мракокаменный кирпич
+    ShadestoneBrickMossyTile.MapEntry: Замшелый мракокаменный кирпич
     ShadestoneBrickTile.MapEntry: "{$Items.ShadestoneBrick.DisplayName}"
-    ShadestoneMossyTile.MapEntry: Мшистый мракокамень
+    ShadestoneMossyTile.MapEntry: Замшелый мракокамень
     ShadestoneRubbleTile.MapEntry: "{$Items.ShadestoneRubble.DisplayName}"
     ShadestoneSlabTile.MapEntry: "{$Items.ShadestoneSlab.DisplayName}"
     ShadestoneTile.MapEntry: Мракокамень
@@ -22944,8 +22944,8 @@ Tiles: {
         Repair: Починить: [i/s30:HellstoneBar]
     }
 
-    ShadestoneGateClose.MapEntry: Мракокаменные врата
-    ShadestoneGateOpen.MapEntry: Мракокаменные врата
+    ShadestoneGateClose.MapEntry: Мракокаменные ворота
+    ShadestoneGateOpen.MapEntry: Мракокаменные ворота
     SilverwoodChestTile.MapEntry: Сундук из сребродрева
     AngelStatue_SC.MapEntry: Статуя Ангела глубин
     CelestineDreamsongTile.MapEntry: Небесная песнь снов
@@ -23110,7 +23110,7 @@ Tiles: {
         HoverText2: Слить воду
     }
 
-    CandleGateTile.MapEntry: Мракокаменные врата со свечами
+    CandleGateTile.MapEntry: Мракокаменные ворота со свечами
     CandleGateTile2.MapEntry: "{$Tiles.CandleGateTile.MapEntry}"
 
     TimeBarrierTile: {

@@ -1,46 +1,18 @@
-﻿using System.Collections.Generic;
-using CalamityRuTranslate.Common;
-using CalamityRuTranslate.Common.Utilities;
+﻿namespace CalamityRuTranslate.Core.ItemGenderPrefixes.Items;
 
-namespace CalamityRuTranslate.Core.ItemGenderPrefixes.Items;
-
-public class InfernumModeItems : IItemGender
+internal static class InfernumModeItems
 {
-    public List<int> Feminine
-    {
-        get
-        {
-            string[] items = {
-                "WanderersShell",
-                "Purity",
-                "IllusionersReverie",
-                "Dreamtastic",
-            };
-        
-            if (ModInstances.Calamity != null && ModInstances.Infernum != null)
-            {
-                return TranslationHelper.GetItemTypesFromMod(items, "InfernumMode");
-            }
-            return new List<int>();
-        }
-    }
+    public static readonly string[] Feminine =
+    [
+        "WanderersShell",
+        "Purity",
+        "IllusionersReverie",
+        "Dreamtastic",
+    ];
 
-    public List<int> Neuter
-    {
-        get
-        {
-            string[] items = {
-                "StormMaidensRetribution",
-                "EyeOfMadness",
-            };
-        
-            if (ModInstances.Calamity != null && ModInstances.Infernum != null)
-            {
-                return TranslationHelper.GetItemTypesFromMod(items, "InfernumMode");
-            }
-            return new List<int>();
-        }
-    }
-    
-    public List<int> Plural { get; } = new();
+    public static readonly string[] Neuter =
+    [
+        "StormMaidensRetribution",
+        "EyeOfMadness",
+    ];
 }

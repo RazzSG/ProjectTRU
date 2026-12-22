@@ -35,7 +35,12 @@ public class RedemptionNpcChat : GlobalNPC
                 "I request our 4D chess table back, robot." => "Робот, прошу вернуть нам 4D-шахматный стол.",
                 "I request our 4D chess table back, chicken." => "Курица, прошу вернуть нам 4D-шахматный стол.",
                 "I request our 4D chess table back, human." => "Человек, прошу вернуть нам 4D-шахматный стол.",
-                _ => chat.Replace("Paladin to ", "Паладин на ").Replace("Soldier to ", "Солдат на ").Replace("Slayer to ", "Охотник на ").Replace("Ship to ", "Корабль на ").Replace(" to ", " на ")
+                _ => chat
+                    .Replace("Paladin to ", "Паладин на ")
+                    .Replace("Soldier to ", "Солдат на ")
+                    .Replace("Slayer to ", "Охотник на ")
+                    .Replace("Ship to ", "Корабль на ")
+                    .Replace(" to ", " на ")
             };
         }
     }

@@ -14,10 +14,12 @@ namespace CalamityRuTranslate.Core.ArmorSetBonusPreview;
 public class ArmorSetBonusPreviewSystem : ModSystem
 {
     internal static List<ArmorSetBonusData> ArmorSetBonuses;
+    private bool _bonusesRegistered;
 
     internal static void AddSetBonusForItem(int itemID, Func<string> setBonusText)
     {
-        ArmorSetBonuses.Add(new ArmorSetBonusData(itemID, setBonusText));
+        if (!ArmorSetBonuses.Exists(bonus => bonus.ItemID == itemID))
+            ArmorSetBonuses.Add(new ArmorSetBonusData(itemID, setBonusText));
     }
     
     internal static string GetSetBonusForItem(int itemID)
@@ -39,10 +41,14 @@ public class ArmorSetBonusPreviewSystem : ModSystem
     {
         ArmorSetBonuses?.Clear();
         ArmorSetBonuses = null;
+        _bonusesRegistered = false;
     }
 
     public override void OnLocalizationsLoaded()
     {
+        if (_bonusesRegistered)
+            return;
+
         ArmorSetBonuses.Add(new ArmorSetBonusData(ItemID.ShroomiteHeadgear, () =>
         {
             string bonus = Language.GetTextValue("ArmorSetBonus.Shroomite");
@@ -2439,5 +2445,8 @@ public class ArmorSetBonusPreviewSystem : ModSystem
                 return $"{intergelacticAll}\n{intergelacticRogue}";
             }));
         }
+
+        ArmorSetBonuses.RemoveAll(bonus => bonus.ItemID == ItemID.None);
+        _bonusesRegistered = true;
     }
 }

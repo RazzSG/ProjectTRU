@@ -1,23 +1,24 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using Terraria.ID;
 
 namespace CalamityRuTranslate.Core.ItemGenderPrefixes;
 
+public enum ItemGenderType
+{
+    Masculine,
+    Feminine,
+    Neuter,
+    Plural
+}
+
 public class PrefixOverhaul
 {
-    public enum ItemGenderType
+    public static PrefixOverhaul Instance { get; internal set; }
+
+    private readonly Dictionary<int, ItemGenderType> _itemGenders = [];
+    private readonly Dictionary<string, string[]> _prefixes = new string[][]
     {
-        Feminine,
-        Neuter,
-        Plural
-    }
-    
-    private readonly Dictionary<ItemGenderType, HashSet<int>> _genderCollections;
-
-    public static PrefixOverhaul Instance { get; private set; }
-
-    //Мужской, Женский, Средний, Множественный
-    public readonly List<string[]> Prefixes =
-    [
         ["Тупой", "Тупая", "Тупое", "Тупые"],
         ["Несчастный", "Несчастная", "Несчастное", "Несчастные"],
         ["Громоздкий", "Громоздкая", "Громоздкое", "Громоздкие"],
@@ -178,55 +179,41 @@ public class PrefixOverhaul
         ["Неустрашимый", "Неустрашимая", "Неустрашимое", "Неустрашимые"],
         ["Ужасающий", "Ужасающая", "Ужасающее", "Ужасающие"],
         ["Дружелюбный", "Дружелюбная", "Дружелюбное", "Дружелюбные"]
-        
-    ];
+    }.ToDictionary(forms => forms[0]);
 
-    public PrefixOverhaul()
-    {
-        _genderCollections = new Dictionary<ItemGenderType, HashSet<int>>
-        {
-            [ItemGenderType.Feminine] = [],
-            [ItemGenderType.Neuter] = [],
-            [ItemGenderType.Plural] = []
-        };
-        
-        Instance = this;
-    }
-    
     public void AddCustomPrefixes(List<string[]> variations)
     {
-        Prefixes.AddRange(variations);
+        foreach (string[] forms in variations)
+            _prefixes[forms[0]] = forms;
     }
 
-    public string GetGenderedPrefix(string[] prefix, int item)
+    internal void AddItem(int itemType, ItemGenderType gender)
     {
-        if (_genderCollections[ItemGenderType.Feminine].Contains(item))
-            return prefix[1];
+        if (_itemGenders.TryAdd(itemType, gender))
+            return;
 
-        if (_genderCollections[ItemGenderType.Neuter].Contains(item))
-            return prefix[2];
+        ItemGenderType current = _itemGenders[itemType];
+        if (current == gender)
+            return;
+    
+        if (gender < current)
+            _itemGenders[itemType] = gender;
 
-        if (_genderCollections[ItemGenderType.Plural].Contains(item))
-            return prefix[3];
-            
-        return prefix[0];
+        string name = ItemID.Search.TryGetName(itemType, out string id) ? id : itemType.ToString();
+        CalamityRuTranslate.Instance.Logger.Warn($"[ItemGenderPrefixes] Для {name} указаны {current} и {gender}. Выбран {_itemGenders[itemType]}.");
     }
-    
-    public void AddItems(ItemGenderType genderType, List<int> itemIDs)
+
+    public ItemGenderType GetGender(int itemType) => _itemGenders.GetValueOrDefault(itemType, ItemGenderType.Masculine);
+
+    public string GetGenderedPrefix(string[] forms, int itemType) => forms[(int)GetGender(itemType)];
+
+    public bool TryGetGenderedPrefix(string prefix, int itemType, out string result)
     {
-        _genderCollections[genderType].UnionWith(itemIDs);
-    }
-    
-    public void LoadGenderData(IItemGender genderData)
-    {
-        AddItems(ItemGenderType.Feminine, genderData.Feminine);
-        AddItems(ItemGenderType.Neuter, genderData.Neuter);
-        AddItems(ItemGenderType.Plural, genderData.Plural);
-    }
-    
-    public void Clear()
-    {
-        foreach (HashSet<int> collection in _genderCollections.Values)
-            collection.Clear();
+        result = prefix;
+        if (string.IsNullOrEmpty(prefix) || !_prefixes.TryGetValue(prefix, out string[] forms))
+            return false;
+
+        result = GetGenderedPrefix(forms, itemType);
+        return true;
     }
 }

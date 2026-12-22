@@ -17,25 +17,15 @@ public class ParsePatch : OnPatcher
 
     public override Delegate Delegate => Translation;
 
-    private TextSnippet Translation(Func<object, string, Color, string?, TextSnippet> orig, object self, string text,
-        Color baseColor, string? options)
+    private TextSnippet Translation(Func<object, string, Color, string, TextSnippet> orig, object self, string text, Color baseColor, string options)
     {
-        string mechanic = text;
-        string? customText = null;
+        int separator = text.IndexOf("::", StringComparison.Ordinal);
+        if (separator < 0)
+            return orig(self, text, baseColor, options);
 
-        if (text.Contains("::"))
-        {
-            string[] parts = text.Split(["::"], StringSplitOptions.None);
-            mechanic = parts[0];
-            customText = parts[1];
-        }
-
-        TextSnippet snippet = orig.Invoke(self, mechanic, baseColor, options);
-
-        if (customText != null && snippet != null)
-        {
-            snippet.Text = customText;
-        }
+        TextSnippet snippet = orig(self, text[..separator], baseColor, options);
+        if (snippet != null)
+            snippet.Text = text[(separator + 2)..];
 
         return snippet;
     }
@@ -51,11 +41,6 @@ public class TagPatch : OnPatcher
 
     private string Translation(Func<TextSnippet, string> orig, TextSnippet self)
     {
-        if (!string.IsNullOrEmpty(self.Text))
-        {
-            return self.Text;
-        }
-        
-        return orig.Invoke(self);
+        return string.IsNullOrEmpty(self.Text) ? orig(self) : self.Text;
     }
 }

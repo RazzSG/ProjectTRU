@@ -9,7 +9,6 @@ using Microsoft.Xna.Framework;
 using ReLogic.OS;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using ThoriumMod;
 
@@ -29,73 +28,25 @@ public class ThoriumPlayerPatch : OnPatcher
         if (index == -1)
             return;
 
-        string moneyText = GetMoneyText(amount);
-        string text = "";
-        
+        if (noCopper)
+            amount -= amount % Item.silver;
+
+        string text = amount > 0 ? Main.ValueToCoins(amount) : "0 монет";
+
         if (!Platform.IsOSX)
         {
             if (color == default)
             {
-                int[] coins = Utils.CoinsSplit(amount);
-                color = coins[3] > 0 ? Colors.CoinPlatinum :
-                    coins[2] > 0 ? Colors.CoinGold :
-                    coins[1] > 0 ? Colors.CoinSilver :
+                color = amount >= Item.platinum ? Colors.CoinPlatinum :
+                    amount >= Item.gold ? Colors.CoinGold :
+                    amount >= Item.silver ? Colors.CoinSilver :
                     Colors.CoinCopper;
             }
-            
+
             string hex = Colors.AlphaDarken(color).Hex3();
-            text = $"[c/{hex}:{moneyText}]";
+            text = $"[c/{hex}:{text}]";
         }
 
         list.Insert(++index, new TooltipLine(self.Mod, "MoneyAmount", $"Дополнительно монет получено: {text}"));
-    }
-    
-    private string GetMoneyText(int amount)
-    {
-        int[] coins = Utils.CoinsSplit(amount);
-        int platinum = coins[3];
-        int gold = coins[2];
-        int silver = coins[1];
-        int copper = coins[0];
-
-        string moneyText = "";
-        int lastCoinValue = 0;
-
-        if (platinum > 0)
-        {
-            moneyText += Language.GetTextValue("Currency.Platinum", platinum);
-            lastCoinValue = platinum;
-        }
-
-        if (gold > 0)
-        {
-            moneyText += Language.GetTextValue("Currency.Gold", gold);
-            lastCoinValue = gold;
-        }
-        
-        if (silver > 0)
-        {
-            moneyText += Language.GetTextValue("Currency.Silver", silver);
-            lastCoinValue = silver;
-        }
-        
-        if (copper > 0)
-        {
-            moneyText += Language.GetTextValue("Currency.Copper", copper);
-            lastCoinValue = copper;
-        }
-        
-        if (amount <= 0)
-        {
-            moneyText += "0 монет";
-            return moneyText;
-        }
-        
-        string coinText = LocalizedText.ApplyPluralization(" {^0:монета;монеты;монет}", lastCoinValue);
-        
-        if (moneyText.Length > 1)
-            moneyText = moneyText[..^1] + coinText;
-        
-        return moneyText;
     }
 }

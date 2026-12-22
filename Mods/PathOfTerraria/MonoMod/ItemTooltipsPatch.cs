@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Reflection;
 using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
@@ -6,7 +7,9 @@ using CalamityRuTranslate.Core.Config;
 using CalamityRuTranslate.Core.MonoMod;
 using PathOfTerraria.Common.Enums;
 using PathOfTerraria.Core.Items;
+using Terraria;
 using Terraria.Localization;
+using Terraria.ModLoader;
 
 namespace CalamityRuTranslate.Mods.PathOfTerraria.MonoMod;
 
@@ -47,5 +50,42 @@ public class ItemTooltipsPatch : OnPatcher
             "Поножи" => 3, // Множественный
             _ => 0
         };
+    }
+}
+
+public class ModifyTooltipsPatch : OnPatcher
+{
+    public override bool AutoLoad => ModInstances.PathOfTerraria != null && TRuConfig.Instance.PathOfTerrariaLocalization && TranslationHelper.IsRussianLanguage;
+
+    public override MethodInfo ModifiedMethod => typeof(ItemTooltips).FindMethod(nameof(ItemTooltips.ModifyTooltips));
+
+    public override Delegate Delegate => Translation;
+
+    private void Translation(Action<ItemTooltips, Item, List<TooltipLine>> orig, ItemTooltips self, Item item, List<TooltipLine> tooltips)
+    {
+        orig(self, item, tooltips);
+
+        ItemHelper.TranslateTooltip(tooltips, line => line.Mod == "PathOfTerraria", line =>
+        {
+            if (line.Name == "CriticalStrikeChance")
+                line.Text = line.Text.Replace("Critical Strike Chance", "Шанс критического удара");
+            else if (line.Name == "Damage")
+                line.Text = line.Text.Replace("base", "базовый урон");
+            else if (line.Name == "DamageBase")
+            {
+                if (line.Text.Contains("base ед. ") && line.Text.Contains("урона"))
+                    line.Text = line.Text
+                        .Replace("base ед. ", "ед. оставшегося ")
+                        .Replace(" damage", "");
+                else
+                    line.Text = line.Text
+                        .Replace(" base ", " ")
+                        .Replace(" damage", " (остаток)");
+            }
+            else if (line.Name is "Defense" or "BlockChance" or "EnergyShield")
+                line.Text = line.Text
+                    .Replace("roll ", "диапазон ")
+                    .Replace("base ", "базовое значение ");
+        });
     }
 }

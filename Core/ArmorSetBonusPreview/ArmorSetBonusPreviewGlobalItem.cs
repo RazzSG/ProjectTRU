@@ -15,40 +15,36 @@ public class ArmorSetBonusPreviewGlobalItem : GlobalItem
     {
         return TranslationHelper.IsRussianLanguage;
     }
-    
+
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
-        if (!TRuConfig.Instance.ArmorSetBonusPreview)
+        if (!TRuConfig.Instance.ArmorSetBonusPreview || item.wornArmor)
             return;
 
         string setBonus = ArmorSetBonusPreviewSystem.GetSetBonusForItem(item.type);
-        
         if (string.IsNullOrEmpty(setBonus))
             return;
-        
+
         List<string> keys = PlayerInput.CurrentProfile.InputModes[InputMode.Keyboard].KeyStatus[TriggerNames.SmartSelect];
         string key = keys.Count > 0 ? keys[0] : null;
-        bool showDesc = key == null || PlayerInput.Triggers.Current.SmartSelect;
-        int index = tooltips.FindLastIndex(x => x.Text == Language.GetTextValue("CommonItemTooltip.WizardHatDuringAnniversary") || (x.Mod.Equals("Terraria") && x.Name.StartsWith("Tooltip")));
-
-        TooltipLine tooltipLine = new TooltipLine(Mod, "ForMoreInfo", $"Удерживайте {key} без автоматической паузы для предпросмотра бонуса комплекта")
-        {
-            OverrideColor = Color.Gray
-        };
-
-        if (!showDesc && !item.wornArmor)
-        {
-            if (index != -1)
-                tooltips.Insert(++index, tooltipLine);
-            else
-                tooltips.Add(tooltipLine);
-        }
-        else if (showDesc && !item.wornArmor)
+        if (key == null || PlayerInput.Triggers.Current.SmartSelect)
         {
             tooltips.Add(new TooltipLine(Mod, "ArmorSetBonusInfo", setBonus)
             {
                 OverrideColor = Color.Gray
             });
+        }
+        else
+        {
+            string wizardHatTooltip = Language.GetTextValue("CommonItemTooltip.WizardHatDuringAnniversary");
+            int index = tooltips.FindLastIndex(line => line.Text == wizardHatTooltip || (line.Mod == "Terraria" && line.Name?.StartsWith("Tooltip") == true));
+
+            TooltipLine hint = new(Mod, "ForMoreInfo", $"Удерживайте {key} без автоматической паузы для предпросмотра бонуса комплекта")
+            {
+                OverrideColor = Color.Gray
+            };
+
+            tooltips.Insert(index == -1 ? tooltips.Count : index + 1, hint);
         }
     }
 }

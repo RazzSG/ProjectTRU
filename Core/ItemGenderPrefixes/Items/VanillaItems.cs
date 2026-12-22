@@ -1,12 +1,11 @@
-﻿using System.Collections.Generic;
-using Terraria.ID;
+﻿using Terraria.ID;
 
 namespace CalamityRuTranslate.Core.ItemGenderPrefixes.Items;
 
-public class VanillaItems : IItemGender
+internal static class VanillaItems
 {
-    public List<int> Feminine { get; } = new()
-    {
+    public static readonly int[] Feminine =
+    [
         ItemID.LuckyHorseshoe,
         ItemID.GuideVoodooDoll,
         ItemID.ObsidianHorseshoe,
@@ -209,10 +208,10 @@ public class VanillaItems : IItemGender
         ItemID.MonkStaffT3,
         ItemID.Valor,
         ItemID.Swordfish,
-    };
+    ];
 
-    public List<int> Neuter { get; } = new()
-    {
+    public static readonly int[] Neuter =
+    [
         ItemID.CloudinaBottle,
         ItemID.DivingGear,
         ItemID.CloudinaBalloon,
@@ -260,10 +259,10 @@ public class VanillaItems : IItemGender
         ItemID.Rally,
         ItemID.ValkyrieYoyo,
         ItemID.HiveFive,
-    };
+    ];
 
-    public List<int> Plural { get; } = new()
-    {
+    public static readonly int[] Plural =
+    [
         ItemID.CopperWatch,
         ItemID.SilverWatch,
         ItemID.GoldWatch,
@@ -352,5 +351,5 @@ public class VanillaItems : IItemGender
         ItemID.TheRottedFork,
         ItemID.ChainGuillotines,
         ItemID.VampireKnives,
-    };
+    ];
 }

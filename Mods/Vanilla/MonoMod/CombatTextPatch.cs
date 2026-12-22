@@ -1,4 +1,5 @@
-﻿using CalamityRuTranslate.Common.Utilities;
+﻿using System;
+using CalamityRuTranslate.Common.Utilities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
@@ -29,6 +30,8 @@ public class CombatTextPatch : ILoadable
             return orig.Invoke(location, color, text, dramatic, dot);
         }
     
+        const string healingSuffix = " life/5 sec";
+
         text = text switch
         {
             // Stars Above
@@ -52,7 +55,8 @@ public class CombatTextPatch : ILoadable
             // Infernum
             "Peck!" => "Библиять!",
             // Thorium
-            "4999 life/5 sec" => "4999 здоровья/5 сек",
+            _ when text.EndsWith(healingSuffix, StringComparison.Ordinal) && int.TryParse(text[..^healingSuffix.Length], out int healing)
+                => $"{healing} здоровья/5 сек",
             "STRIKE" => "УДАР",
             // Redemption
             "Executed!" => "Казнь!",

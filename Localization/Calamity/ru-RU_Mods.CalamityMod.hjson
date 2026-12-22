@@ -1550,7 +1550,7 @@ Buffs: {
     }
 
     Shadowflame: {
-        DisplayName: "{$BuffName.Shadowflame}"
+        DisplayName: "{$BuffName.ShadowFlame}"
         ItemTooltipPlayer: Жар — 15 ед. урона в секунду
         ItemTooltipEnemy: Жар — 20 ед. урона в секунду
     }
@@ -2759,18 +2759,18 @@ Common: {
     WingStatsFull:
         '''
         Время полёта: {0} сек
-        Максимальная горизонтальная скорость: {1} ({2} км)
-        Максимальная вертикальная скорость: {3} ({4} км)
-        Горизонтальное ускорение: {5} ({6} км/ч)
+        Максимальная горизонтальная скорость: {1} ({2} км/ч)
+        Максимальная вертикальная скорость: {3} ({4} км/ч)
+        Горизонтальное ускорение: {5} ({6} км/ч за секунду)
         Вертикальное ускорение: {7}
-        — {8} км/ч
-        — {9} км/ч, если скорость подъёма ниже {10} км
-        — {11} км/ч при взлёте во время падения
+        — {8} км/ч за секунду
+        — {9} км/ч за секунду, если скорость подъёма ниже {10} км/ч
+        — {11} км/ч за секунду при взлёте во время падения
         '''
     WingStatsHover:
         '''
-        Максимальная скорость парения: {0} км
-        Ускорение при парении: {1} км/ч
+        Максимальная скорость парения: {0} км/ч
+        Ускорение при парении: {1} км/ч за секунду
         '''
     YoyoStats:
         '''
@@ -3240,7 +3240,7 @@ Configs: {
             Label: "[i:HealingPotion] Ванильные эффекты на панели перезарядки"
             Tooltip:
                 '''
-                Добавляет на панель перезарядки иконки ванильных эффектов [cbuff:PotionSickness], [cbuff:ChaosState] и [cbuff:HolyProtection].
+                Добавляет на панель перезарядки иконки ванильных эффектов [cbuff:PotionSickness], [cbuff:ChaosState] и [cbuff:ShadowDodge].
                 На панели их проще заметить. В общем списке баффов они тоже остаются.
                 '''
         }
@@ -3495,6 +3495,62 @@ DamageClasses: {
     TrueMeleeNoSpeedDamageClass.DisplayName: ед. урона истинного ближнего боя
     VoidTagDmgType.DisplayName: ед. урона от метки пустоты
     AllClassDamageClass.DisplayName: ед. всеклассового урона
+}
+
+Dialogues: {
+    DevourerOfGods.Running: {
+        Page1: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Ты не сможешь бежать вечно!]]"
+        Page2: "[Shaking:[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):В ЧЁМ ДЕЛО?! НОГИ БОЛЬШЕ НЕ СЛУШАЮТСЯ?!]]]"
+    }
+
+    DevourerOfGods.Phases: {
+        Page1:
+            '''
+            [Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Ты не бог...]]
+            [Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Но я буду пировать твоей сущностью, несмотря ни на что!]]
+            '''
+        Page2: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Ты справился лучше большинства, но не зазнавайся!]]"
+        Page3: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Это ещё не конец, малец!]]"
+        Page4: "[Colors(2, 0.5, FF00FF, 00FFFF):[Shaking(5):[Scale(2): [Pause(0.33)]БОГ]]][Colors(2, 0.5, 00FFFF, FF00FF):[Shaking:[Scale(1.5): НЕ БОИТСЯ]]][Colors(2, 0.5, FF00FF, 00FFFF):[Shaking(5):[Scale(2): [Pause(0.33)]СМЕРТИ!]]]"
+    }
+
+    DevourerOfGods.Death: {
+        Page1: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Безвкусная [Pause(0.25)]бурда.]]"
+        Page2: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Восхитительно... Пир, достойный бога!]]"
+        Page3: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):И [Shaking:НЕ СМЕЙ] возвращаться!]]"
+        Page4: "[Shaking:[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):СЛАБАК.]]]"
+        Page5: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):[Shaking:ЖАЛКОЕ ЗРЕЛИЩЕ.] СТОЛЬКО БЕГАТЬ, ЧТОБЫ СДОХНУТЬ ОТ [Shaking:ОДНОГО КАСАНИЯ?!]]]"
+    }
+
+    DevourerOfGods.Head: {
+        Page1: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Пади ниц, червь!]]"
+        Page2: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Посмотрим, сколько ещё ты протянешь...]]"
+        Page3: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Что, уже выдыхаешься?]]"
+        Page4: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Ты падёшь, как и все остальные!]]"
+        Page5: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Сдавайся! Так будет проще для нас обоих!]]"
+        Page6: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Да дай мне уже прикончить тебя!]]"
+        Page7: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Это начинает выглядеть нелепо!..]]"
+        Page8: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Как тебе это удаётся?!]]"
+        Page9: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Ты держишь меня за дурака?!]]"
+        Page10: "[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):Да почему ты не [Shaking:СДОХНЕШЬ?!]]]"
+        Page11: "[Shaking:[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):ПАДИ!]]]"
+        Page12: "[Shaking:[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):ИСЧЕЗНИ!]]]"
+        Page13: "[Shaking:[Scale(1.5):[Colors(2, 0.5, 00FFFF, FF00FF):УМРИ!]]]"
+    }
+
+    EvilSmasher.CrimsonAltar: {
+        Page1: "Ты, сразивший башню из плоти...[Pause(0.25)] у нас есть предложение, достойное твоих деяний."
+        Page2: "Мы даруем тебе неслыханную мощь...[Pause(0.25)] [Shaking:способную стереть твоих врагов в порошок!]"
+        Page3: "Лишь преподнеси нам святой молот на алтарь."
+        Page4: "Склонись пред нами, и мы наделим тебя силой."
+    }
+
+    EvilSmasher.DemonAltar: {
+        Page1: "Носитель святого молота...[Pause(0.25)] [Wavy:жаждешь ли ты вкусить истинной власти?]"
+        Page2: "Отверзнутся очи твои...[Pause(0.25)] [Shaking:и станешь ты подобен богам!]"
+        Page3: "Предай нам молот сей на алтарь."
+        Page4: "Покорись, и ты познаешь наше безграничное могущество."
+    }
 }
 
 Events: {
@@ -11169,7 +11225,7 @@ Items: {
         }
         
         BrimstoneSlab: {
-            DisplayName: Серная плитка
+            DisplayName: Серная плита
             Tooltip: ""
         }
         
@@ -11253,12 +11309,12 @@ Items: {
         }
         
         HazardChevronPanels: {
-            DisplayName: Предупредительная шевронная панель
+            DisplayName: Панель с предупреждающими шевронами
             Tooltip: ""
         }
         
         LabHologramProjectorItem: {
-            DisplayName: Голограммный проектор лаборатории
+            DisplayName: Лабораторный голографический проектор
             Tooltip: ""
         }
         
@@ -11288,7 +11344,7 @@ Items: {
         }
         
         LaboratoryPanels: {
-            DisplayName: Лабораторные панели
+            DisplayName: Лабораторная панель
             Tooltip: ""
         }
         
@@ -13130,7 +13186,7 @@ Items: {
         }
 
         AncientNavystoneBench: {
-            DisplayName: Верстак из древнего морского камня
+            DisplayName: Скамья из древнего морского камня
             Tooltip: ""
         }
 
@@ -13680,7 +13736,7 @@ Items: {
         }
         
         PlaguedContainmentBrick: {
-            DisplayName: Кирпич для содержания чумы
+            DisplayName: Кирпич для сдерживания чумы
             Tooltip: ""
         }
         
@@ -13755,7 +13811,7 @@ Items: {
         }
         
         PlaguedPlatePlatform: {
-            DisplayName: Чумная платформа
+            DisplayName: Чумная полка
             Tooltip: ""
         }
         
@@ -14514,7 +14570,7 @@ Items: {
         }
         
         WulfrumPanels: {
-            DisplayName: Вульфрумовые панели
+            DisplayName: Вульфрумовая панель
             Tooltip: ""
         }
         
@@ -14629,7 +14685,7 @@ Items: {
         }
         
         AnodizedWulfrumPanels: {
-            DisplayName: Анодированные вульфрумовые панели
+            DisplayName: Анодированная вульфрумовая панель
             Tooltip: ""
         }
         
@@ -14674,7 +14730,7 @@ Items: {
         }
         
         RoundedAnodizedWulfrumPanels: {
-            DisplayName: Закруглённые анодированные вульфрумовые панели
+            DisplayName: Закруглённая анодированная вульфрумовая панель
             Tooltip: ""
         }
         
@@ -15014,7 +15070,7 @@ Items: {
         }
         
         AerialiteBrickWall: {
-            DisplayName: Стена из аэриалитового кирпича
+            DisplayName: Аэриалитовая кирпичная стена
             Tooltip: ""
         }
 
@@ -15024,52 +15080,52 @@ Items: {
         }
         
         AshenSlabWall: {
-            DisplayName: Стена из пепельной плиты
+            DisplayName: Стена из пепельных плит
             Tooltip: ""
         }
         
         AstralBrickWall: {
-            DisplayName: Стена из астрального кирпича
+            DisplayName: Астральная кирпичная стена
             Tooltip: ""
         }
         
         AstralDirtWall: {
-            DisplayName: Стена из астральной земли
+            DisplayName: Астральная земляная стена
             Tooltip: ""
         }
         
         AstralGrassWall: {
-            DisplayName: Стена из астральной травы
+            DisplayName: Астральная травяная стена
             Tooltip: ""
         }
         
         AstralIceWall: {
-            DisplayName: Стена из астрального льда
+            DisplayName: Астральная ледяная стена
             Tooltip: ""
         }
         
         AstralMonolithWall: {
-            DisplayName: Стена из астрального монолита
+            DisplayName: Астральная монолитная стена
             Tooltip: ""
         }
         
         AstralSandstoneWall: {
-            DisplayName: Стена из астрального песчаника
+            DisplayName: Астральная песчаниковая стена
             Tooltip: ""
         }
         
         AstralSnowWall: {
-            DisplayName: Стена из астрального снега
+            DisplayName: Астральная снежная стена
             Tooltip: ""
         }
         
         AstralStoneWall: {
-            DisplayName: Стена из астрального камня
+            DisplayName: Астральная каменная стена
             Tooltip: ""
         }
         
         BrimstoneSlabWall: {
-            DisplayName: Стена из серной плиты
+            DisplayName: Стена из серных плит
             Tooltip: ""
         }
         
@@ -15089,32 +15145,32 @@ Items: {
         }
         
         CosmiliteBrickWall: {
-            DisplayName: Стена из космилитового кирпича
+            DisplayName: Космилитовая кирпичная стена
             Tooltip: ""
         }
         
         CryonicBrickWall: {
-            DisplayName: Стена из крионитового кирпича
+            DisplayName: Крионитовая кирпичная стена
             Tooltip: ""
         }
         
         HazardChevronWall: {
-            DisplayName: Предупредительная шевронная стена
+            DisplayName: Стена с предупреждающими шевронами
             Tooltip: ""
         }
         
         LaboratoryPanelWall: {
-            DisplayName: Стена с лабораторными панелями
+            DisplayName: Стена из лабораторных панелей
             Tooltip: ""
         }
         
         LaboratoryPlateBeam: {
-            DisplayName: Лабораторная пластинчатая балка
+            DisplayName: Балка с лабораторной обшивкой
             Tooltip: ""
         }
         
         LaboratoryPlatePillar: {
-            DisplayName: Лабораторная пластинчатая колонна
+            DisplayName: Колонна с лабораторной обшивкой
             Tooltip: ""
         }
         
@@ -15124,12 +15180,12 @@ Items: {
         }
         
         RustedPlateBeam: {
-            DisplayName: Ржавая пластинчатая балка
+            DisplayName: Балка с ржавой обшивкой
             Tooltip: ""
         }
         
         RustedPlatePillar: {
-            DisplayName: Ржавая пластинчатая колонна
+            DisplayName: Колонна с ржавой обшивкой
             Tooltip: ""
         }
         
@@ -15139,7 +15195,7 @@ Items: {
         }
 
         AnodizedWulfrumTrimWall: {
-            DisplayName: Стена из анодированной вульфрумовой окантовки
+            DisplayName: Стена с анодированной вульфрумовой окантовкой
             Tooltip: ""
         }
 
@@ -15149,7 +15205,7 @@ Items: {
         }
 
         DriftwoodWall: {
-            DisplayName: Стена из коряги
+            DisplayName: Стена из коряг
             Tooltip: ""
         }
         
@@ -15164,12 +15220,12 @@ Items: {
         }
         
         EutrophicSandWall: {
-            DisplayName: Опасная стена из эвтрофного песка
+            DisplayName: Небезопасная эвтрофная песчаная стена
             Tooltip: ""
         }
         
         EutrophicSandWallSafe: {
-            DisplayName: Стена из эвтрофного песка
+            DisplayName: Эвтрофная песчаная стена
             Tooltip: ""
         }
         
@@ -15179,7 +15235,7 @@ Items: {
         }
         
         ExoPrismPanelWallItem: {
-            DisplayName: Стена из экзо-призматической панели
+            DisplayName: Стена из экзо-призматических панелей
             Tooltip: ""
         }
         
@@ -15214,7 +15270,7 @@ Items: {
         }
         
         UnsafeNavystoneWall: {
-            DisplayName: Опасная стена из морского камня
+            DisplayName: Небезопасная стена из морского камня
             Tooltip: ""
         }
         
@@ -15239,7 +15295,7 @@ Items: {
         }
         
         PerennialBrickWall: {
-            DisplayName: Стена из многолетнего кирпича
+            DisplayName: Многолетняя кирпичная стена
             Tooltip: ""
         }
         
@@ -15249,22 +15305,22 @@ Items: {
         }
         
         PlaguedPlateWall: {
-            DisplayName: Стена из кирпича для содержания чумы
+            DisplayName: Кирпичная стена для сдерживания чумы
             Tooltip: ""
         }
         
         ProfanedCrystalWall: {
-            DisplayName: Стена из осквернённого кристалла
+            DisplayName: Осквернённая кристальная стена
             Tooltip: ""
         }
         
         ProfanedRockWall: {
-            DisplayName: Стена из осквернённого камня
+            DisplayName: Осквернённая каменная стена
             Tooltip: ""
         }
         
         ProfanedSlabWall: {
-            DisplayName: Стена из осквернённой плиты
+            DisplayName: Стена из осквернённых плит
             Tooltip: ""
         }
 
@@ -15284,7 +15340,7 @@ Items: {
         }
         
         RunicProfanedBrickWall: {
-            DisplayName: Стена из рунического осквернённого кирпича
+            DisplayName: Руническая осквернённая кирпичная стена
             Tooltip: ""
         }
         
@@ -15299,7 +15355,7 @@ Items: {
         }
 
         ShellstoneSlabWall: {
-            DisplayName: Стена из плиты ракушечника
+            DisplayName: Стена из плит ракушечника
             Tooltip: ""
         }
 
@@ -15344,27 +15400,27 @@ Items: {
         }
         
         SulphurousSandstoneWall: {
-            DisplayName: Стена из сернистого песчаника
+            DisplayName: Сернистая песчаниковая стена
             Tooltip: ""
         }
         
         SulphurousSandWall: {
-            DisplayName: Стена из сернистого песка
+            DisplayName: Сернистая песчаная стена
             Tooltip: ""
         }
         
         SulphurousShaleWall: {
-            DisplayName: Стена из сернистого сланца
+            DisplayName: Сернистая сланцевая стена
             Tooltip: ""
         }
         
         UelibloomBrickWall: {
-            DisplayName: Стена из цветонитового кирпича
+            DisplayName: Цветонитовая кирпичная стена
             Tooltip: ""
         }
         
         VoidstoneSlabWall: {
-            DisplayName: Стена из плиты пустотного камня
+            DisplayName: Стена из плит пустотного камня
             Tooltip: ""
         }
         
@@ -15404,7 +15460,7 @@ Items: {
         }
 
         WulfrumSidingWall: {
-            DisplayName: Стена из вульфрумовой облицовки
+            DisplayName: Стена с вульфрумовой облицовкой
             Tooltip: ""
         }
 
@@ -15662,7 +15718,7 @@ Items: {
         }
         
         ShellTrimBrickWall: {
-            DisplayName: Стена из кирпича с ракушечной окантовкой
+            DisplayName: Кирпичная стена с ракушечной окантовкой
             Tooltip: ""
         }
         
@@ -15672,7 +15728,7 @@ Items: {
         }
         
         MossyStone: {
-            DisplayName: Мшистый камень
+            DisplayName: Замшелый камень
             Tooltip: ""
         }
 
@@ -25441,7 +25497,7 @@ Status: {
 Tiles: {
     GiantBulb: Гигантский бутон Плантеры
     Fossil: "{$MapObject.Fossil}"
-    Column: Столб
+    Column: Колонна
     Ribs: Рёбра
     Stalagmite: Сталагмит
     Stalactite: Сталактит
@@ -25452,7 +25508,7 @@ Tiles: {
     BaroqueCello: Виолончель эпохи барокко
     Jukebox: Музыкальный автомат
     PipeOrgan: Трубный орган
-    Sconce: Светильник
+    Sconce: Бра
     Console: Консоль
     ContainmentBox: Контейнер для хранения
     Display: Дисплей
@@ -25520,11 +25576,9 @@ UI: {
         Этот штраф компенсируется возможностью гораздо чаще проводить скрытные удары
         '''
     DifficultyStatusText: "{0} {1}"
-    ModeAppend: "{0}"
-    Active: активирована
-    NotActive: деактивирована
-    InfernumActive: активирован
-    InfernumNotActive: деактивирован
+    ModeAppend: Режим {0}
+    Active: включён
+    NotActive: выключен
     DifficultyShiftText: "[c/737373:Удерживайте Shift для получения подробной информации]"
     CurrentlySelected: Выбранная сложность: {0}
     DifficultyClickText: "[c/919191:Нажмите для выбора режима сложности]"

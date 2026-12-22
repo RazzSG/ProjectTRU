@@ -33,36 +33,28 @@ public partial class CalamityModGlobalItem : GlobalItem
 
         if (item.ModItem is GemTechHeadgear or GemTechBodyArmor or GemTechSchynbaulds)
         {
-            TooltipLine donorLine = tooltips.Find(x => x.Name == "CalamityMod:DonorItem");
-            if (donorLine != null)
+            int donorIndex = tooltips.FindIndex(line => line.Name == "CalamityMod:DonorItem");
+            int lastSetBonusIndex = tooltips.FindLastIndex(line => line.Name.Contains("SetBonus") || line.Name == "CalamityMod:HoldShiftExtensionIndicator");
+
+            if (donorIndex >= 0 && donorIndex < lastSetBonusIndex)
             {
-                tooltips.Remove(donorLine);
-                int lastSetBonusIndex = tooltips.FindLastIndex(x => x.Name.Contains("SetBonus") || x.Name == "CalamityMod:HoldShiftExtensionIndicator");
-                tooltips.Insert(lastSetBonusIndex == -1 ? tooltips.Count : lastSetBonusIndex + 1, donorLine);
+                TooltipLine donorLine = tooltips[donorIndex];
+                tooltips.RemoveAt(donorIndex);
+                tooltips.Insert(lastSetBonusIndex, donorLine);
             }
         }
 
         if (item.DamageType == DamageClass.Summon || item.DamageType == DamageClass.SummonMeleeSpeed)
         {
-            TooltipLine previousLine = tooltips.Find(x => x.Mod == "Terraria" && x.Name == "Knockback");
-            if (previousLine != null)
+            TooltipLine knockback = tooltips.Find(line => line.Mod == "Terraria" && line.Name == "Knockback");
+            List<TooltipLine> tags = tooltips.FindAll(line => line.Name is "CalamityMod:FlatSummonTag" or "CalamityMod:MultiplicativeSummonTag" or "CalamityMod:CritSummonTag");
+
+            if (knockback != null && tags.Count > 0)
             {
-                TooltipLine[] tags =
-                [
-                    tooltips.Find(x => x.Name == "CalamityMod:FlatSummonTag"),
-                    tooltips.Find(x => x.Name == "CalamityMod:MultiplicativeSummonTag"),
-                    tooltips.Find(x => x.Name == "CalamityMod:CritSummonTag")
-                ];
-
                 foreach (TooltipLine tag in tags)
-                {
-                    if (tag == null)
-                        continue;
-
                     tooltips.Remove(tag);
-                    tooltips.Insert(tooltips.IndexOf(previousLine) + 1, tag);
-                    previousLine = tag;
-                }
+
+                tooltips.InsertRange(tooltips.IndexOf(knockback) + 1, tags);
             }
         }
     }

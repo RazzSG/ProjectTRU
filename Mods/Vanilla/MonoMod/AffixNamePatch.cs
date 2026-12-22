@@ -1,3 +1,5 @@
+using System;
+using System.Runtime.CompilerServices;
 using CalamityMod.Items;
 using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
@@ -8,15 +10,15 @@ using Terraria.ModLoader;
 
 namespace CalamityRuTranslate.Mods.Vanilla.MonoMod;
 
-public class AffixName : ILoadable
+public class AffixNamePatch : ILoadable
 {
-    public bool IsLoadingEnabled(Mod mod)
-    {
-        return ModInstances.Calamity == null && TranslationHelper.IsRussianLanguage;
-    }
+    private bool _useCalamityEnchantments;
+
+    public bool IsLoadingEnabled(Mod mod) => TranslationHelper.IsRussianLanguage;
 
     public void Load(Mod mod)
     {
+        _useCalamityEnchantments = ModInstances.Calamity != null && TRuConfig.Instance.CalamityModLocalization;
         On_Item.AffixName += ItemOnAffixName;
     }
 
@@ -27,98 +29,37 @@ public class AffixName : ILoadable
 
     private string ItemOnAffixName(On_Item.orig_AffixName orig, Item self)
     {
-        string result = orig.Invoke(self);
-        
-        if (self.prefix < 0 || self.prefix >= Lang.prefix.Length)
-            return result;
-        
-        string prefixText = Lang.prefix[self.prefix].Value;
-        
-        if (string.IsNullOrEmpty(prefixText))
-            return result;
-        
-        string genderedPrefix = null;
-        
-        foreach (var t in PrefixOverhaul.Instance.Prefixes)
-        {
-            if (t[0] == prefixText)
-                genderedPrefix = PrefixOverhaul.Instance.GetGenderedPrefix(t, self.type);
-        }
-
-        if (genderedPrefix != null)
-            result = result.Replace(prefixText, genderedPrefix);
-        
-        if (!self.Name.Contains('.'))
-            result = result.Replace(self.Name, self.Name.ToLower());
-
-        return result;
-    }
-}
-
-public class AffixNameWithCalamity : ILoadable
-{
-    public bool IsLoadingEnabled(Mod mod)
-    {
-        return ModInstances.Calamity != null && TRuConfig.Instance.CalamityModLocalization && TranslationHelper.IsRussianLanguage;
-    }
-
-    public void Load(Mod mod)
-    {
-        On_Item.AffixName += ItemOnAffixName;
-    }
-
-    public void Unload()
-    {
-        On_Item.AffixName -= ItemOnAffixName;
-    }
-
-    private string ItemOnAffixName(On_Item.orig_AffixName orig, Item self)
-    {
-        string result = orig.Invoke(self);
-        
-        if (self.IsAir || self.prefix < 0 || self.prefix >= Lang.prefix.Length)
+        string result = orig(self);
+        PrefixOverhaul prefixes = PrefixOverhaul.Instance;
+        if (prefixes == null || self.IsAir || self.prefix < 0 || self.prefix >= Lang.prefix.Length)
             return result;
 
         string goblinPrefix = Lang.prefix[self.prefix].Value;
-        string calamityEnchantment = null;
+        string calamityEnchantment = _useCalamityEnchantments ? GetCalamityEnchantment(self) : null;
+        bool hasEnchantment = prefixes.TryGetGenderedPrefix(calamityEnchantment, self.type, out string enchantment);
+        bool hasPrefix = prefixes.TryGetGenderedPrefix(goblinPrefix, self.type, out string prefix);
 
-        if (self.TryGetGlobalItem(out CalamityGlobalItem calamityGlobalItem) && calamityGlobalItem.AppliedEnchantment.HasValue)
-            calamityEnchantment = calamityGlobalItem.AppliedEnchantment?.Name.ToString();
-        
-        if (string.IsNullOrEmpty(goblinPrefix) && string.IsNullOrEmpty(calamityEnchantment))
-            return result;
-        
-        string genderedGoblinPrefix = null;
-        string genderedCalamityEnchant = null;
+        if (hasEnchantment)
+            result = result.Replace(calamityEnchantment, enchantment);
 
-        foreach (var t in PrefixOverhaul.Instance.Prefixes)
-        {
-            if (t[0] == goblinPrefix)
-                genderedGoblinPrefix = PrefixOverhaul.Instance.GetGenderedPrefix(t, self.type);
-            
-            if (t[0] == calamityEnchantment)
-                genderedCalamityEnchant = PrefixOverhaul.Instance.GetGenderedPrefix(t, self.type);
-        }
+        if (hasPrefix)
+            result = result.Replace(goblinPrefix, hasEnchantment ? prefix.ToLowerInvariant() : prefix);
 
-        bool enchantmentExists = false;
-        
-        if (genderedCalamityEnchant != null && calamityEnchantment != null)
-        {
-            enchantmentExists = true;
-            result = result.Replace(calamityEnchantment, genderedCalamityEnchant);
-        }
-
-        if (genderedGoblinPrefix != null && goblinPrefix != null)
-        {
-            if (enchantmentExists)
-                genderedGoblinPrefix = genderedGoblinPrefix.ToLower();
-
-            result = result.Replace(goblinPrefix, genderedGoblinPrefix);
-        }
-
-        if ((genderedGoblinPrefix != null || enchantmentExists) && !self.Name.Contains('.'))
-            result = result.Replace(self.Name, self.Name.ToLower());
+        bool hasModifier = _useCalamityEnchantments ? hasEnchantment || hasPrefix : !string.IsNullOrEmpty(goblinPrefix);
+        if (hasModifier && !self.Name.Contains('.'))
+            result = result.Replace(self.Name, self.Name.ToLowerInvariant());
 
         return result;
+    }
+    
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static string GetCalamityEnchantment(Item item)
+    {
+        ReadOnlySpan<GlobalItem> globals = item.EntityGlobals;
+        int index = ModContent.GetInstance<CalamityGlobalItem>()?.PerEntityIndex ?? -1;
+        if (index < 0 || index >= globals.Length)
+            return null;
+
+        return (globals[index] as CalamityGlobalItem)?.AppliedEnchantment?.Name.Value;
     }
 }

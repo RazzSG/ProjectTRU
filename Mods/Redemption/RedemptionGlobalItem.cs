@@ -79,7 +79,12 @@ public partial class RedemptionGlobalItem : GlobalItem
         }
 
         if (item.ModItem is BookOfBonuses)
-            ItemHelper.TranslateTooltip(tooltips, x => x.Mod == "Redemption" && x.Name == "BonusesLine", line => line.Text = line.Text.Replace("Undiscovered", "Не открыто").Replace(":Школы ", ":Школа "));
+            ItemHelper.TranslateTooltip(tooltips, x => x.Mod == "Redemption" && x.Name == "BonusesLine", line =>
+            {
+                line.Text = line.Text
+                    .Replace("Undiscovered", "Не открыто")
+                    .Replace(":Школы ", ":Школа ");
+            });
 
         if (item.shopSpecialCurrency == RedeCurrency.AntiqueDorulCurrency || item.shopSpecialCurrency == RedeCurrency.RuneChipCurrency)
         {

@@ -20,50 +20,14 @@ public class CatalystGlobalItem : GlobalItem
 
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
-        ItemHelper.TranslateTooltip(tooltips, "SetBonus", tooltip =>
+        ItemHelper.TranslateTooltip(tooltips, "SetBonus", line =>
         {
-            Player player = Main.player[Main.myPlayer];
-            string setBonusKey = Language.GetTextValue("LegacyTooltip.48");
-            string hotkey = CatalystPlayer.AsteroidVisToggleKey.TooltipHotkeyString();
-            
-            if (player.armor[0].type == ModContent.ItemType<IntergelacticHeadMagic>() &&
-                player.armor[1].type == ModContent.ItemType<IntergelacticBreastplate>() &&
-                player.armor[2].type == ModContent.ItemType<IntergelacticGreaves>())
+            if (line.Mod == "Terraria" && Main.LocalPlayer.armor[1].ModItem is IntergelacticBreastplate)
             {
-                
-                tooltip.Text = $"{setBonusKey} {Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticAll", hotkey)}\n{Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticMagic")}";
-            }
-            
-            if (player.armor[0].type == ModContent.ItemType<IntergelacticHeadMelee>() &&
-                player.armor[1].type == ModContent.ItemType<IntergelacticBreastplate>() &&
-                player.armor[2].type == ModContent.ItemType<IntergelacticGreaves>())
-            {
-                
-                tooltip.Text = $"{setBonusKey} {Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticMelee", hotkey)}";
-            }
-            
-            if (player.armor[0].type == ModContent.ItemType<IntergelacticHeadRanged>() &&
-                player.armor[1].type == ModContent.ItemType<IntergelacticBreastplate>() &&
-                player.armor[2].type == ModContent.ItemType<IntergelacticGreaves>())
-            {
-                
-                tooltip.Text = $"{setBonusKey} {Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticAll", hotkey)}\n{Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticRanged")}";
-            }
-            
-            if (player.armor[0].type == ModContent.ItemType<IntergelacticHeadRogue>() &&
-                player.armor[1].type == ModContent.ItemType<IntergelacticBreastplate>() &&
-                player.armor[2].type == ModContent.ItemType<IntergelacticGreaves>())
-            {
-                
-                tooltip.Text = $"{setBonusKey} {Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticAll", hotkey)}\n{Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticRogue")}";
-            }
-            
-            if (player.armor[0].type == ModContent.ItemType<IntergelacticHeadSummon>() &&
-                player.armor[1].type == ModContent.ItemType<IntergelacticBreastplate>() &&
-                player.armor[2].type == ModContent.ItemType<IntergelacticGreaves>())
-            {
-                
-                tooltip.Text = $"{setBonusKey} {Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticAll", hotkey)}\n{Language.GetTextValue("Mods.CatalystMod.ArmorSetBonus.IntergelacticSummon")}";
+                string unboundKey = Language.GetTextValue("Mods.CatalystMod.Common.UnboundKey");
+                string hotkey = CatalystPlayer.AsteroidVisToggleKey.TooltipHotkeyString();
+
+                line.Text = line.Text.Replace(unboundKey, hotkey);
             }
         });
     }

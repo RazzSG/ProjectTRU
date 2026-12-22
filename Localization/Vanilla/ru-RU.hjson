@@ -2518,7 +2518,7 @@
         Actuator: Актуатор
         AdamantiteBar: Адамантитовый слиток
         AdamantiteBeam: Адамантитовая балка
-        AdamantiteBeamWall: Стена из адамантитовой балки
+        AdamantiteBeamWall: Стена из адамантитовых балок
         AdamantiteBreastplate: Адамантитовый нагрудник
         AdamantiteChainsaw: Адамантитовая бензопила
         AdamantiteDrill: Адамантитовый бур
@@ -2641,7 +2641,7 @@
         AncientHallowedMask: Древняя освящённая маска
         AncientHallowedPlateMail: Древние освящённые латы
         AncientHellstoneBrick: Древний кирпич адского камня
-        AncientHellstoneBrickWall: Стена из древнего кирпича адского камня
+        AncientHellstoneBrickWall: Древняя кирпичная стена адского камня
         AncientHorn: Древний рог
         AncientIronHelmet: Древний железный шлем
         AncientMythrilBrick: Древний мифриловый кирпич
@@ -2711,7 +2711,7 @@
         ArcticDivingGear: Арктическое водолазное снаряжение
         ArgonMoss: Аргоновый мох
         ArgonMossBlock: Аргоновый моховой кирпич
-        ArgonMossBlockWall: Стена из аргонового мохового кирпича
+        ArgonMossBlockWall: Аргоновая моховая кирпичная стена
         Arkhalis: Архалис
         ArkhalisHat: Капюшон Arkhalis
         ArkhalisPants: Ботинки Arkhalis
@@ -2758,7 +2758,7 @@
         AshWoodWorkbench: Верстак из пепельного дерева
         AsphaltBlock: Асфальт
         AstraBrick: Астра-кирпич
-        AstraBrickWall: Стена из астра-кирпича
+        AstraBrickWall: Астра-кирпичная стена
         AtlanticCod: Атлантическая треска
         AuroraBorealis: Картина «Северное сияние»
         Autohammer: Автомолот
@@ -3019,15 +3019,15 @@
         BluePresent: Синий подарок
         BluePressurePlate: Синяя нажимная плита
         BlueRocket: Синяя ракета
-        BlueSlabWall: Синяя плиточная стена
-        BlueSlabWallUnsafe: Проклятая синяя плиточная стена
+        BlueSlabWall: Стена из синих плит
+        BlueSlabWallUnsafe: Проклятая стена из синих плит
         BlueSolution: Синий раствор
         BlueStainedGlass: Синий витраж
-        BlueStarryGlassBlock: Синий звёздчатый блок
-        BlueStarryGlassWall: Синяя звёздчатая стена
+        BlueStarryGlassBlock: Синий звёздный блок
+        BlueStarryGlassWall: Синяя звёздная стена
         BlueString: Синяя верёвочка
-        BlueTiledWall: Синяя вымощенная стена
-        BlueTiledWallUnsafe: Проклятая синяя вымощенная стена
+        BlueTiledWall: Синяя плиточная стена
+        BlueTiledWallUnsafe: Проклятая синяя плиточная стена
         BlueTorch: Синий факел
         BlueWrench: Синий гаечный ключ
         BlueandBlackDye: Сине-чёрный краситель
@@ -3492,7 +3492,7 @@
         CorruptFishingCrate: Искажённый ящик
         CorruptFishingCrateHard: Осквернённый ящик
         CorruptGoldfishBanner: Знамя искажённой золотой рыбки
-        CorruptGrassEcho: Стена из искажённой травы
+        CorruptGrassEcho: Искажённая травяная стена
         CorruptHardenedSand: Затвердевший эбонитовый песок
         CorruptHardenedSandWall: Стена из затвердевшего эбонитового песка
         CorruptPenguinBanner: Знамя искажённого пингвина
@@ -3505,17 +3505,17 @@
         CorruptTorch: Искажённый факел
         CorruptWaterFountain: Фонтан искажённой воды
         CorruptYoyo: Дискомфорт
-        Corruption1Echo: Искажённая поросшая стена
-        Corruption2Echo: Искажённая массивная стена
-        Corruption3Echo: Искажённая гнойная стена
-        Corruption4Echo: Искажённая отростковая стена
+        Corruption1Echo: Искажённая стена с наростами
+        Corruption2Echo: Стена из искажённой массы
+        Corruption3Echo: Искажённая стена с гнойниками
+        Corruption4Echo: Искажённая стена с отростками
         CorruptionChest: Искажённый сундук
         CorruptionKey: Искажённый ключ
         CorruptionKeyMold: Слепок для искажённого ключа
         CorruptorBanner: Знамя искажателя
         CosmicCarKey: Ключ от космокара
         CosmicEmberBrick: Космический пламенный кирпич
-        CosmicEmberBrickWall: Стена из космического пламенного кирпича
+        CosmicEmberBrickWall: Космическая пламенная кирпичная стена
         CouchGag: Картина «Диванная хохма»
         CountercurseMantra: Мантра развеивания проклятия
         CowboyHat: Ковбойская шляпа
@@ -3537,10 +3537,10 @@
         CrimeraBanner: Знамя кримеры
         CrimsandBlock: Багряный песок
         CrimslimeBanner: Знамя багряного слизня
-        Crimson1Echo: Багряная корковая стена
-        Crimson2Echo: Багряная струпная стена
-        Crimson3Echo: Багряная зубастая стена
-        Crimson4Echo: Багряная волдырчатая стена
+        Crimson1Echo: Багряная стена с коркой
+        Crimson2Echo: Багряная стена со струпьями
+        Crimson3Echo: Багряная стена с зубами
+        Crimson4Echo: Багряная стена с волдырями
         CrimsonAxeBanner: Знамя багряного топора
         CrimsonBunnyBanner: Знамя свирепого кролика
         CrimsonCampfire: Багряный костёр
@@ -3549,7 +3549,7 @@
         CrimsonFishingCrate: Багряный ящик
         CrimsonFishingCrateHard: Кровяной ящик
         CrimsonGoldfishBanner: Знамя свирепой золотой рыбки
-        CrimsonGrassEcho: Стена из багряной травы
+        CrimsonGrassEcho: Багряная травяная стена
         CrimsonGreaves: Багряные поножи
         CrimsonHardenedSand: Затвердевший багряный песок
         CrimsonHardenedSandWall: Стена из затвердевшего багряного песка
@@ -3588,7 +3588,7 @@
         CrownosWings: Крылья Crowno
         Crustography: Картина «Крабография»
         CryocoreBrick: Криогенный кирпич
-        CryocoreBrickWall: Стена из криогенного кирпича
+        CryocoreBrickWall: Криогенная кирпичная стена
         CrystalBall: Хрустальный шар
         CrystalBathtub: Кристальная ванна
         CrystalBed: Кристальная кровать
@@ -3690,7 +3690,7 @@
         DaoofPow: Дао мощь
         DarkBlueSolution: Тёмно-синий раствор
         DarkCelestialBrick: Тёмный неземной кирпич
-        DarkCelestialBrickWall: Стена из тёмного неземного кирпича
+        DarkCelestialBrickWall: Тёмная неземная кирпичная стена
         DarkHorseSaddle: Чёрное шипованное седло
         DarkLance: Протазан тьмы
         DarkMageBookMountItem: Гримуар тёмного мага
@@ -3796,8 +3796,8 @@
         DiamondStoneBlock: Алмазный камень
         DiggingMoleMinecart: Роющая кротонетка
         Dirt1Echo: Многослойная земляная стена
-        Dirt2Echo: Треснувшая земляная стена
-        Dirt3Echo: Распадающаяся земляная стена
+        Dirt2Echo: Осыпающаяся земляная стена
+        Dirt3Echo: Потрескавшаяся земляная стена
         Dirt4Echo: Волнообразная земляная стена
         DirtBlock: Земля
         DirtBomb: Земляная бомба
@@ -3807,7 +3807,7 @@
         DirtWall: Земляная стена
         Dirtfish: Землерыба
         DirtiestBlock: Земляная земля
-        DiscWall: Закруглённая стена
+        DiscWall: Дисковая стена
         DiscoBall: Диско-шар
         DiscountCard: Скидочная карта
         Discover: Картина «Открытие»
@@ -3882,13 +3882,13 @@
         DynastyBed: Восточная кровать
         DynastyBookcase: Восточный книжный шкаф
         DynastyBowl: Восточная миска
-        DynastyCandelabra: Восточный подсвечник
+        DynastyCandelabra: Большая восточная свеча
         DynastyCandle: Восточная свеча
         DynastyChair: Восточный стул
-        DynastyChandelier: Восточная люстра
+        DynastyChandelier: Большой восточный фонарь
         DynastyChest: Восточный сундук
         DynastyClock: Восточные напольные часы
-        DynastyCup: Восточная кружка
+        DynastyCup: Восточная чашка
         DynastyDoor: Восточная дверь
         DynastyDresser: Восточный комод
         DynastyLamp: Восточная напольная лампа
@@ -3912,8 +3912,8 @@
         EbonsandBlock: Эбонитовый песок
         EbonstoneBlock: Эбонит
         EbonstoneBrick: Эбонитовый кирпич
-        EbonstoneBrickWall: Стена из эбонитового кирпича
-        EbonstoneEcho: Стена из эбонита
+        EbonstoneBrickWall: Эбонитовая кирпичная стена
+        EbonstoneEcho: Эбонитовая стена
         Ebonwood: Эбонитовая древесина
         EbonwoodBathtub: Ванна из эбонитового дерева
         EbonwoodBed: Кровать из эбонитового дерева
@@ -4712,8 +4712,8 @@
         GreenPresent: Зелёный подарок
         GreenPressurePlate: Зелёная нажимная плита
         GreenRocket: Зелёная ракета
-        GreenSlabWall: Зелёная плиточная стена
-        GreenSlabWallUnsafe: Проклятая зелёная плиточная стена
+        GreenSlabWall: Стена из зелёных плит
+        GreenSlabWallUnsafe: Проклятая стена из зелёных плит
         GreenSlimeBanner: Знамя зелёного слизня
         GreenSolution: Зелёный раствор
         GreenStainedGlass: Зелёный витраж
@@ -4721,8 +4721,8 @@
         GreenStucco: Зелёная штукатурка
         GreenStuccoWall: Стена из зелёной штукатурки
         GreenThread: Зелёные нитки
-        GreenTiledWall: Зелёная вымощенная стена
-        GreenTiledWallUnsafe: Проклятая зелёная вымощенная стена
+        GreenTiledWall: Зелёная плиточная стена
+        GreenTiledWallUnsafe: Проклятая зелёная плиточная стена
         GreenTorch: Зелёный факел
         GreenWrench: Зелёный гаечный ключ
         GreenandBlackDye: Зелёно-чёрный краситель
@@ -4763,7 +4763,7 @@
         HallowedChest: Освящённый сундук
         HallowedFishingCrate: Освящённый ящик
         HallowedFishingCrateHard: Божественный ящик
-        HallowedGrassEcho: Стена из освящённой травы
+        HallowedGrassEcho: Освящённая травяная стена
         HallowedGreaves: Освящённые поножи
         HallowedHeadgear: Освящённый головной убор
         HallowedHelmet: Освящённый шлем
@@ -4799,7 +4799,7 @@
         Harpyfish: Рыба-гарпия
         HatRack: Вешалка для шляп
         Hay: Сено
-        HayWall: Стена из сена
+        HayWall: Сенная стена
         HeadlessHorsemanBanner: Знамя всадника без головы
         Headstone: Надгробие
         HealingPotion: Лечебное зелье
@@ -4829,7 +4829,7 @@
         Hellstone: Адский камень
         HellstoneBar: Слиток адского камня
         HellstoneBrick: Кирпич адского камня
-        HellstoneBrickWall: Стена из кирпича адского камня
+        HellstoneBrickWall: Кирпичная стена адского камня
         HelltowerBanner: Знамя адской башни
         HellwingBow: Лук адского крыла
         HelmetRack: Стойка для шлемов
@@ -4869,7 +4869,7 @@
         HoneyChest: Медовый сундук
         HoneyClock: Медовые напольные часы
         HoneyComb: Медовые соты
-        HoneyCup: Медовая кружка
+        HoneyCup: Медовая чашка
         HoneyDispenser: Медовый дозатор
         HoneyDoor: Медовая дверь
         HoneyDresser: Медовый комод
@@ -5015,9 +5015,9 @@
         JoustingLance: Турнирное копьё
         JuliaButterfly: Бабочка Юлия
         JuliaButterflyJar: Банка с бабочкой Юлией
-        Jungle1Echo: Лишайниковая каменная стена
-        Jungle2Echo: Лиственная стена джунглей
-        Jungle3Echo: Плющевая каменная стена
+        Jungle1Echo: Каменная стена с лишайником
+        Jungle2Echo: Стена джунглей с листвой
+        Jungle3Echo: Каменная стена с плющом
         Jungle4Echo: Стена джунглей с лозой
         JungleBatBanner: Знамя летучей мыши джунглей
         JungleCampfire: Костёр джунглей
@@ -5084,7 +5084,7 @@
         KrampusHornWallpaper: Обои с рогом Крампуса
         KryptonMoss: Криптоновый мох
         KryptonMossBlock: Криптоновый моховой кирпич
-        KryptonMossBlockWall: Стена из криптонового мохового кирпича
+        KryptonMossBlockWall: Криптоновая моховая кирпичная стена
         LacBeetleBanner: Знамя лакового жука
         LadyBug: Божья коровка
         LadyOfTheLake: Картина «Владычица озера»
@@ -5112,7 +5112,7 @@
         LaserRifle: Лазерная винтовка
         LaserRuler: Механическая линейка
         LastPrism: Последняя призма
-        Lava1Echo: Угольковая стена
+        Lava1Echo: Стена из тлеющих углей
         Lava2Echo: Пепельная стена
         Lava3Echo: Магматическая стена
         Lava4Echo: Тлеющая каменная стена
@@ -5129,7 +5129,7 @@
         LavaLamp: Лавовая лампа
         LavaMoss: Лавовый мох
         LavaMossBlock: Лавовый моховой кирпич
-        LavaMossBlockWall: Стена из лавового мохового кирпича
+        LavaMossBlockWall: Лавовая моховая кирпичная стена
         LavaRocket: Лавовая ракета
         LavaSkull: Магматический череп
         LavaSlimeBanner: Знамя лавового слизня
@@ -5261,11 +5261,11 @@
         LincolnsHood: Капюшон Raynebro
         LincolnsHoodie: Толстовка Raynebro
         LincolnsPants: Штаны Raynebro
-        LivingCursedFireBlock: Проклятый живой огонь
-        LivingDemonFireBlock: Демонический живой огонь
+        LivingCursedFireBlock: Живой проклятый огонь
+        LivingDemonFireBlock: Живой демонический огонь
         LivingFireBlock: Живой огонь
         LivingFlameDye: Краситель цвета живого пламени
-        LivingFrostFireBlock: Морозный живой огонь
+        LivingFrostFireBlock: Живой морозный огонь
         LivingGore: Картина «Живая кровь»
         LivingIchorBlock: Живой ихор
         LivingLeafWall: Стена из живой листвы
@@ -5274,7 +5274,7 @@
         LivingMahoganyWand: Ветвь живого красного дерева
         LivingOceanDye: Краситель цвета живого океана
         LivingRainbowDye: Живой радужный краситель
-        LivingUltrabrightFireBlock: Ультраяркий живой огонь
+        LivingUltrabrightFireBlock: Живой ультраяркий огонь
         LivingWoodBathtub: Ванна из живого дерева
         LivingWoodBed: Кровать из живого дерева
         LivingWoodBookcase: Книжный шкаф из живого дерева
@@ -5335,10 +5335,10 @@
         LuckyHorseshoe: Счастливая подкова
         LucyTheAxe: Люси
         LunarBar: Люминитовый слиток
-        LunarBlockNebula: Блок фрагмента туманности
-        LunarBlockSolar: Блок солнечного фрагмента
-        LunarBlockStardust: Блок фрагмента звёздной пыли
-        LunarBlockVortex: Блок вихревого фрагмента
+        LunarBlockNebula: Блок с фрагментом туманности
+        LunarBlockSolar: Блок с солнечным фрагментом
+        LunarBlockStardust: Блок с фрагментом звёздной пыли
+        LunarBlockVortex: Блок с вихревым фрагментом
         LunarBrick: Люминитовый кирпич
         LunarBrickWall: Люминитовая кирпичная стена
         LunarCraftingStation: Манипулятор древних
@@ -5429,7 +5429,7 @@
         Marshmallow: Зефир
         MarshmallowonaStick: Зефир на палочке
         MartianArmorDye: Марсианский краситель
-        MartianAstroClock: Марсианские астронапольные часы
+        MartianAstroClock: Марсианские звёздные часы
         MartianBathtub: Марсианская ванна
         MartianBed: Марсианская кровать
         MartianBrainscramblerBanner: Знамя марсианского выжигателя мозгов
@@ -5449,8 +5449,8 @@
         MartianHairDye: Марсианская краска для волос
         MartianHolobookcase: Марсианский голографический книжный шкаф
         MartianHoverCandle: Марсианская парящая свеча
-        MartianHoverChair: Марсианское парящее кресло
-        MartianLamppost: Марсианская напольная лампа
+        MartianHoverChair: Марсианский парящий стул
+        MartianLamppost: Марсианский фонарный столб
         MartianLantern: Марсианский фонарь
         MartianOfficerBanner: Знамя марсианского офицера
         MartianPetItem: Космический скейтборд
@@ -5462,7 +5462,7 @@
         MartianSink: Марсианская раковина
         MartianSofa: Марсианский диван
         MartianTable: Марсианский стол
-        MartianTableLamp: Марсианский подсвечник
+        MartianTableLamp: Марсианская настольная лампа
         MartianTeslaTurretBanner: Знамя марсианской тесла-турели
         MartianUniformHelmet: Марсианский шлем
         MartianUniformPants: Марсианские штаны
@@ -5898,7 +5898,7 @@
         OceanCrateHard: Прибрежный ящик
         OcularResonance: Картина «Окулярный резонанс»
         OgreMasterTrophy: Реликвия огра
-        OilRagSconse: Масляный фонарь
+        OilRagSconse: Масляное бра
         OldMiner: Картина «Старый шахтёр»
         OldShoe: Старый ботинок
         OmegaBanner: Знамя омеги
@@ -5970,7 +5970,7 @@
         PalladiumBreastplate: Палладиевый нагрудник
         PalladiumChainsaw: Палладиевая бензопила
         PalladiumColumn: Палладиевая колонна
-        PalladiumColumnWall: Стена из палладиевой колонны
+        PalladiumColumnWall: Стена из палладиевых колонн
         PalladiumDrill: Палладиевый бур
         PalladiumHeadgear: Палладиевый головной убор
         PalladiumHelmet: Палладиевый шлем
@@ -6038,7 +6038,7 @@
         PearlsandBlock: Жемчужный песок
         PearlstoneBlock: Жемчужный камень
         PearlstoneBrick: Кирпич жемчужного камня
-        PearlstoneBrickWall: Кирпичная стена из жемчужного камня
+        PearlstoneBrickWall: Кирпичная стена жемчужного камня
         PearlstoneEcho: Стена из жемчужного камня
         Pearlwood: Жемчужная древесина
         PearlwoodBathtub: Ванна из жемчужного дерева
@@ -6144,13 +6144,13 @@
         PinkPaint: Розовая краска
         PinkPearl: Розовая жемчужина
         PinkPricklyPear: Розовая опунция
-        PinkSlabWall: Розовая плиточная стена
-        PinkSlabWallUnsafe: Проклятая розовая плиточная стена
+        PinkSlabWall: Стена из розовых плит
+        PinkSlabWallUnsafe: Проклятая стена из розовых плит
         PinkSlimeBlock: Розовая затвердевшая слизь
         PinkString: Розовая верёвочка
         PinkThread: Розовые нитки
-        PinkTiledWall: Розовая вымощенная стена
-        PinkTiledWallUnsafe: Проклятая розовая вымощенная стена
+        PinkTiledWall: Розовая плиточная стена
+        PinkTiledWallUnsafe: Проклятая розовая плиточная стена
         PinkTorch: Розовый факел
         PinkVase: Розовая ваза
         PinkandBlackDye: Розово-чёрный краситель
@@ -6389,7 +6389,7 @@
         RainbowHairDye: Радужная краска для волос
         RainbowMoss: Гелиевый мох
         RainbowMossBlock: Гелиевый моховой кирпич
-        RainbowMossBlockWall: Стена из гелиевого мохового кирпича
+        RainbowMossBlockWall: Гелиевая моховая кирпичная стена
         RainbowRod: Радужный жезл
         RainbowSlimeBanner: Знамя радужного слизня
         RainbowString: Радужная верёвочка
@@ -6542,9 +6542,9 @@
         RocketLauncher: Ракетомёт
         Rockfish: Рыба-камень
         Rocks1Echo: Обветшалая каменная стена
-        Rocks2Echo: Сталактитовая каменная стена
-        Rocks3Echo: Испещрённая каменная стена
-        Rocks4Echo: Потресканная каменная стена
+        Rocks2Echo: Каменная стена со сталактитами
+        Rocks3Echo: Пятнистая каменная стена
+        Rocks4Echo: Расколотая каменная стена
         RodOfHarmony: Жезл гармонии
         RodofDiscord: Жезл раздора
         RollingCactus: Перекати-кактус
@@ -6807,12 +6807,12 @@
         SilkRope: Шёлковая верёвка
         SilkRopeCoil: Моток шёлковой верёвки
         SillyBalloonGreen: Нелепый зелёный надувной шарик
-        SillyBalloonGreenWall: Стена из нелепого зелёного надувного шарика
+        SillyBalloonGreenWall: Стена из нелепых зелёных надувных шариков
         SillyBalloonMachine: Машина для нелепых надувных шариков
         SillyBalloonPink: Нелепый розовый надувной шарик
-        SillyBalloonPinkWall: Стена из нелепого розового надувного шарика
+        SillyBalloonPinkWall: Стена из нелепых розовых надувных шариков
         SillyBalloonPurple: Нелепый пурпурный надувной шарик
-        SillyBalloonPurpleWall: Стена из нелепого пурпурного надувного шарика
+        SillyBalloonPurpleWall: Стена из нелепых пурпурных надувных шариков
         SillyBalloonTiedGreen: Нелепый привязанный зелёный надувной шарик
         SillyBalloonTiedPink: Нелепый привязанный розовый надувной шарик
         SillyBalloonTiedPurple: Нелепый привязанный пурпурный надувной шарик
@@ -6958,7 +6958,7 @@
         Snowball: Снежок
         SnowballCannon: Снежковая пушка
         SnowballLauncher: Снежкомёт
-        SnowflakeWallpaper: Обои с снежинками
+        SnowflakeWallpaper: Обои со снежинками
         SnowmanCannon: Пушка снеговика
         SnowmanGangstaBanner: Знамя снеговика-гангстера
         Sofa: Диван
@@ -7255,7 +7255,7 @@
         StoneDoor: Каменная дверь
         StonePlatform: Каменная платформа
         StoneSlab: Каменная плита
-        StoneSlabWall: Стена из каменной плиты
+        StoneSlabWall: Стена из каменных плит
         StoneWall: Каменная стена
         Stopwatch: Секундомер
         StormTigerStaff: Посох пустынного тигра
@@ -7320,7 +7320,7 @@
         TackleBox: Ящик рыбацких снастей
         TacticalShotgun: Боевой дробовик
         TacticalSkeletonBanner: Знамя скелета-штурмовика
-        TallGate: Ворота
+        TallGate: Высокие ворота
         TallyCounter: Счётчик
         TamOShanter: Тэм-о-шентер
         TargetDummy: Тренировочный манекен
@@ -7508,7 +7508,7 @@
         ToiletPumpkin: Тыквенный унитаз
         ToiletRichMahogany: Унитаз из красного дерева
         ToiletShadewood: Унитаз из мрачного дерева
-        ToiletSlime: Слизневый унитаз
+        ToiletSlime: Слизевой унитаз
         ToiletSpider: Паучий унитаз
         ToiletSpooky: Жуткий унитаз
         ToiletSteampunk: Паромеханический унитаз
@@ -7677,7 +7677,7 @@
         VioletHusk: Фиолетовый хитин
         VioletMoss: Неоновый мох
         VioletMossBlock: Неоновый моховой кирпич
-        VioletMossBlockWall: Стена из неонового мохового кирпича
+        VioletMossBlockWall: Неоновая моховая кирпичная стена
         VioletPaint: Фиолетовая краска
         VioletString: Фиолетовая верёвочка
         VioletandBlackDye: Фиолетово-чёрный краситель
@@ -7889,7 +7889,7 @@
         XenoStaff: Ксенопосох
         XenonMoss: Ксеноновый мох
         XenonMossBlock: Ксеноновый моховой кирпич
-        XenonMossBlockWall: Стена из ксенонового мохового кирпича
+        XenonMossBlockWall: Ксеноновая моховая кирпичная стена
         Xenopopper: Ксеновзрывник
         Yelets: Елец
         YellowAndGreenBulb: Жёлто-зелёные ёлочные игрушки

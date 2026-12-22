@@ -10,7 +10,6 @@ using Terraria.ModLoader;
 using ThoriumMod;
 using ThoriumMod.Items;
 using ThoriumMod.Items.ArcaneArmor;
-using ThoriumMod.Items.BardItems;
 using ThoriumMod.Items.BossFallenBeholder;
 using ThoriumMod.Items.BossLich;
 using ThoriumMod.Items.BossThePrimordials.Aqua;
@@ -113,53 +112,36 @@ public class ThoriumGlobalItem : GlobalItem
 
         if (item.type == ModContent.ItemType<SoulLink>())
         {
-            ItemHelper.TranslateTooltip(tooltips, "TransformationTag2", tooltip =>
-            {
-                tooltip.Text = "-Раннее тестирование-";
-            });
+            const string key = "Mods.ThoriumMod.Items.SoulLink";
+
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "TransformationTag2", line => line.Text = Language.GetTextValue($"{key}.EarlyTesting"));
             
-            ItemHelper.TranslateTooltip(tooltips, "transformationText", _ =>
+            TooltipLine leftClick = tooltips.Find(l => l?.Mod == "ThoriumMod" && l.Name == "transformationText2");
+            string rightClickKey = $"{key}.Default";
+            if (leftClick != null)
             {
-                tooltips.ReplaceText("Right click to throw a volley of acorns", "Нажмите ПКМ, чтобы бросить залп жёлудей");
-                tooltips.ReplaceText("Right click to release a toxic haze on either side of you", "Нажмите ПКМ, чтобы создать ядовитый дым с обеих сторон от вас");
-                tooltips.ReplaceText("Right click to leave a trail of burning napalm", "Нажмите ПКМ, чтобы оставить след из горящего напалма");
-                tooltips.ReplaceText("Right click to blow a larger bubble that stuns enemies or replenishes ally breath", "Нажмите ПКМ, чтобы надуть огромный пузырь, который оглушает врагов или восстанавливает запас воздуха союзника");
-                tooltips.ReplaceText("Right click to spit a bouncing globule of blood at the cost of 4 life", "Нажмите ПКМ, чтобы выплюнуть отскакивающую каплю крови за 4 единицы здоровья");
-                tooltips.ReplaceText("Right click to belch a volley of coins", "Нажмите ПКМ, чтобы изрыгнуть залп монет");
-                tooltips.ReplaceText("Right click to harden your carapace, giving you damage reduction and a thorns effect briefly", "Нажмите ПКМ, чтобы укрепить свой панцирь, временно увеличив стойкость к урону и добавив эффект шипов");
-                tooltips.ReplaceText("Right click to drop a large scale timed explosive", "Нажмите ПКМ, чтобы установить большой взрывчатый заряд с таймером");
-                tooltips.ReplaceText("Allows you to use unique abilities while transformed", "Позволяет использовать уникальные способности после превращения");
-            });
-            
-            ItemHelper.TranslateTooltip(tooltips, "transformationText2", _ =>
-            {
-                tooltips.ReplaceText("Left click to dash forward, damaging an enemy in the process", "Нажмите ЛКМ, чтобы совершить рывок вперёд и нанести при этом урон врагу");
-                tooltips.ReplaceText("Left click to spit a heavy bubble that deals increased damage to poisoned enemies", "Нажмите ЛКМ, чтобы выплюнуть тяжёлый пузырь, который наносит увеличенный урон отравленным врагам");
-                tooltips.ReplaceText("Left click to spit a stream of burning lava", "Нажмите ЛКМ, чтобы выплюнуть струю раскалённой лавы");
-                tooltips.ReplaceText("Left click to release a water-bound bubble stream", "Нажмите ЛКМ, чтобы выпустить водяной поток пузырей");
-                tooltips.ReplaceText("Left click to fire pair of life stealing teeth", "Нажмите ЛКМ, чтобы выпустить пару зубов, крадущих здоровье");
-                tooltips.ReplaceText("Left click to leap forward, damaging an enemy in the process", "Нажмите ЛКМ, чтобы прыгнуть вперёд и нанести при этом урон врагу");
-                tooltips.ReplaceText("Left click to release a storm of venomous beetle needles", "Нажмите ЛКМ, чтобы выпустить шквал ядовитых жучьих игл");
-                tooltips.ReplaceText("Left click to place a timed explosive that boosts you upwards", "Нажмите ЛКМ, чтобы разместить взрывчатку с таймером, которая запустит вас вверх");
-            });
-            
-            ItemHelper.TranslateTooltip(tooltips, "transformationText3", _ =>
-            {
-                tooltips.ReplaceText("15 symbiotic damage", "15 ед. симбиотического урона");
-                tooltips.ReplaceText("12 symbiotic damage", "12 ед. симбиотического урона");
-                tooltips.ReplaceText("10 symbiotic damage", "10 ед. симбиотического урона");
-                tooltips.ReplaceText("50 symbiotic damage", "50 ед. симбиотического урона");
-                tooltips.ReplaceText("38 symbiotic damage", "38 ед. симбиотического урона");
-                tooltips.ReplaceText("65 symbiotic damage", "65 ед. симбиотического урона");
-            });
+                string form = MountLoader.GetMount(Main.LocalPlayer.mount.Type)?.Name;
+                string leftClickKey = $"{key}.{form}.LeftClick";
+                rightClickKey = $"{key}.{form}.RightClick";
+
+                if (Language.Exists(leftClickKey))
+                    leftClick.Text = Language.GetTextValue(leftClickKey);
+            }
+
+            if (Language.Exists(rightClickKey))
+                ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "transformationText", line => line.Text = Language.GetTextValue(rightClickKey));
+
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "transformationText3", line => line.Text = Language.GetTextValue($"{key}.Damage", line.Text.Split(' ')[0]));
         }
         
         if (item.type == ModContent.ItemType<VoidPlanter>())
         {
-            ItemHelper.TranslateTooltip(tooltips, "Healing", tooltip =>
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "Healing", line =>
             {
-                tooltips.ReplaceText($"Heals player life equal to {tooltip.Text.Split(' ')[5]} of the last damage they took", $"Восстанавливает здоровье игрока в размере {tooltip.Text.Split(' ')[5]} от последнего полученного им урона");
-                tooltips.ReplaceText("Max", "максимум");
+                line.Text = line.Text
+                    .Replace("Heals player life equal to ", "Восстанавливает здоровье игрока в размере ")
+                    .Replace(" of the last damage they took", " от последнего полученного им урона")
+                    .Replace("(Max)", "(максимум)");
             });
         }
         
@@ -192,13 +174,20 @@ public class ThoriumGlobalItem : GlobalItem
             });
         }
         
-        if (item.type == ModContent.ItemType<HolyHammer>())
+        if (item.ModItem is HolyHammer or SmitingHammer)
         {
-            ItemHelper.TranslateTooltip(tooltips, "HealerAmount", tooltip =>
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "HealerAmount", line =>
             {
-                tooltips.ReplaceText("Right click to heal all nearby allies equal to your bonus healing", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на величину, равную вашему бонусному исцелению");
-                tooltips.ReplaceText($"Right click to heal all nearby allies by {tooltip.Text.Split(' ')[8]} life", $"Нажмите ПКМ, чтобы исцелить всех ближайших союзников на {tooltip.Text.Split(' ')[8]} ед. здоровья");
-                tooltips.ReplaceText("Max", "максимум");
+                if (line.Text.StartsWith("Right click to heal all nearby allies"))
+                {
+                    line.Text = line.Text
+                        .Replace("Right click to heal all nearby allies equal to your bonus healing", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на величину, равную вашему бонусному исцелению")
+                        .Replace("Right click to heal all nearby allies equal to the weapon's holy charges", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на величину, равную числу зарядов святости оружия")
+                        .Replace("Right click to heal all nearby allies by ", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на ")
+                        .Replace(" life", " ед. здоровья")
+                        .Replace("(Max)", "(максимум)")
+                        .Replace(" at twice the mana cost", " при двойном расходе маны");
+                }
             });
         }
         
@@ -207,16 +196,6 @@ public class ThoriumGlobalItem : GlobalItem
             ItemHelper.TranslateTooltip(tooltips, "CritChance", tooltip =>
             {
                 tooltip.Text = "5% шанс критического удара";
-            });
-        }
-        
-        if (item.type == ModContent.ItemType<SmitingHammer>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "HealerAmount", tooltip =>
-            {
-                tooltips.ReplaceText("Right click to heal all nearby allies equal to the weapon's holy charges at twice the mana cost", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на величину, равную числу зарядов святости оружия при двойном расходе маны");
-                tooltips.ReplaceText($"Right click to heal all nearby allies by {tooltip.Text.Split(' ')[8]} life at twice the mana cost", $"Нажмите ПКМ, чтобы исцелить всех ближайших союзников на {tooltip.Text.Split(' ')[8]} ед. здоровья при двойном расходе маны");
-                tooltips.ReplaceText("Right click to heal all nearby allies by 20 life (Max) at twice the mana cost", "Нажмите ПКМ, чтобы исцелить всех ближайших союзников на 20 ед. здоровья (максимум) при двойном расходе маны");
             });
         }
         
@@ -238,12 +217,15 @@ public class ThoriumGlobalItem : GlobalItem
         
         if (item.type == ModContent.ItemType<LargePopcorn>())
         {
-            ItemHelper.TranslateTooltip(tooltips, "HealerAmount", _ =>
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "HealerAmount", line =>
             {
-                tooltips.ReplaceText("Heals ally and player life by 1", "Лечит союзника и игрока на 1 ед. здоровья");
-                tooltips.ReplaceText("Popcorn does not apply on heal effects when consumed", "Употребление попкорна не активирует эффекты, срабатывающие при исцелении");
-                tooltips.ReplaceText($"Throws out ({3 + Main.LocalPlayer.GetThoriumPlayer().healBonus}) eatable popcorn kernels", $"Бросает съедобные зёрна попкорна: ({3 + Main.LocalPlayer.GetThoriumPlayer().healBonus})");
-                tooltips.ReplaceText($"Up to ({(3 + Main.LocalPlayer.GetThoriumPlayer().healBonus) * 3}) kernels may be out at once", $"Одновременно может быть брошено до ({(3 + Main.LocalPlayer.GetThoriumPlayer().healBonus) * 3}) зёрен попкорна");
+                line.Text = line.Text
+                    .Replace("Heals ally and player life by 1", "Лечит союзника и игрока на 1 ед. здоровья")
+                    .Replace("Throws out ", "Бросает съедобные зёрна попкорна (")
+                    .Replace(" eatable popcorn kernels", " шт.)")
+                    .Replace("Up to ", "Одновременно можно разбросать до ")
+                    .Replace(" kernels may be out at once", " зёрен попкорна")
+                    .Replace("Popcorn does not apply on heal effects, but briefly grants life recovery", "Попкорн не активирует эффекты, срабатывающие при исцелении, но ненадолго ускоряет восстановление здоровья");
             });
         }
         
@@ -287,56 +269,28 @@ public class ThoriumGlobalItem : GlobalItem
             });
         }
         
-        if (item.type == ModContent.ItemType<BoneGrip>() || item.type == ModContent.ItemType<MagnetoGrip>() || item.type == ModContent.ItemType<PaddedGrip>())
+        if (item.ModItem is BoneGrip or MagnetoGrip or PaddedGrip)
         {
-            ItemHelper.TranslateTooltip(tooltips, "DisplayAmount", tooltip =>
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "DisplayAmount", line =>
             {
-                int startIndex = tooltip.Text.LastIndexOf(':') + 1;
-                int endIndex = tooltip.Text.LastIndexOf(' ');
-                string duplicatesStr = tooltip.Text.Substring(startIndex, endIndex - startIndex);
-                if (int.TryParse(duplicatesStr, out int value))
-                {
-                    string color = (new Color(250, 210, 45) * (Main.mouseTextColor / 255f)).Hex3();
-                    string items = LocalizedText.ApplyPluralization("{^0:предмет;предмета;предметов}", value);
-                    tooltip.Text = $"Продублировано: [c/{color}:{duplicatesStr} {items}]";
-                }
-            });
-        }
-        
-        if (item.type == ModContent.ItemType<MusicPlayerDamage>() || item.type == ModContent.ItemType<TunePlayerDamage>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
-            {
-                tooltips.ReplaceText("медный", "медных");
-            });
-        }
-        
-        if (item.type == ModContent.ItemType<MusicPlayerDamageResistance>() || item.type == ModContent.ItemType<TunePlayerDamageResistance>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
-            {
-                tooltips.ReplaceText("струнный", "струнных");
-            });
-        }
-        
-        if (item.type == ModContent.ItemType<MusicPlayerLifeRegen>() || item.type == ModContent.ItemType<TunePlayerLifeRegen>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
-            {
-                tooltips.ReplaceText("духовой", "духовых");
-            });
-        }
-        
-        if (item.type == ModContent.ItemType<MusicPlayerMovementSpeed>() || item.type == ModContent.ItemType<TunePlayerMovementSpeed>())
-        {
-            ItemHelper.TranslateTooltip(tooltips, "Tooltip0", _ =>
-            {
-                tooltips.ReplaceText("ударный", "ударных");
+                int count = Main.LocalPlayer.GetThoriumPlayer().accGripDuplicates;
+                string color = (new Color(250, 210, 45) * (Main.mouseTextColor / 255f)).Hex3();
+                line.Text = Language.GetTextValue("Mods.ThoriumMod.Common.Tooltips.GripDuplicates", count, color);
             });
         }
         
         if (item.ModItem is ThoriumItem thoriumItem)
         {
+            if (thoriumItem.radiantLifeCost > 0)
+            {
+                ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "Terraria" && l.Name == "UseMana", line =>
+                {
+                    line.Text = line.Text
+                        .Replace(" & ", " и ")
+                        .Replace(" life", " ед. здоровья");
+                });
+            }
+
             if (thoriumItem.healType == HealType.LifeSteal)
             {
                 ItemHelper.TranslateTooltip(tooltips, l => l.Name == "HealerAmount", tooltip =>
@@ -492,47 +446,31 @@ public class ThoriumGlobalItem : GlobalItem
             });
         }
         
-        ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "ThoriumMod/AccessoryDamage", _ =>
+        ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "ThoriumMod/AccessoryDamage", line =>
         {
-            tooltips.ReplaceText("% basic damage", "% базового урона");
-            tooltips.ReplaceText("basic damage", "ед. базового урона");
+            line.Text = line.Text
+                .Replace("% basic damage", "% базового урона")
+                .Replace("basic damage", "ед. базового урона");
         });
         
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "RealityTag", tooltip =>
+        ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name is "RealityTag" or "TransformationTag" or "ThrowerTag" or "HealerTag", line =>
         {
-            tooltip.Text = "-Разрушитель реальности-";
+            line.Text = Language.GetTextValue($"Mods.ThoriumMod.Common.Tooltips.{line.Name}");
         });
-        
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "TransformationTag", tooltip =>
+
+        if (item.ModItem is ScytheItem scythe)
         {
-            tooltip.Text = "-Превращение-";
-        });
-        
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "ThrowerTag", tooltip =>
-        {
-            tooltip.Text = "-Метатель-";
-        });
-        
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "HealerTag", tooltip =>
-        {
-            tooltip.Text = "-Целитель-";
-        });
-        
-        ItemHelper.TranslateTooltip(tooltips, l => l.Name == "ScytheSoulCharge", tooltip =>
-        {
-            string[] parts = tooltip.Text.Split(' ');
-            string scytheSoulCharge = parts[1];
-            if (int.TryParse(scytheSoulCharge, out int value))
+            ItemHelper.TranslateTooltip(tooltips, l => l.Mod == "ThoriumMod" && l.Name == "ScytheSoulCharge", line =>
             {
-                string valueSuffix = LocalizedText.ApplyPluralization("{^0:эссенцию;эссенции}", value);
-                tooltip.Text = $"Даёт {scytheSoulCharge} {valueSuffix} души при прямом попадании";
-            }
-        });
+                line.Text = Language.GetTextValue("Mods.ThoriumMod.Common.Tooltips.ScytheSoulCharge", scythe.scytheSoulCharge);
+            });
+        }
         
-        ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "ThoriumMod/ThrowerAmount", _ =>
+        ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "ThoriumMod/ThrowerAmount", line =>
         {
-            tooltips.ReplaceText("Hold right click to store up to", "Удерживайте ПКМ, чтобы накопить до");
-            tooltips.ReplaceText("needles", "игл");
+            line.Text = line.Text
+                .Replace("Hold right click to store up to", "Удерживайте ПКМ, чтобы накопить до")
+                .Replace("needles", "игл");
         });
     }
 }

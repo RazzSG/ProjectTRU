@@ -1,7 +1,5 @@
-using System.Threading.Tasks;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
-using Microsoft.Xna.Framework;
 using ReLogic.Content;
 using ReLogic.Graphics;
 using Terraria;
@@ -10,15 +8,14 @@ using Terraria.ModLoader;
 
 namespace CalamityRuTranslate.Core.Loaders;
 
+[Autoload(Side = ModSide.Client)]
 public class TerrariaFontsLoader : ModSystem
 {
-    private TaskCompletionSource<bool> _unloadTCS;
-    private bool _hasBackups;
-    private Asset<DynamicSpriteFont>[] _combatTextBackup;
-    private Asset<DynamicSpriteFont> _deathTextBackup;
     private Asset<DynamicSpriteFont> _itemStackBackup;
     private Asset<DynamicSpriteFont> _mouseTextBackup;
-    
+    private Asset<DynamicSpriteFont> _deathTextBackup;
+    private Asset<DynamicSpriteFont>[] _combatTextBackup;
+
     public override bool IsLoadingEnabled(Mod mod)
     {
         return TRuConfig.Instance.NewRussianTerrariaFont && TranslationHelper.IsRussianLanguage;
@@ -26,60 +23,48 @@ public class TerrariaFontsLoader : ModSystem
 
     public override void Load()
     {
-        if (Main.dedServ)
-            return;
+        Asset<DynamicSpriteFont> itemStack = LoadFont("Item_Stack");
+        Asset<DynamicSpriteFont> mouseText = LoadFont("Mouse_Text");
+        Asset<DynamicSpriteFont> deathText = LoadFont("Death_Text");
+        Asset<DynamicSpriteFont>[] combatText = [LoadFont("Combat_Text"), LoadFont("Combat_Crit")];
 
-        _combatTextBackup = FontAssets.CombatText;
-        _deathTextBackup = FontAssets.DeathText;
         _itemStackBackup = FontAssets.ItemStack;
         _mouseTextBackup = FontAssets.MouseText;
-        _hasBackups = true;
+        _deathTextBackup = FontAssets.DeathText;
+        _combatTextBackup = FontAssets.CombatText;
 
-        FontAssets.ItemStack = Mod.Assets.Request<DynamicSpriteFont>("Assets/Fonts/Item_Stack", AssetRequestMode.ImmediateLoad);
-        FontAssets.MouseText = Mod.Assets.Request<DynamicSpriteFont>("Assets/Fonts/Mouse_Text", AssetRequestMode.ImmediateLoad);
-        FontAssets.DeathText = Mod.Assets.Request<DynamicSpriteFont>("Assets/Fonts/Death_Text", AssetRequestMode.ImmediateLoad);
-        FontAssets.CombatText = new[]
-        {
-            Mod.Assets.Request<DynamicSpriteFont>("Assets/Fonts/Combat_Text", AssetRequestMode.ImmediateLoad),
-            Mod.Assets.Request<DynamicSpriteFont>("Assets/Fonts/Combat_Crit", AssetRequestMode.ImmediateLoad)
-        };
+        FontAssets.ItemStack = itemStack;
+        FontAssets.MouseText = mouseText;
+        FontAssets.DeathText = deathText;
+        FontAssets.CombatText = combatText;
+    }
 
-        Main.OnPreDraw += PreDraw;
+    private Asset<DynamicSpriteFont> LoadFont(string name)
+    {
+        return Mod.Assets.Request<DynamicSpriteFont>($"Assets/Fonts/{name}", AssetRequestMode.ImmediateLoad);
     }
 
     public override void Unload()
     {
-        if (!Main.dedServ)
-        {
-            _unloadTCS = new TaskCompletionSource<bool>();
-            _unloadTCS.Task.Wait();
-            Main.OnPreDraw -= PreDraw;
-        }
+        if (_combatTextBackup == null)
+            return;
+
+        if (Program.IsMainThread)
+            RestoreFonts();
+        else
+            Main.RunOnMainThread(RestoreFonts).GetAwaiter().GetResult();
     }
 
-    private void PreDraw(GameTime obj)
+    private void RestoreFonts()
     {
-        if (_unloadTCS != null)
-        {
-            UnloadFonts();
-            _unloadTCS.SetResult(true);
-            _unloadTCS = null;
-        }
-    }
+        FontAssets.ItemStack = _itemStackBackup;
+        FontAssets.MouseText = _mouseTextBackup;
+        FontAssets.DeathText = _deathTextBackup;
+        FontAssets.CombatText = _combatTextBackup;
 
-    private void UnloadFonts()
-    {
-        if (_hasBackups)
-        {
-            FontAssets.CombatText = _combatTextBackup;
-            FontAssets.DeathText = _deathTextBackup;
-            FontAssets.ItemStack = _itemStackBackup;
-            FontAssets.MouseText = _mouseTextBackup;
-            _combatTextBackup = null;
-            _deathTextBackup = null;
-            _itemStackBackup = null;
-            _mouseTextBackup = null;
-            _hasBackups = false;
-        }
+        _itemStackBackup = null;
+        _mouseTextBackup = null;
+        _deathTextBackup = null;
+        _combatTextBackup = null;
     }
 }

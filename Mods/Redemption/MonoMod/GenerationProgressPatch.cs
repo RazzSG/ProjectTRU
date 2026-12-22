@@ -26,7 +26,8 @@ public class GenerationProgressPatch : OnPatcher
     private static string TranslateMessage(string message)
     {
         if (message.StartsWith("Putting spirits to rest..", StringComparison.Ordinal))
-            return message.Replace("Putting spirits to rest..", "Упокоение духов... ")
+            return message
+                .Replace("Putting spirits to rest..", "Упокоение духов... ")
                 .Replace("Assassin's Tomb", "Гробница убийцы")
                 .Replace("Old Man's Tomb", "Гробница старика")
                 .Replace("Frozen Tomb", "Замёрзшая гробница")
@@ -36,14 +37,16 @@ public class GenerationProgressPatch : OnPatcher
                 .Replace("Failsafe: Ignoring other biome tiles", "Запасной вариант — игнорируем блоки других биомов");
 
         if (message.StartsWith("Ruining buildings...", StringComparison.Ordinal))
-            return message.Replace("Ruining buildings...", "Превращение построек в руины...")
+            return message
+                .Replace("Ruining buildings...", "Превращение построек в руины...")
                 .Replace("Chapel", " Часовня")
                 .Replace("Finding Flat Ground", " Поиск ровной площадки")
                 .Replace("Finding literally anywhere to place this darn chapel", " Куда бы уже впихнуть эту чёртову часовню?")
                 .Replace("Finding literally anywhere to place this darn ruin", " Куда бы уже впихнуть эти чёртовы руины?");
 
         if (message.StartsWith("Thinking with portals...", StringComparison.Ordinal))
-            return message.Replace("Thinking with portals...", "Мыслим порталами... ")
+            return message
+                .Replace("Thinking with portals...", "Мыслим порталами... ")
                 .Replace("Surface Portal", "Портал на поверхности")
                 .Replace("Underground Portal", "Подземный портал")
                 .Replace("Golden Gateway", "Золотые врата")
@@ -99,10 +102,15 @@ public class GenerationProgressPatch : OnPatcher
                 "Do not find our Oasis." => "Не ищи наш Оазис.",
                 "Do find my Oasis." => "Найди мой Оазис.",
                 "Do find our Oasis." => "Найди наш Оазис.",
-                _ => text.Replace("You cannot ", "Ты не можешь ").Replace("You can ", "Ты можешь ")
-                    .Replace("kill me", "убить меня").Replace("kill us", "убить нас")
-                    .Replace("help me", "помочь мне").Replace("help us", "помочь нам")
-                    .Replace("save me", "спасти меня").Replace("save us", "спасти нас")
+                _ => text
+                    .Replace("You cannot ", "Ты не можешь ")
+                    .Replace("You can ", "Ты можешь ")
+                    .Replace("kill me", "убить меня")
+                    .Replace("kill us", "убить нас")
+                    .Replace("help me", "помочь мне")
+                    .Replace("help us", "помочь нам")
+                    .Replace("save me", "спасти меня")
+                    .Replace("save us", "спасти нас")
             };
             return prefix + translation + "]";
         }

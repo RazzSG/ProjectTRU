@@ -546,7 +546,7 @@ Items: {
     }
     
     StarlitCampfire: {
-        DisplayName: Звёздный костер
+        DisplayName: Звёздный костёр
         Tooltip: ""
     }
     

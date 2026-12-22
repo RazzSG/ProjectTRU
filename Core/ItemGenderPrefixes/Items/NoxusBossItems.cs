@@ -1,42 +1,14 @@
-﻿using System.Collections.Generic;
-using CalamityRuTranslate.Common;
-using CalamityRuTranslate.Common.Utilities;
+﻿namespace CalamityRuTranslate.Core.ItemGenderPrefixes.Items;
 
-namespace CalamityRuTranslate.Core.ItemGenderPrefixes.Items;
-
-public class NoxusBossItems : IItemGender
+internal static class NoxusBossItems
 {
-    public List<int> Feminine => new();
+    public static readonly string[] Neuter =
+    [
+        "DeificTouch",
+    ];
 
-    public List<int> Neuter
-    {
-        get
-        {
-            string[] items = {
-                "DeificTouch"
-            };
-    
-            if (ModInstances.NoxusBoss != null)
-            {
-                return TranslationHelper.GetItemTypesFromMod(items, "NoxusBoss");
-            }
-            return new List<int>();
-        }
-    }
-
-    public List<int> Plural
-    {
-        get
-        {
-            string[] items = {
-                "DivineWings"
-            };
-    
-            if (ModInstances.NoxusBoss != null)
-            {
-                return TranslationHelper.GetItemTypesFromMod(items, "NoxusBoss");
-            }
-            return new List<int>();
-        }
-    }
+    public static readonly string[] Plural =
+    [
+        "DivineWings",
+    ];
 }

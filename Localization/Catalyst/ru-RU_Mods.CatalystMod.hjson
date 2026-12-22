@@ -241,7 +241,7 @@ Items: {
     }
 
     MetanovaBrick: {
-        DisplayName: Кирпич метановы
+        DisplayName: Колонна метановы
         Tooltip: ""
     }
 
@@ -897,8 +897,8 @@ AstrageldonAntiCheat:
     '''
 
 Keybinds: {
-    "Influx Cluster.DisplayName": Потоковый кластер
-    "Toggle Intergelactic Setbonus Visibility.DisplayName": Межгелектический бонус комплекта
+    InfluxCluster.DisplayName: Потоковый кластер
+    ToggleIntergelacticSetbonusVisibility.DisplayName: Межгелектический бонус комплекта
 }
 
 Biomes: {

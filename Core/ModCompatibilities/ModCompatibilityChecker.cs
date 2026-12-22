@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -11,15 +12,14 @@ namespace CalamityRuTranslate.Core.ModCompatibilities;
 [Autoload(Side = ModSide.Client)]
 public class ModCompatibilityChecker : ModSystem
 {
-    public UserInterface CompatibilityUIManager;
-    public ModCompatibilityUI ModCompatibilityUI { get; private set; }
-    
+    private UserInterface _warningUI;
+
     private readonly ModCompatibilityInfo[] _modCompatibilityInfo =
     [
         new("CalamityMod", new Version(2, 2, 4), TRuConfig.Instance.CalamityModLocalization),
         new("CatalystMod", new Version(1, 1, 8), TRuConfig.Instance.CatalystLocalization),
-        new("Fargowiltas", new Version(3, 4, 0, 1), TRuConfig.Instance.FargowiltasLocalization),
-        new("FargowiltasSouls", new Version(2, 0, 0, 5), TRuConfig.Instance.FargowiltasSoulsLocalization),
+        new("Fargowiltas", new Version(3, 4, 0, 2), TRuConfig.Instance.FargowiltasLocalization),
+        new("FargowiltasSouls", new Version(2, 0, 0, 6), TRuConfig.Instance.FargowiltasSoulsLocalization),
         new("InfernumMode", new Version(2, 0, 1, 34), TRuConfig.Instance.InfernumModeLocalization),
         new("NoxusBoss", new Version(1, 2, 31), TRuConfig.Instance.NoxusBossLocalization),
         new("Redemption", new Version(0, 8, 0, 5020), TRuConfig.Instance.RedemptionLocalization),
@@ -33,51 +33,46 @@ public class ModCompatibilityChecker : ModSystem
         return TranslationHelper.IsRussianLanguage;
     }
 
-    public override void Load()
-    {
-        CompatibilityUIManager = new UserInterface();
-        ModCompatibilityUI = new ModCompatibilityUI();
-        ModCompatibilityUI.Activate();
-    }
-
     public override void OnWorldLoad()
     {
-        ValidateModVersions();
-    }
-
-    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers) {
-        int mouseTextIndex = layers.FindIndex(layer => layer.Name.Equals("Vanilla: Mouse Text"));
-        if (mouseTextIndex != -1) {
-            layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer("Project tRU: ModCompatibilityUI", delegate
-                {
-                    if (CompatibilityUIManager?.CurrentState != null) {
-                        CompatibilityUIManager.Update(Main._drawInterfaceGameTime);
-                        ModCompatibilityUI.Draw(Main.spriteBatch);
-                    }
-                    return true;
-                }, InterfaceScaleType.UI));
-        }
-    }
-
-    private void ValidateModVersions()
-    {
-        foreach (ModCompatibilityInfo compatibilityInfo in _modCompatibilityInfo)
+        foreach (ModCompatibilityInfo info in _modCompatibilityInfo)
         {
-            ModLoader.TryGetMod(compatibilityInfo.InternalName, out Mod modInstance);
-            if (modInstance != null && modInstance.Version < compatibilityInfo.ExpectedVersion && compatibilityInfo.ModLocalization)
-            {
-                CompatibilityUIManager?.SetState(ModCompatibilityUI);
-                
-                string currentWarningMessage = CreateVersionWarningMessage(modInstance.DisplayName, modInstance.Version, compatibilityInfo.ExpectedVersion);
-                ModCompatibilityUI.SetWarningText(currentWarningMessage);
-                ModCompatibilityUI.ModToUpdate = modInstance.DisplayName;
-                break;
-            }
+            if (!info.ModLocalization || !ModLoader.TryGetMod(info.InternalName, out Mod mod))
+                continue;
+
+            if (mod.Version >= info.ExpectedVersion)
+                continue;
+
+            _warningUI = new UserInterface();
+            _warningUI.SetState(new ModCompatibilityUI(_warningUI, mod.DisplayNameClean, info.ExpectedVersion));
+            break;
         }
     }
-    
-    private string CreateVersionWarningMessage(string modName, Version currentModVersion, Version expectedModVersion)
+
+    public override void OnWorldUnload()
     {
-        return $"У вас установлена старая версия [c/FFF783:{modName}]. Ваша текущая версия: [c/FF0000:{currentModVersion}]. Для корректной работы русификатора рекомендуется обновить [c/FFF783:{modName}] до версии [c/00FF09:{expectedModVersion}].";
+        _warningUI?.SetState(null);
+        _warningUI = null;
+    }
+
+    public override void UpdateUI(GameTime gameTime)
+    {
+        _warningUI?.Update(gameTime);
+    }
+
+    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+    {
+        if (_warningUI?.CurrentState == null)
+            return;
+
+        int mouseTextIndex = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
+        if (mouseTextIndex == -1)
+            return;
+
+        layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer("Project tRU: ModCompatibilityUI", () =>
+        {
+            _warningUI.Draw(Main.spriteBatch, Main._drawInterfaceGameTime);
+            return true;
+        }, InterfaceScaleType.UI));
     }
 }

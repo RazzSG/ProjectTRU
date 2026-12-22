@@ -210,7 +210,8 @@ Toggler: {
     WillHeader: "{$Mods.FargowiltasSouls.Items.WillForce.DisplayName}"
     GladiatorSpears: Гладиаторские копья
     GladiatorBanner: Зона гладиатора
-    GoldEffect: Золотая счастливая монетка
+    GoldEffect: Дебафф «{$BuffName.Midas}»
+    GoldExplosionEffect: Разлёт монет при гибели врага
     GoldToPiggy: Отправка монет в свинью-копилку
     HuntressEffect: Способность охотницы
     RedRidingEffect: Дождь из стрел Красной Шапочки
@@ -3066,12 +3067,11 @@ Items: {
         Tooltip:
             '''
             Даёт невосприимчивость почти ко всем дебаффам
-            [i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericLantern][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster][i:FargowiltasSouls/SinisterIcon] Даёт усиленные эффекты всех компонентов
+            [i:FargowiltasSouls/SupremeDeathbringerFairy][i:FargowiltasSouls/BionomicCluster][i:FargowiltasSouls/DubiousCircuitry][i:FargowiltasSouls/PureHeart][i:FargowiltasSouls/LithosphericLantern][i:FargowiltasSouls/VerdantDoomsayerMask][i:FargowiltasSouls/MarkoftheMaster] Даёт усиленные эффекты всех компонентов
             «Прими в свои объятия мастерство и вечность»
             '''
         RuminateTooltip:
             '''
-            [i:FargowiltasSouls/SinisterIcon] Увеличивает частоту появления врагов. Враги и боссы оставляют вдвое больше добычи
             [i:FargowiltasSouls/SupremeDeathbringerFairy] Значительно увеличивает скорость рывков и падения, снижает получаемый урон во время рывка
             [i:FargowiltasSouls/BionomicCluster] При попадании ваши атаки иногда создают сердца, восстанавливающие здоровье
             [i:FargowiltasSouls/BionomicCluster] При попадании по вам иногда раздаётся писк, а с некоторых врагов после смерти выпадают зелья
@@ -3208,7 +3208,7 @@ Items: {
             [i:FargowiltasSouls/WorldShaperSoul] [c/F3C727:Даёт переключаемый режим строителя:]
             [c/F3C727:Позволяет мгновенно размещать блоки и стены на значительно большей дистанции]
             [c/F3C727:Блоки и стены не расходуются, если в стаке не менее 500 штук]
-            [i:FargowiltasSouls/ProspectorEnchant] Добывает камень и блоки, которые можно копать лопатой, в области 3×3
+            [i:FargowiltasSouls/ProspectorEnchant] Добывает в области 3×3 камень, лёд и блоки, которые можно копать лопатой
             [i:FargowiltasSouls/MinerEnchant] Значительно увеличивает скорость добычи, [i:HandOfCreation] скорость и дальность размещения блоков
             [i:FargowiltasSouls/MinerEnchant] Даёт невосприимчивость к взрывчатке при добыче ресурсов, излучает свет и подсвечивает сокровища поблизости
             [i:HandOfCreation] Увеличивает радиус подбора предметов, а при удерживании <up> увеличивает досягаемость
@@ -4477,9 +4477,9 @@ Items: {
         PatreonItem: "[i:Diamond]Предмет покровителя[i:Diamond]"
         ItemStolen: У вас украли предмет!
         Scaling: от
-        HighestClass: урона самого сильного класса
-        MagicSummonHybrid: магического урона и урона призывателя
-        MeleeSummonHybrid: урона ближнего боя и урона призывателя
+        HighestClass: ед. урона самого сильного класса
+        MagicSummonHybrid: ед. магического урона и урона призывателя
+        MeleeSummonHybrid: ед. урона ближнего боя и урона призывателя
         SpaceBreathImmunity: В режиме Вечность даёт невосприимчивость к дебаффу «{$BuffName.Suffocation}» в космосе
         ConsumeBossSummon: Не расходуется до победы над боссом
         ChlorophyteJoe: "[c/32CD32:Хлорофитовый Джо]"
@@ -4764,7 +4764,7 @@ Items: {
         DisplayName: Усиление старателя
         Tooltip:
             '''
-            Добывает камень и блоки, которые можно копать лопатой, в области 3×3
+            Добывает в области 3×3 камень, лёд и блоки, которые можно копать лопатой
             Увеличивает скорость добычи на 60%
             Даёт невосприимчивость к взрывчатке при добыче ресурсов
             Вы излучаете свет, а сокровища поблизости подсвечиваются
@@ -5443,7 +5443,7 @@ Items: {
     }
 
     PlanksCandelabra: {
-        DisplayName: Канделябр из досок живого дерева
+        DisplayName: Подсвечник из досок живого дерева
         Tooltip: ""
     }
 
@@ -5627,7 +5627,7 @@ Items: {
     }
 
     LivingLeafPlatform: {
-        DisplayName: Платформа из живых листьев
+        DisplayName: Платформа из живой листвы
         Tooltip: ""
     }
 
@@ -7512,7 +7512,7 @@ AdvisorEntries: {
 
     EaterOfWorldsEntry: {
         EntryName: "{$NPCName.EaterofWorldsHead}"
-        DeviTip: Уж больно слаженно двигаются звенья этого червя. У них что, один разум на всех? Следи за тем, как они выстраиваются перед атакой, иначе проклятое пламя и мерзкие плевки застанут тебя врасплох. Хорошо хоть целится он в основном не в тебя, так что иногда можно и не спешить.
+        DeviTip: Уж больно слаженно двигаются звенья этого червя. У них что, один разум на всех? Вымани его на поверхность и следи за тем, как звенья выстраиваются перед атакой, иначе проклятое пламя и мерзкие плевки застанут тебя врасплох.
         SummonMethod: Призывается при разрушении 3 теневых сфер в искажении или при использовании [i:70].
     }
 

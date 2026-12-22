@@ -1938,7 +1938,7 @@ Tiles: {
     HydrothermalVent.MapEntry: "{$ItemName.GeyserTrap}"
     GolemArena.MapEntry: Арена
     MoonlordArena.MapEntry: Арена
-    SeaShell.MapEntry: "{$ItemName.SeaShell}"
+    SeaShell.MapEntry: "{$ItemName.Seashell}"
     ArenaTile.MapEntry: Арена
 }
 

@@ -1,27 +1,56 @@
 ﻿Items: {
-    AquaticDepthsBiomeChest_Trapped.DisplayName: ""
-    DepthChest_Trapped.DisplayName: ""
-    DesertBiomeChest_Trapped.DisplayName: ""
-    UnderworldBiomeChest_Trapped.DisplayName: ""
-    BloodstainedChest_Trapped.DisplayName: ""
-    CelestialChest_Trapped.DisplayName: ""
-    CursedChest_Trapped.DisplayName: ""
-    EvergreenChest_Trapped.DisplayName: ""
-    FossilChest_Trapped.DisplayName: ""
-    GingerbreadChest_Trapped.DisplayName: ""
-    LivingMahoganyChest_Trapped.DisplayName: ""
-    LodestoneChest_Trapped.DisplayName: ""
-    MarineChest_Trapped.DisplayName: ""
-    NagaChest_Trapped.DisplayName: ""
-    OrnateChest_Trapped.DisplayName: ""
-    PermafrostChest_Trapped.DisplayName: ""
-    PlateChest_Trapped.DisplayName: ""
-    ScarletChest_Trapped.DisplayName: ""
-    ShadyChest_Trapped.DisplayName: ""
-    ShootingStarChest_Trapped.DisplayName: ""
-    ThoriumChest_Trapped.DisplayName: ""
-    ValadiumChest_Trapped.DisplayName: ""
-    WhiteDwarfChest_Trapped.DisplayName: ""
-    YewChest_Trapped.DisplayName: ""
-    DeadwoodChest_Trapped.DisplayName: ""
+    SoulLink: {
+        EarlyTesting: -Early Testing-
+        Default: Allows you to use unique abilities while transformed
+        Damage: "{0} symbiotic damage"
+
+        SinisterAcornMount: {
+            LeftClick: Left click to dash forward, damaging an enemy in the process
+            RightClick: Right click to throw a volley of acorns
+        }
+
+        AmphibianEggMount: {
+            LeftClick: Left click to spit a heavy bubble that deals increased damage to poisoned enemies
+            RightClick: Right click to release a toxic haze on either side of you
+        }
+
+        MagmaCharmMount: {
+            LeftClick: Left click to spit a stream of burning lava
+            RightClick: Right click to leave a trail of burning napalm
+        }
+
+        GoldenScaleMount: {
+            LeftClick: Left click to release a water-bound bubble stream
+            RightClick: Right click to blow a larger bubble that stuns enemies or replenishes ally breath
+        }
+
+        VampireCatalystMount: {
+            LeftClick: Left click to fire pair of life stealing teeth
+            RightClick: Right click to spit a bouncing globule of blood at the cost of 4 life
+        }
+
+        FakeCoinMount: {
+            LeftClick: Left click to leap forward, damaging an enemy in the process
+            RightClick: Right click to belch a volley of coins
+        }
+
+        ColeopteraKeepsakeMount: {
+            LeftClick: Left click to release a storm of venomous beetle needles
+            RightClick: Right click to harden your carapace, giving you damage reduction and a thorns effect briefly
+        }
+
+        CyberneticSphereMount: {
+            LeftClick: Left click to place a timed explosive that boosts you upwards
+            RightClick: Right click to drop a large scale timed explosive
+        }
+    }
+}
+
+Common.Tooltips: {
+    RealityTag: -Reality Breaker-
+    TransformationTag: -Transformation-
+    ThrowerTag: -Thrower Class-
+    HealerTag: -Healer Class-
+    GripDuplicates: "Duplicated Items: [c/{1}:{0} {^0:item;items}]"
+    ScytheSoulCharge: Grants {0} soul essence on direct hit
 }

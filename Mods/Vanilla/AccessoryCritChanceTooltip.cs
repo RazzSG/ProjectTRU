@@ -16,9 +16,9 @@ public class AccessoryCritChanceTooltip : GlobalItem
     {
         if (item.prefix is 67 or 68)
         {
-            ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "Terraria/PrefixAccCritChance", _ =>
+            ItemHelper.TranslateTooltip(tooltips, l => l.FullName == "Terraria/PrefixAccCritChance", line =>
             {
-                tooltips.ReplaceText(Lang.tip[5].Value, Lang.tip[41].Value);
+                line.Text = line.Text.Replace(Lang.tip[5].Value, Lang.tip[41].Value);
             });
         }
     }

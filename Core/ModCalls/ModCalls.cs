@@ -31,7 +31,7 @@ public class ModCalls
                 ArmorSetBonusPreviewSystem.AddSetBonusForItem(itemID, setBonusText);
                 return true;
             case "AddFeminineItems":
-                if (args.Length < 2)
+                if (args.Length < 3)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, Mod, string[])");
                 
                 if (args[1] is not Mod mod)
@@ -43,7 +43,7 @@ public class ModCalls
                 PrefixOverhaulModSystem.AddFeminineItems(mod, feminineItems);
                 return true;
             case "AddNeuterItems":
-                if (args.Length < 2)
+                if (args.Length < 3)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, Mod, string[])");
                 
                 if (args[1] is not Mod mod2)
@@ -55,7 +55,7 @@ public class ModCalls
                 PrefixOverhaulModSystem.AddNeuterItems(mod2, neuterItems);
                 return true;
             case "AddPluralItems":
-                if (args.Length < 2)
+                if (args.Length < 3)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, Mod, string[])");
                 
                 if (args[1] is not Mod mod3)
@@ -67,7 +67,7 @@ public class ModCalls
                 PrefixOverhaulModSystem.AddPluralItems(mod3, pluralItems);
                 return true;
             case "AddVanillaFeminineItems":
-                if (args.Length < 1)
+                if (args.Length < 2)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, int[])");
 
                 if (args[1] is not int[] feminineVanillaItems)
@@ -76,7 +76,7 @@ public class ModCalls
                 PrefixOverhaulModSystem.AddFeminineItems(feminineVanillaItems);
                 return true;
             case "AddVanillaNeuterItems":
-                if (args.Length < 1)
+                if (args.Length < 2)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, int[])");
 
                 if (args[1] is not int[] neuterVanillaItems)
@@ -85,7 +85,7 @@ public class ModCalls
                 PrefixOverhaulModSystem.AddNeuterItems(neuterVanillaItems);
                 return true;
             case "AddVanillaPluralItems":
-                if (args.Length < 1)
+                if (args.Length < 2)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, int[])");
 
                 if (args[1] is not int[] pluralVanillaItems)
@@ -105,7 +105,7 @@ public class ModCalls
                     if (variations[i] == null)
                         throw new ArgumentException($"Элемент списка с индексом {i} равен null. Ожидается массив строк из 4 элементов.");
 
-                    if (variations[i].Length != 4)
+                    if (variations[i].Length != 4 || Array.IndexOf(variations[i], null) >= 0)
                         throw new ArgumentException($"Массив префиксов с индексом {i} должен содержать ровно 4 элемента: [мужской, женский, средний, множественный].");
                 }
 
