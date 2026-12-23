@@ -5335,10 +5335,10 @@
         LuckyHorseshoe: Счастливая подкова
         LucyTheAxe: Люси
         LunarBar: Люминитовый слиток
-        LunarBlockNebula: Блок с фрагментом туманности
-        LunarBlockSolar: Блок с солнечным фрагментом
-        LunarBlockStardust: Блок с фрагментом звёздной пыли
-        LunarBlockVortex: Блок с вихревым фрагментом
+        LunarBlockNebula: Блок из фрагментов туманности
+        LunarBlockSolar: Блок из солнечных фрагментов
+        LunarBlockStardust: Блок из фрагментов звёздной пыли
+        LunarBlockVortex: Блок из вихревых фрагментов
         LunarBrick: Люминитовый кирпич
         LunarBrickWall: Люминитовая кирпичная стена
         LunarCraftingStation: Манипулятор древних
@@ -14500,11 +14500,11 @@
     }
     
     Currency: {
-        Copper: "{0} {^0:медная;медные;медных} "
+        Copper: медн.
         DefenderMedals: медалей защитника
-        Gold: "{0} {^0:золотая;золотые;золотых} "
-        Platinum: "{0} {^0:платиновая;платиновые;платиновых} "
-        Silver: "{0} {^0:серебряная;серебряные;серебряных} "
+        Gold: зол.
+        Platinum: платин.
+        Silver: сереб.
     }
     
     DeathSource: {

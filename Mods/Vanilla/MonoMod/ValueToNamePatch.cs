@@ -8,7 +8,13 @@ namespace CalamityRuTranslate.Mods.Vanilla.MonoMod;
 
 public class ValueToNamePatch : ILoadable
 {
-    private static readonly string[] CurrencyKeys = ["Currency.Copper", "Currency.Silver", "Currency.Gold", "Currency.Platinum"];
+    private static readonly string[] CurrencyKeys =
+    [
+        "Mods.CalamityRuTranslate.Currency.Copper",
+        "Mods.CalamityRuTranslate.Currency.Silver",
+        "Mods.CalamityRuTranslate.Currency.Gold",
+        "Mods.CalamityRuTranslate.Currency.Platinum"
+    ];
 
     public bool IsLoadingEnabled(Mod mod) => TranslationHelper.IsRussianLanguage && TRuConfig.Instance.VanillaLocalization;
 
@@ -47,9 +53,9 @@ public class ValueToNamePatch : ILoadable
                 continue;
 
             lastValue = coins[i];
-            text += Language.GetTextValue(CurrencyKeys[i], lastValue);
+            text += Language.GetTextValue(CurrencyKeys[i], lastValue) + " ";
         }
 
-        return text + LocalizedText.ApplyPluralization("{^0:монета;монеты;монет}", lastValue);
+        return text + Language.GetTextValue("Mods.CalamityRuTranslate.Currency.Coin", lastValue);
     }
 }

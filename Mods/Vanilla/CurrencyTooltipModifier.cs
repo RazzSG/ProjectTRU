@@ -23,10 +23,10 @@ public class CurrencyTooltipModifier : GlobalItem
             {
                 string key = match.Groups[2].Value.ToLowerInvariant() switch
                 {
-                    "платин." => "Currency.Platinum",
-                    "зол." => "Currency.Gold",
-                    "сереб." => "Currency.Silver",
-                    "медн." => "Currency.Copper",
+                    "платин." => "Mods.CalamityRuTranslate.Currency.Platinum",
+                    "зол." => "Mods.CalamityRuTranslate.Currency.Gold",
+                    "сереб." => "Mods.CalamityRuTranslate.Currency.Silver",
+                    "медн." => "Mods.CalamityRuTranslate.Currency.Copper",
                     _ => null
                 };
 
@@ -34,11 +34,11 @@ public class CurrencyTooltipModifier : GlobalItem
                     return match.Value;
 
                 lastValue = value;
-                return Language.GetTextValue(key, value).TrimEnd();
+                return Language.GetTextValue(key, value);
             });
 
             if (lastValue > 0)
-                tooltip.Text = price.TrimEnd() + LocalizedText.ApplyPluralization(" {^0:монета;монеты;монет}", lastValue);
+                tooltip.Text = price.TrimEnd() + " " + Language.GetTextValue("Mods.CalamityRuTranslate.Currency.Coin", lastValue);
         });
     }
 }

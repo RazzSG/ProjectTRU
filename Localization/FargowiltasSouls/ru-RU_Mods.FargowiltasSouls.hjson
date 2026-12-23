@@ -4392,7 +4392,8 @@ Items: {
         Tooltip:
             '''
             Значительно ускоряет ловлю рыбы
-            [i:FishingBobberGlowingStar] Увеличивает навык рыбной ловли на 10, а поплавки начинают светиться
+            [i:FishingBobberGlowingStar] Увеличивает навык рыбной ловли на 10 и ещё на 10, если не экипирован поплавок
+            [i:FishingBobberGlowingStar] Поплавки светятся, если аксессуар не скрыт или находится в слоте для украшений
             «Пока твой улов — не ботинок, можешь быть счастлив»
             '''
         WizardEffect: Все удочки получают 2 дополнительных поплавка
@@ -5383,107 +5384,107 @@ Items: {
     }
 
     PlanksPlatform: {
-        DisplayName: Платформа из досок живого дерева
+        DisplayName: Платформа Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksTable: {
-        DisplayName: Стол из досок живого дерева
+        DisplayName: Стол Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksBookcase: {
-        DisplayName: Книжный шкаф из досок живого дерева
+        DisplayName: Книжный шкаф Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksChair: {
-        DisplayName: Стул из досок живого дерева
+        DisplayName: Стул Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksDresser: {
-        DisplayName: Комод из досок живого дерева
+        DisplayName: Комод Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksPiano: {
-        DisplayName: Пианино из досок живого дерева
+        DisplayName: Пианино Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksSink: {
-        DisplayName: Раковина из досок живого дерева
+        DisplayName: Раковина Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksSofa: {
-        DisplayName: Диван из досок живого дерева
+        DisplayName: Диван Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksWorkbench: {
-        DisplayName: Верстак из досок живого дерева
+        DisplayName: Верстак Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksLamp: {
-        DisplayName: Напольная лампа из досок живого дерева
+        DisplayName: Напольная лампа Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksLantern: {
-        DisplayName: Фонарь из досок живого дерева
+        DisplayName: Фонарь Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksBathtub: {
-        DisplayName: Ванна из досок живого дерева
+        DisplayName: Ванна Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksCandelabra: {
-        DisplayName: Подсвечник из досок живого дерева
+        DisplayName: Подсвечник Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksCandle: {
-        DisplayName: Свеча из досок живого дерева
+        DisplayName: Свеча Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksChest: {
-        DisplayName: Сундук из досок живого дерева
+        DisplayName: Сундук Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksClock: {
-        DisplayName: Напольные часы из досок живого дерева
+        DisplayName: Напольные часы Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksDoor: {
-        DisplayName: Дверь из досок живого дерева
+        DisplayName: Дверь Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksToilet: {
-        DisplayName: Унитаз из досок живого дерева
+        DisplayName: Унитаз Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksBed: {
-        DisplayName: Кровать из досок живого дерева
+        DisplayName: Кровать Беличьей мастерской
         Tooltip: Нажмите <up> или <down>, чтобы переключить варианты оформления
     }
 
     PlanksChandelier: {
-        DisplayName: Люстра-вентилятор из досок живого дерева
+        DisplayName: Потолочный вентилятор Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksPanel: {
-        DisplayName: Панель из досок живого дерева
+        DisplayName: Панель Беличьей мастерской
         Tooltip: ""
     }
 
@@ -5522,12 +5523,12 @@ Items: {
     }
 
     PlanksPanelWallItem: {
-        DisplayName: Панельная стена из досок живого дерева
+        DisplayName: Стена из панелей Беличьей мастерской
         Tooltip: ""
     }
 
     Planks: {
-        DisplayName: Доски живого дерева
+        DisplayName: Доски Беличьей мастерской
         Tooltip: «Массовое производство для использования в механизмах»
     }
 
@@ -5547,12 +5548,12 @@ Items: {
     }
 
     PlanksWall: {
-        DisplayName: Стена из досок живого дерева
+        DisplayName: Стена из досок Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksFence: {
-        DisplayName: Забор из досок живого дерева
+        DisplayName: Забор из досок Беличьей мастерской
         Tooltip: ""
     }
 
@@ -5562,12 +5563,12 @@ Items: {
     }
 
     PlanksPanelFence: {
-        DisplayName: Панельный забор из досок живого дерева
+        DisplayName: Забор из панелей Беличьей мастерской
         Tooltip: ""
     }
 
     PlanksBeam: {
-        DisplayName: Балка из досок живого дерева
+        DisplayName: Балка Беличьей мастерской
         Tooltip: ""
     }
 
@@ -5607,7 +5608,7 @@ Items: {
     }
 
     PlanksSwitch: {
-        DisplayName: Переключатель из досок живого дерева
+        DisplayName: Переключатель Беличьей мастерской
         Tooltip: Нажмите <right> на установленном переключателе, чтобы подать сигнал
     }
 
@@ -5798,7 +5799,7 @@ Items: {
     }
 
     WorkshopForge: {
-        DisplayName: Кузня мастерской
+        DisplayName: Кузня Беличьей мастерской
         Tooltip: Используется для переплавки руды и создания предметов из металлических слитков
     }
 
@@ -6535,11 +6536,11 @@ Tiles: {
     CursedUrn.MapEntry: Проклятая урна
     CursedUrnTile.MapEntry: Проклятая урна
     BigBounshroomTile.MapEntry: Большой прыгогриб
-    PlanksDresserTile.MapEntry: Комод из досок живого дерева
+    PlanksDresserTile.MapEntry: Комод Беличьей мастерской
 
     PlanksChestTile: {
-        MapEntry0: Сундук из досок живого дерева
-        MapEntry1: Сундук из досок живого дерева
+        MapEntry0: Сундук Беличьей мастерской
+        MapEntry1: Сундук Беличьей мастерской
     }
 
     MysteriousMonolithTile.MapEntry: Загадочный монолит

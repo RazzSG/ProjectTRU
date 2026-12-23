@@ -22,12 +22,6 @@ public class FargowiltasSoulsSystem : ModSystem
     {
         Language.GetOrRegister("Mods.FargowiltasSouls.Message.NoDLC1");
         Language.GetOrRegister("Mods.FargowiltasSouls.Message.NoDLC2");
-
-        if (ModInstances.Redemption == null)
-            return;
-
-        Language.GetOrRegister("FargowiltasSouls.Conditions.MoROmega4thDefeat", () => "Mods.FargowiltasSouls.Conditions.MoROmega4thDefeat");
-        Language.GetOrRegister("FargowiltasSouls.Conditions.MoRNebuleusDefeat", () => "Mods.FargowiltasSouls.Conditions.MoRNebuleusDefeat");
     }
 
     public override void PostAddRecipes()

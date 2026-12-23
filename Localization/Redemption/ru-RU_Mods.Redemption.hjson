@@ -2955,7 +2955,7 @@ UI: {
         ColoredName: "[c/F8DEFB:Звёздный рывок]\n"
         Description:
             '''
-            Дважды нажмите клавишу движения в любом направлении, чтобы совершить звёздный рывок. Во время рывка вы неуязвимы.
+            Дважды нажмите «Вверх», «Вниз», «Влево» или «Вправо», чтобы совершить звёздный рывок. Во время рывка вы неуязвимы.
             Нажмите ЛКМ по этой кнопке, чтобы включить или отключить способность.
             '''
     }
@@ -4556,7 +4556,7 @@ Buffs: {
     IncisorDebuff: {
         DisplayName: Иссечение
         Description: Нарезан
-        Effect: Увеличивает пробивание брони на 5 ед. за каждый уровень духа
+        Effect: Атаки по цели с этим дебаффом игнорируют ещё 2 ед. защиты за каждый уровень духа
     }
 
     MoonflareDebuff: {
@@ -5574,6 +5574,11 @@ Buffs: {
     WatcherImpPetBuff: {
         DisplayName: Бронированный огненный бес
         Description: Облачён в расплавленную броню
+    }
+
+    ScarletSkullDebuff: {
+        DisplayName: Алый взор
+        Description: Что-то следит за вами...
     }
 }
 
@@ -13615,7 +13620,9 @@ Items: {
         Tooltip:
             '''
             {$GenericTooltips.DaggerTooltip}
-            При попадании временно снижает защиту врага на 5 ед. за каждый уровень духа
+            Игнорирует 5 ед. защиты врага за каждый уровень духа
+            При попадании накладывает дебафф «{$Buffs.IncisorDebuff.DisplayName}» на 5 секунд
+            {$Buffs.IncisorDebuff.Effect}
             '''
     }
 
@@ -17761,7 +17768,7 @@ Items: {
         DisplayName: Космический медальон
         Tooltip:
             '''
-            На закате наденьте медальон у особого святилища, чтобы призвать его хозяйку
+            Чтобы призвать хозяйку медальона, наденьте его ночью у святилища природы
             Дары природы от бонуса {0} ускоряют регенерацию здоровья
             Увеличивает урон {0} и сопротивление ему на 12%
             Увеличивает урон {1} и сопротивление ему на 8%
@@ -17970,7 +17977,7 @@ Items: {
     }
 
     BlackholeFragmentBlock: {
-        DisplayName: Блок с фрагментом чёрной дыры
+        DisplayName: Блок из фрагментов чёрной дыры
         Tooltip: ""
     }
 
@@ -21862,7 +21869,7 @@ NPCs: {
         Transform: Небулеус трансформируется!
 
         BossChecklistIntegration: {
-            SpawnInfo: "Наденьте [i:Redemption/CosmicLocket] ночью у особого святилища."
+            SpawnInfo: "Наденьте [i:Redemption/CosmicLocket] ночью у святилища природы."
             EntryName: Небулеус
         }
     }
@@ -23079,7 +23086,10 @@ Tiles: {
         Inspect: Обитающий здесь дух отвергает ваш зов...
     }
 
-    GodslayerChestTile.MapEntry: Сундук Богоубийцы
+    GodslayerChestTile: {
+        MapEntry0: Сундук Богоубийцы
+        MapEntry1: Запертый сундук Богоубийцы
+    }
     WardenAltarTile.MapEntry: Алтарь Стража
     DreamRoseTile.MapEntry: Блок розы грёз
     ShadowTree.MapEntry: Теневое дерево
@@ -23224,7 +23234,7 @@ Tiles: {
     EvergoldPortcullisClose.MapEntry: Герса из вечного золота
     EvergoldPortcullisClose_Unlocked.MapEntry: Герса из вечного золота
     EvergoldPortcullisOpen.MapEntry: Герса из вечного золота
-    KeepStardashTabletTile.Inspect: Дважды нажмите клавишу движения в любом направлении, чтобы совершить рывок с неуязвимостью.
+    KeepStardashTabletTile.Inspect: Дважды нажмите «Вверх», «Вниз», «Влево» или «Вправо», чтобы совершить рывок. Во время рывка вы неуязвимы.
     KeepSwordTabletTile.Inspect: Нерушимый клинок, способный выдержать натиск шестерён и пил.
     EvergoldCogLeverTile.MapEntry: Рычаг шестерни из вечного золота
     BewitchedFoxgloveTile.MapEntry: Зачарованная наперстянка
@@ -23517,6 +23527,11 @@ BossChecklistIntegration: {
     Raveyard: {
         SpawnInfo: "Используйте [i:Redemption/SpookyPopper] до полуночи. Событие начинается само на шестую ночь. Начиная с десятой ночи оно может повторяться раз в три ночи с шансом 1/8. В сложном режиме само по себе больше не начинается."
         EntryName: Тусовище
+    }
+
+    GoldenGateway: {
+        SpawnInfo: "Откройте врата на краю небес с помощью любого из трёх подношений [i:Redemption/GoldenOfferingADD] [i:Redemption/GoldenOfferingPZ] [i:Redemption/GoldenOfferingWarden]."
+        EntryName: Золотые врата
     }
 }
 

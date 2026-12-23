@@ -18,12 +18,12 @@ public class ModCompatibilityChecker : ModSystem
     [
         new("CalamityMod", new Version(2, 2, 4), TRuConfig.Instance.CalamityModLocalization),
         new("CatalystMod", new Version(1, 1, 8), TRuConfig.Instance.CatalystLocalization),
-        new("Fargowiltas", new Version(3, 4, 0, 2), TRuConfig.Instance.FargowiltasLocalization),
-        new("FargowiltasSouls", new Version(2, 0, 0, 6), TRuConfig.Instance.FargowiltasSoulsLocalization),
+        new("Fargowiltas", new Version(3, 4, 0, 3), TRuConfig.Instance.FargowiltasLocalization),
+        new("FargowiltasSouls", new Version(2, 0, 0, 8), TRuConfig.Instance.FargowiltasSoulsLocalization),
         new("InfernumMode", new Version(2, 0, 1, 34), TRuConfig.Instance.InfernumModeLocalization),
         new("NoxusBoss", new Version(1, 2, 31), TRuConfig.Instance.NoxusBossLocalization),
-        new("Redemption", new Version(0, 8, 0, 5020), TRuConfig.Instance.RedemptionLocalization),
-        new("StarsAbove", new Version(2, 2, 0, 0), TRuConfig.Instance.StarsAboveLocalization),
+        new("Redemption", new Version(0, 8, 0, 5040), TRuConfig.Instance.RedemptionLocalization),
+        new("StarsAbove", new Version(2, 2, 0, 1), TRuConfig.Instance.StarsAboveLocalization),
         new("ThoriumMod", new Version(1, 7, 3, 0), TRuConfig.Instance.ThoriumModLocalization),
         new("PathOfTerraria", new Version(0, 3, 12), TRuConfig.Instance.PathOfTerrariaLocalization)
     ];

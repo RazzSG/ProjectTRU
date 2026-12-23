@@ -30,6 +30,11 @@ public class ModCalls
                 
                 ArmorSetBonusPreviewSystem.AddSetBonusForItem(itemID, setBonusText);
                 return true;
+            case "GetItemGender":
+                if (args.Length < 2 || args[1] is not int itemType)
+                    throw new ArgumentException("Для GetItemGender требуется ID предмета (int).");
+
+                return PrefixOverhaul.Instance?.GetGender(itemType).ToString();
             case "AddFeminineItems":
                 if (args.Length < 3)
                     throw new ArgumentException("Недостаточно аргументов! Ожидается: (string, Mod, string[])");

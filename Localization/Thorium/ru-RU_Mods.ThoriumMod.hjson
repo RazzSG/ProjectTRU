@@ -13085,7 +13085,7 @@ Items: {
     }
 
     CelestialFragmentBlock: {
-        DisplayName: Блок с неземным фрагментом
+        DisplayName: Блок из неземных фрагментов
         Tooltip: ""
     }
 
@@ -15113,7 +15113,7 @@ Items: {
     }
 
     ShootingStarFragmentBlock: {
-        DisplayName: Блок с фрагментом падающей звезды
+        DisplayName: Блок из фрагментов падающей звезды
         Tooltip: ""
     }
 
@@ -15525,7 +15525,7 @@ Items: {
     }
 
     WhiteDwarfFragmentBlock: {
-        DisplayName: Блок с фрагментом белого карлика
+        DisplayName: Блок из фрагментов белого карлика
         Tooltip: ""
     }
 

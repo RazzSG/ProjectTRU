@@ -1130,8 +1130,10 @@ Items: {
             '''
             Нажмите <left>, чтобы увеличить частоту появления врагов
             Нажмите <right>, чтобы снизить частоту появления врагов
-            Во время событий эффект ослабевает
-            Не суммируется с [i:BattlePotion][i:CalmingPotion][i:WaterCandle][i:PeaceCandle][i:Fargowiltas/WarHorn]
+            Во время событий оба клича действуют слабее
+            [i:BattlePotion][i:WaterCandle] Ослабляют боевой клич
+            [i:CalmingPotion][i:PeaceCandle] Ослабляют умиротворяющий клич
+            Не суммируется с [i:Fargowiltas/WarHorn]
             Нажмите <right> по предмету в инвентаре, чтобы сменить режим
             '''
         Battle: Боевой
@@ -2081,7 +2083,7 @@ Items: {
     }
 
     WiresPainting: {
-        DisplayName: Картина «Провода»
+        DisplayName: Картина «Wires»
         Tooltip: «Загляни внутрь»
     }
 
@@ -2592,7 +2594,10 @@ Items: {
             '''
             Нажмите <left>, чтобы значительно увеличить частоту появления врагов
             Нажмите <right>, чтобы значительно снизить частоту появления врагов
-            Не суммируется с [i:BattlePotion][i:CalmingPotion][i:WaterCandle][i:PeaceCandle][i:Fargowiltas/BattleCry]
+            Во время событий оба клича действуют слабее
+            [i:BattlePotion][i:WaterCandle] Ослабляют боевой клич
+            [i:CalmingPotion][i:PeaceCandle] Ослабляют умиротворяющий клич
+            Не суммируется с [i:Fargowiltas/BattleCry]
             Нажмите <right> по предмету в инвентаре, чтобы сменить режим
             '''
         War: Боевой
