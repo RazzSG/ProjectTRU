@@ -12855,12 +12855,12 @@ Items: {
     }
 
     AquamarineGemsparkWallItem: {
-        DisplayName: Искристая аквамариновая стена
+        DisplayName: Стена из искристого аквамарина
         Tooltip: ""
     }
 
     AquamarineGemsparkWallOfflineItem: {
-        DisplayName: Неактивная искристая аквамариновая стена
+        DisplayName: Неактивная стена из искристого аквамарина
         Tooltip: ""
     }
 
@@ -12880,7 +12880,7 @@ Items: {
     }
 
     AquamarineStoneWall: {
-        DisplayName: Аквамариновая каменная стена
+        DisplayName: Стена из аквамаринового камня
         Tooltip: ""
     }
 
@@ -13300,7 +13300,7 @@ Items: {
     }
 
     CutSandstoneBlockWall: {
-        DisplayName: Резаная песчаниковая стена
+        DisplayName: Стена из резаного песчаника
         Tooltip: ""
     }
 
@@ -13320,7 +13320,7 @@ Items: {
     }
 
     CutStoneBlockWall: {
-        DisplayName: Резаная каменная стена
+        DisplayName: Стена из резаного камня
         Tooltip: ""
     }
 
@@ -14313,12 +14313,12 @@ Items: {
     }
 
     OpalGemsparkWallItem: {
-        DisplayName: Искристая опаловая стена
+        DisplayName: Стена из искристого опала
         Tooltip: ""
     }
 
     OpalGemsparkWallOfflineItem: {
-        DisplayName: Неактивная искристая опаловая стена
+        DisplayName: Неактивная стена из искристого опала
         Tooltip: ""
     }
 
@@ -14338,7 +14338,7 @@ Items: {
     }
 
     OpalStoneWall: {
-        DisplayName: Опаловая каменная стена
+        DisplayName: Стена из опалового камня
         Tooltip: ""
     }
 
@@ -19637,12 +19637,12 @@ Items: {
     }
 
     BoxedPalmwoodBlock: {
-        DisplayName: Блочная пальмовая древесина
+        DisplayName: Панель из пальмового дерева
         Tooltip: ""
     }
 
     BoxedPalmwoodWall: {
-        DisplayName: Стена из блочного пальмового дерева
+        DisplayName: Стена из панелей пальмового дерева
         Tooltip: ""
     }
 
@@ -19657,12 +19657,12 @@ Items: {
     }
 
     CratedPearlwoodBlock: {
-        DisplayName: Упакованная жемчужная древесина
+        DisplayName: Панель из жемчужного дерева
         Tooltip: ""
     }
 
     CratedPearlwoodWall: {
-        DisplayName: Стена из упакованного жемчужного дерева
+        DisplayName: Стена из панелей жемчужного дерева
         Tooltip: ""
     }
 

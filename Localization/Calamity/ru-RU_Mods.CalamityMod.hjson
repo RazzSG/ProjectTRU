@@ -15105,12 +15105,12 @@ Items: {
         }
         
         AstralMonolithWall: {
-            DisplayName: Астральная монолитная стена
+            DisplayName: Стена из астрального монолита
             Tooltip: ""
         }
         
         AstralSandstoneWall: {
-            DisplayName: Астральная песчаниковая стена
+            DisplayName: Стена из астрального песчаника
             Tooltip: ""
         }
         
@@ -15120,7 +15120,7 @@ Items: {
         }
         
         AstralStoneWall: {
-            DisplayName: Астральная каменная стена
+            DisplayName: Стена из астрального камня
             Tooltip: ""
         }
         
@@ -15215,17 +15215,17 @@ Items: {
         }
         
         EutrophicGlassWall: {
-            DisplayName: Эвтрофная стеклянная стена
+            DisplayName: Стена из эвтрофного стекла
             Tooltip: ""
         }
         
         EutrophicSandWall: {
-            DisplayName: Небезопасная эвтрофная песчаная стена
+            DisplayName: Небезопасная стена из эвтрофного песка
             Tooltip: ""
         }
         
         EutrophicSandWallSafe: {
-            DisplayName: Эвтрофная песчаная стена
+            DisplayName: Стена из эвтрофного песка
             Tooltip: ""
         }
         
@@ -15310,12 +15310,12 @@ Items: {
         }
         
         ProfanedCrystalWall: {
-            DisplayName: Осквернённая кристальная стена
+            DisplayName: Стена из осквернённого кристалла
             Tooltip: ""
         }
         
         ProfanedRockWall: {
-            DisplayName: Осквернённая каменная стена
+            DisplayName: Стена из осквернённого камня
             Tooltip: ""
         }
         
@@ -15400,17 +15400,17 @@ Items: {
         }
         
         SulphurousSandstoneWall: {
-            DisplayName: Сернистая песчаниковая стена
+            DisplayName: Стена из сернистого песчаника
             Tooltip: ""
         }
         
         SulphurousSandWall: {
-            DisplayName: Сернистая песчаная стена
+            DisplayName: Стена из сернистого песка
             Tooltip: ""
         }
         
         SulphurousShaleWall: {
-            DisplayName: Сернистая сланцевая стена
+            DisplayName: Стена из сернистого сланца
             Tooltip: ""
         }
         

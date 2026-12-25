@@ -2582,8 +2582,8 @@
         Amber: Янтарь
         AmberBunnyCage: Террариум с янтарным кроликом
         AmberGemsparkBlock: Искристый янтарь
-        AmberGemsparkWall: Искристая янтарная стена
-        AmberGemsparkWallOff: Неактивная искристая янтарная стена
+        AmberGemsparkWall: Стена из искристого янтаря
+        AmberGemsparkWallOff: Неактивная стена из искристого янтаря
         AmberHook: Янтарный крюк
         AmberMinecart: Янтарная вагонетка
         AmberMosquito: Комар в янтаре
@@ -2591,15 +2591,15 @@
         AmberSquirrelCage: Террариум с янтарной белкой
         AmberStaff: Янтарный посох
         AmberStoneBlock: Янтарный камень
-        AmberStoneWallEcho: Янтарная каменная стена
+        AmberStoneWallEcho: Стена из янтарного камня
         Ambrosia: Амброзия
         AmericanExplosive: Картина «Американская взрывчатка»
         Amethyst: Аметист
         AmethystBunnyCage: Террариум с аметистовым кроликом
-        AmethystEcho: Аметистовая каменная стена
+        AmethystEcho: Стена из аметистового камня
         AmethystGemsparkBlock: Искристый аметист
-        AmethystGemsparkWall: Искристая аметистовая стена
-        AmethystGemsparkWallOff: Неактивная искристая аметистовая стена
+        AmethystGemsparkWall: Стена из искристого аметиста
+        AmethystGemsparkWallOff: Неактивная стена из искристого аметиста
         AmethystHook: Аметистовый крюк
         AmethystMinecart: Аметистовая вагонетка
         AmethystRobe: Аметистовое одеяние
@@ -2710,8 +2710,8 @@
         ArchitectGizmoPack: Набор инструментов архитектора
         ArcticDivingGear: Арктическое водолазное снаряжение
         ArgonMoss: Аргоновый мох
-        ArgonMossBlock: Аргоновый моховой кирпич
-        ArgonMossBlockWall: Аргоновая моховая кирпичная стена
+        ArgonMossBlock: Кирпич с аргоновым мхом
+        ArgonMossBlockWall: Кирпичная стена с аргоновым мхом
         Arkhalis: Архалис
         ArkhalisHat: Капюшон Arkhalis
         ArkhalisPants: Ботинки Arkhalis
@@ -3288,14 +3288,14 @@
         Catacomb: Погребальная ниша
         Catfish: Кото-рыба
         Cauldron: Котёл
-        Cave1Echo: Зелёная замшелая стена
-        Cave2Echo: Коричневая замшелая стена
-        Cave3Echo: Красная замшелая стена
-        Cave4Echo: Синяя замшелая стена
-        Cave5Echo: Пурпурная замшелая стена
-        Cave6Echo: Каменистая земляная стена
+        Cave1Echo: Стена с зелёным мхом
+        Cave2Echo: Стена с коричневым мхом
+        Cave3Echo: Стена с красным мхом
+        Cave4Echo: Стена с синим мхом
+        Cave5Echo: Стена с пурпурным мхом
+        Cave6Echo: Земляная стена с камнями
         Cave7Echo: Старая каменная стена
-        Cave8Echo: Скалистая каменная стена
+        Cave8Echo: Неровная каменная стена
         CaveWall1Echo: Пещерная земляная стена
         CaveWall2Echo: Грубая земляная стена
         CavernFountain: Фонтан пещерной воды
@@ -3498,7 +3498,7 @@
         CorruptPenguinBanner: Знамя искажённого пингвина
         CorruptPlanterBox: Кадка для смертоцвета
         CorruptSandstone: Эбонитовый песчаник
-        CorruptSandstoneWall: Эбонитовая песчаниковая стена
+        CorruptSandstoneWall: Стена из эбонитового песчаника
         CorruptSeeds: Семена искажения
         CorruptSlimeBanner: Знамя искажённого слизня
         CorruptStatue: Статуя искажения
@@ -3561,7 +3561,7 @@
         CrimsonPlanterBox: Кадка для смертоцвета
         CrimsonRod: Багряный жезл
         CrimsonSandstone: Багряный песчаник
-        CrimsonSandstoneWall: Багряная песчаниковая стена
+        CrimsonSandstoneWall: Стена из багряного песчаника
         CrimsonScalemail: Багряная чешуйчатая кольчуга
         CrimsonSeeds: Семена багрянца
         CrimsonTigerfish: Багряная тигровая рыба
@@ -3762,7 +3762,7 @@
         DesertChest: Песчаниковый сундук
         DesertDjinnBanner: Знамя пустынного духа
         DesertFossil: Пустынное ископаемое
-        DesertFossilWall: Пустынная ископаемая стена
+        DesertFossilWall: Стена из пустынного ископаемого
         DesertGhoulBanner: Знамя упыря
         DesertLamiaBanner: Знамя ламии
         DesertMinecart: Пустынная вагонетка
@@ -3783,10 +3783,10 @@
         DiabolicSigil: Дьявольская печать
         Diamond: Алмаз
         DiamondBunnyCage: Террариум с алмазным кроликом
-        DiamondEcho: Алмазная каменная стена
+        DiamondEcho: Стена из алмазного камня
         DiamondGemsparkBlock: Искристый алмаз
-        DiamondGemsparkWall: Искристая алмазная стена
-        DiamondGemsparkWallOff: Неактивная искристая алмазная стена
+        DiamondGemsparkWall: Стена из искристого алмаза
+        DiamondGemsparkWallOff: Неактивная стена из искристого алмаза
         DiamondHook: Алмазный крюк
         DiamondMinecart: Алмазная вагонетка
         DiamondRing: Кольцо с алмазом
@@ -3959,10 +3959,10 @@
         ElfShirt: Эльфийская рубашка
         Emerald: Изумруд
         EmeraldBunnyCage: Террариум с изумрудным кроликом
-        EmeraldEcho: Изумрудная каменная стена
+        EmeraldEcho: Стена из изумрудного камня
         EmeraldGemsparkBlock: Искристый изумруд
-        EmeraldGemsparkWall: Искристая изумрудная стена
-        EmeraldGemsparkWallOff: Неактивная искристая изумрудная стена
+        EmeraldGemsparkWall: Стена из искристого изумруда
+        EmeraldGemsparkWallOff: Неактивная стена из искристого изумруда
         EmeraldHook: Изумрудный крюк
         EmeraldMinecart: Изумрудная вагонетка
         EmeraldRobe: Изумрудное одеяние
@@ -4757,7 +4757,7 @@
         HallowHardenedSandWall: Стена из затвердевшего жемчужного песка
         HallowJoustingLance: Освящённое турнирное копьё
         HallowSandstone: Жемчужный песчаник
-        HallowSandstoneWall: Жемчужная песчаниковая стена
+        HallowSandstoneWall: Стена из жемчужного песчаника
         HallowedBar: Освящённый слиток
         HallowedCampfire: Освящённый костёр
         HallowedChest: Освящённый сундук
@@ -4799,7 +4799,7 @@
         Harpyfish: Рыба-гарпия
         HatRack: Вешалка для шляп
         Hay: Сено
-        HayWall: Сенная стена
+        HayWall: Стена из сена
         HeadlessHorsemanBanner: Знамя всадника без головы
         Headstone: Надгробие
         HealingPotion: Лечебное зелье
@@ -5083,8 +5083,8 @@
         KrampusBanner: Знамя Крампуса
         KrampusHornWallpaper: Обои с рогом Крампуса
         KryptonMoss: Криптоновый мох
-        KryptonMossBlock: Криптоновый моховой кирпич
-        KryptonMossBlockWall: Криптоновая моховая кирпичная стена
+        KryptonMossBlock: Кирпич с криптоновым мхом
+        KryptonMossBlockWall: Кирпичная стена с криптоновым мхом
         LacBeetleBanner: Знамя лакового жука
         LadyBug: Божья коровка
         LadyOfTheLake: Картина «Владычица озера»
@@ -5100,7 +5100,7 @@
         LargeAmber: Большой янтарь
         LargeAmethyst: Большой аметист
         LargeBambooBlock: Большой бамбук
-        LargeBambooBlockWall: Большая бамбуковая стена
+        LargeBambooBlockWall: Стена из большого бамбука
         LargeDiamond: Большой алмаз
         LargeEmerald: Большой изумруд
         LargeRuby: Большой рубин
@@ -5128,8 +5128,8 @@
         LavaFishingHook: Лавостойкий крючок
         LavaLamp: Лавовая лампа
         LavaMoss: Лавовый мох
-        LavaMossBlock: Лавовый моховой кирпич
-        LavaMossBlockWall: Лавовая моховая кирпичная стена
+        LavaMossBlock: Кирпич с лавовым мхом
+        LavaMossBlockWall: Кирпичная стена с лавовым мхом
         LavaRocket: Лавовая ракета
         LavaSkull: Магматический череп
         LavaSlimeBanner: Знамя лавового слизня
@@ -5436,7 +5436,7 @@
         MartianChandelier: Марсианская люстра
         MartianChest: Марсианский сундук
         MartianConduitPlating: Марсианская изоляционная обшивка
-        MartianConduitWall: Марсианская изоляционная стена
+        MartianConduitWall: Стена с марсианской изоляционной обшивкой
         MartianCostumeMask: Голова марсианина
         MartianCostumePants: Ноги марсианина
         MartianCostumeShirt: Туловище марсианина
@@ -6225,7 +6225,7 @@
         PoltergeistBanner: Знамя полтергейста
         Pomegranate: Гранат
         PoopBlock: Какашка
-        PoopWall: Стена из какашки
+        PoopWall: Стена из какашек
         PortableCementMixer: Переносная бетономешалка
         PortableStool: Табуретка
         PortalGun: Портальная пушка
@@ -6388,8 +6388,8 @@
         RainbowGun: Радужная пушка
         RainbowHairDye: Радужная краска для волос
         RainbowMoss: Гелиевый мох
-        RainbowMossBlock: Гелиевый моховой кирпич
-        RainbowMossBlockWall: Гелиевая моховая кирпичная стена
+        RainbowMossBlock: Кирпич с гелиевым мхом
+        RainbowMossBlockWall: Кирпичная стена с гелиевым мхом
         RainbowRod: Радужный жезл
         RainbowSlimeBanner: Знамя радужного слизня
         RainbowString: Радужная верёвочка
@@ -6566,10 +6566,10 @@
         RubblemakerSmall: Камнедел (малый)
         Ruby: Рубин
         RubyBunnyCage: Террариум с рубиновым кроликом
-        RubyEcho: Рубиновая каменная стена
+        RubyEcho: Стена из рубинового камня
         RubyGemsparkBlock: Искристый рубин
-        RubyGemsparkWall: Искристая рубиновая стена
-        RubyGemsparkWallOff: Неактивная искристая рубиновая стена
+        RubyGemsparkWall: Стена из искристого рубина
+        RubyGemsparkWallOff: Неактивная стена из искристого рубина
         RubyHook: Рубиновый крюк
         RubyMinecart: Рубиновая вагонетка
         RubyRobe: Рубиновое одеяние
@@ -6647,10 +6647,10 @@
         SantankMountItem: Игрушечный танк
         Sapphire: Сапфир
         SapphireBunnyCage: Террариум с сапфировым кроликом
-        SapphireEcho: Сапфировая каменная стена
+        SapphireEcho: Стена из сапфирового камня
         SapphireGemsparkBlock: Искристый сапфир
-        SapphireGemsparkWall: Искристая сапфировая стена
-        SapphireGemsparkWallOff: Неактивная искристая сапфировая стена
+        SapphireGemsparkWall: Стена из искристого сапфира
+        SapphireGemsparkWallOff: Неактивная стена из искристого сапфира
         SapphireHook: Сапфировый крюк
         SapphireMinecart: Сапфировая вагонетка
         SapphireRobe: Сапфировое одеяние
@@ -6933,7 +6933,7 @@
         SmokeBomb: Дымовая бомба
         Smolstar: Посох кинжалов
         SmoothSandstone: Гладкий песчаник
-        SmoothSandstoneWall: Гладкая песчаниковая стена
+        SmoothSandstoneWall: Стена из гладкого песчаника
         SmoothieofDarkness: Смузи тьмы
         Snail: Улитка
         SnailCage: Террариум с улиткой
@@ -7520,10 +7520,10 @@
         TopHat: Цилиндр
         Topaz: Топаз
         TopazBunnyCage: Террариум с топазовым кроликом
-        TopazEcho: Топазовая каменная стена
+        TopazEcho: Стена из топазового камня
         TopazGemsparkBlock: Искристый топаз
-        TopazGemsparkWall: Искристая топазовая стена
-        TopazGemsparkWallOff: Неактивная искристая топазовая стена
+        TopazGemsparkWall: Стена из искристого топаза
+        TopazGemsparkWallOff: Неактивная стена из искристого топаза
         TopazHook: Топазовый крюк
         TopazMinecart: Топазовая вагонетка
         TopazRobe: Топазовое одеяние
@@ -7676,8 +7676,8 @@
         VioletGradientDye: Фиолетовый градиентный краситель
         VioletHusk: Фиолетовый хитин
         VioletMoss: Неоновый мох
-        VioletMossBlock: Неоновый моховой кирпич
-        VioletMossBlockWall: Неоновая моховая кирпичная стена
+        VioletMossBlock: Кирпич с неоновым мхом
+        VioletMossBlockWall: Кирпичная стена с неоновым мхом
         VioletPaint: Фиолетовая краска
         VioletString: Фиолетовая верёвочка
         VioletandBlackDye: Фиолетово-чёрный краситель
@@ -7888,8 +7888,8 @@
         Wyverntail: Вивернохвост
         XenoStaff: Ксенопосох
         XenonMoss: Ксеноновый мох
-        XenonMossBlock: Ксеноновый моховой кирпич
-        XenonMossBlockWall: Ксеноновая моховая кирпичная стена
+        XenonMossBlock: Кирпич с ксеноновым мхом
+        XenonMossBlockWall: Кирпичная стена с ксеноновым мхом
         Xenopopper: Ксеновзрывник
         Yelets: Елец
         YellowAndGreenBulb: Жёлто-зелёные ёлочные игрушки

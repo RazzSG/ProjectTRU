@@ -272,7 +272,7 @@ Toggler: {
     MasoGraze: Уклонение вблизи снаряда
     MasoGrazeRing: Отображение радиуса уклонения вблизи снаряда
     SupremeFairyHeader: "{$Mods.FargowiltasSouls.Items.SupremeDeathbringerFairy.DisplayName}"
-    SlimyShieldEffect: Склизкие шары
+    SlimyShieldEffect: Всплеск слизи
     PlatformFallthroughEffect: Падение сквозь платформы
     SlimeFallEffect: Увеличенная скорость падения
     AgitatingLensInstall: Инсталляция берсерка
@@ -2281,7 +2281,7 @@ Items: {
             [i:FargowiltasSouls/AdamantiteEnchant] Скорость атаки увеличивается по мере непрерывных атак, расходующих заряд
             [i:FargowiltasSouls/OrichalcumEnchant] При наличии заряда ваши атаки также накладывают дебафф «{$Buffs.EarthPoison.DisplayName}», наносящий часть урона атаки
             [i:FargowiltasSouls/OrichalcumEnchant] Увеличивает урон от ваших дебаффов на 100%
-            [i:FargowiltasSouls/CobaltEnchant] Увеличивает высоту и скорость прыжка; удерживайте <down>, чтобы ускорить падение
+            [i:FargowiltasSouls/CobaltEnchant] Увеличивает высоту и скорость прыжка; удерживайте ВНИЗ, чтобы ускорить падение
             «Благословение Гайи озаряет вас»
             '''
         ApprenticeEffect: Огненный шар наносит врагам постепенный урон
@@ -2897,7 +2897,7 @@ Items: {
         RuminateTooltip:
             '''
             Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/SlimyShield] «{$BuffName.Slimed}», [i:FargowiltasSouls/AgitatingLens] «{$Buffs.BerserkedBuff.DisplayName}», [i:FargowiltasSouls/QueenStinger] «{$Buffs.SwarmingBuff.DisplayName}», [i:FargowiltasSouls/Deerclawps] «{$BuffName.Slow}», «{$BuffName.Frozen}» и [i:FargowiltasSouls/NecromanticBrew] «{$Buffs.BoneFractureBuff.DisplayName}»
-            Значительно увеличивает [i:FargowiltasSouls/Deerclawps] скорость рывков и [i:FargowiltasSouls/SlimyShield] скорость падения; удерживайте <down>, чтобы быстро проходить сквозь платформы
+            Значительно увеличивает [i:FargowiltasSouls/Deerclawps] скорость рывков и [i:FargowiltasSouls/SlimyShield] скорость падения; удерживайте ВНИЗ, чтобы быстро проходить сквозь платформы
             [i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые бьют врагов и накладывают на них дебафф «{$BuffName.Slimed}»
             [i:FargowiltasSouls/Deerclawps] Во время рывка вы оставляете след из кровавых шипов и получаете 20% сопротивления урону
             «Превосходство не гарантируется»
@@ -3151,7 +3151,7 @@ Items: {
             [i:FargowiltasSouls/EarthForce] Пока вы не атакуете, накапливается заряд, увеличивающий скорость атаки, регенерацию здоровья и сопротивление урону
             [i:FargowiltasSouls/EarthForce] Заряд также позволяет накладывать дебафф «{$Buffs.EarthPoison.DisplayName}»
             [i:FargowiltasSouls/EarthForce] Увеличивает урон от ваших дебаффов на 100%
-            [i:FargowiltasSouls/EarthForce] Увеличивает высоту и скорость прыжка; удерживайте <down>, чтобы ускорить падение
+            [i:FargowiltasSouls/EarthForce] Увеличивает высоту и скорость прыжка; удерживайте ВНИЗ, чтобы ускорить падение
             [i:FargowiltasSouls/TerraForce] Разряды Терры взрываются при попадании
             [i:FargowiltasSouls/TerraForce] Снижает урон от дебаффов и увеличивает размер оружия ближнего боя
             [i:FargowiltasSouls/TerraForce] Успешное парирование мгновенно увеличивает шанс критического удара на 25%; бонус сбрасывается при получении урона
@@ -4393,7 +4393,8 @@ Items: {
             '''
             Значительно ускоряет ловлю рыбы
             [i:FishingBobberGlowingStar] Увеличивает навык рыбной ловли на 10 и ещё на 10, если не экипирован поплавок
-            [i:FishingBobberGlowingStar] Поплавки светятся, если аксессуар не скрыт или находится в слоте для украшений
+            [i:FishingBobberGlowingStar] Поплавки светятся, если аксессуар экипирован и не скрыт
+            [i:FishingBobberGlowingStar] В слоте для украшений меняет только внешний вид поплавков
             «Пока твой улов — не ботинок, можешь быть счастлив»
             '''
         WizardEffect: Все удочки получают 2 дополнительных поплавка
@@ -6758,6 +6759,7 @@ ActiveSkills: {
             '''
             Накладывает на вас дебафф «{$Buffs.TwinsInstallBuff.DisplayName}», который снижает защиту на 5 и постепенно наносит урон
             Используйте умение повторно, чтобы снять дебафф
+            Пока действует дебафф «{$Buffs.SuperchargedBuff.DisplayName}», умение недоступно
             '''
     }
 
@@ -7501,7 +7503,7 @@ AdvisorEntries: {
 
     CursedCoffinEntry: {
         EntryName: "{$Mods.FargowiltasSouls.NPCs.CursedCoffin.DisplayName}"
-        DeviTip: То у них запретный артефакт, то Проклятый саркофаг... Всё пытаются нагнать жути! А как поймёшь, что можешь хоть потрогать их, хоть насквозь пройти без единой царапины, весь страх как рукой снимает. Но предупреждаю, помощник, усыпальница-то совсем ветхая. Как грохнется этот ящик об пол, так тебе на макушку и посыплются камни!
+        DeviTip: То у них запретный артефакт, то Проклятый саркофаг... Всё пытаются нагнать жути! Но предупреждаю, помощник, усыпальница-то совсем ветхая. Как грохнется этот ящик об пол, так тебе на макушку и посыплются камни!
         SummonMethod: ""
     }
 
