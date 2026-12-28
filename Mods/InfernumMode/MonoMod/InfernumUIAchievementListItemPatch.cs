@@ -6,8 +6,9 @@ using CalamityRuTranslate.Core.MonoMod;
 using InfernumMode.Content.Achievements;
 using InfernumMode.Content.UI;
 using Microsoft.Xna.Framework;
-using Mono.Cecil.Cil;
 using MonoMod.Cil;
+using MonoMod.Utils;
+using ReLogic.Graphics;
 
 namespace CalamityRuTranslate.Mods.InfernumMode.MonoMod;
 
@@ -19,18 +20,18 @@ public class DrawSelfPatch : ILPatcher
 
     public override ILContext.Manipulator PatchMethod { get; } = il =>
     {
-        ILCursor c = new ILCursor(il);
+        ILCursor cursor = new(il);
+        int descriptionIndex = -1;
+        cursor.GotoNext(
+            i => i.MatchCallvirt<DynamicSpriteFont>(nameof(DynamicSpriteFont.CreateWrappedText)),
+            i => i.MatchStloc(out descriptionIndex));
 
-        if (c.TryGotoNext(MoveType.Before, x => x.MatchLdloc(14), x => x.MatchLdloc(11), x => x.MatchLdcR4(0f)))
-        {
-            c.Index++;
-            c.Remove();
-            c.Emit(OpCodes.Ldc_I4, 119);
-            c.Emit(OpCodes.Ldc_I4, 119);
-            c.Emit(OpCodes.Ldc_I4, 119);
-            c.Emit(OpCodes.Newobj, typeof(Color).GetConstructor(new[] { typeof(int), typeof(int), typeof(int) }));
-        }
-        
+        cursor.GotoNext(MoveType.After,
+            i => i.MatchLdloc(descriptionIndex),
+            i => i.MatchLdloc(out _),
+            i => i.MatchLdloc(out int colorIndex) && il.Body.Variables[colorIndex].VariableType.Is(typeof(Color)));
+        cursor.EmitDelegate((Color _) => new Color(119, 119, 119));
+
         // Увеличиваем длину для переноса текста на новую строку
         TranslationHelper.ModifyIL(il, 20f, -30f);
     };

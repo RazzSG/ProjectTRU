@@ -10,22 +10,6 @@ using Terraria.ModLoader;
 
 namespace CalamityRuTranslate.Mods.NoxusBoss.MonoMod;
 
-public class DraedonTextPatch : ILPatcher
-{
-    public override bool AutoLoad => ModInstances.NoxusBoss != null && TRuConfig.Instance.NoxusBossLocalization && TranslationHelper.IsRussianLanguage;
-
-    public override MethodInfo ModifiedMethod => typeof(FontRegistry).FindMethod("get_DraedonText");
-
-    public override ILContext.Manipulator PatchMethod { get; } = il =>
-    {
-        ILCursor cursor = new ILCursor(il);
-        cursor.TryGotoNext(MoveType.After, i => i.MatchCall<ModType>("get_Mod"));
-        cursor.EmitPop();
-        cursor.Emit(OpCodes.Ldsfld, typeof(CalamityRuTranslate).GetField("Instance"));
-        TranslationHelper.ModifyIL(il, "Assets/Fonts/DraedonText", "Assets/Fonts/Item_Stack");
-    };
-}
-
 public class NamelessDeityTextPatch : ILPatcher
 {
     public override bool AutoLoad => ModInstances.NoxusBoss != null && TRuConfig.Instance.NoxusBossLocalization && TranslationHelper.IsRussianLanguage;

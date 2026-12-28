@@ -1146,7 +1146,7 @@ Items: {
         Calming: Умиротворяющий
         Activated: активирован
         Deactivated: деактивирован
-        CryText: "{0} клич {1} для {2}{3}"
+        CryText: "{0} клич {1} для игрока {2}{3}"
     }
 
     DeathFruit: {
@@ -2609,7 +2609,7 @@ Items: {
         Peace: Умиротворяющий
         Activated: активирован
         Deactivated: деактивирован
-        CryText2: "{0} клич {1} для {2}{3}"
+        CryText2: "{0} клич {1} для игрока {2}{3}"
     }
 
     CopperCoinBag: {

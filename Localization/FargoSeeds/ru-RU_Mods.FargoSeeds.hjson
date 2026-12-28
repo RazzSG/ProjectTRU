@@ -1,0 +1,338 @@
+﻿Configs: {
+    WorldConfig: {
+        DisplayName: Серверная конфигурация
+        HeaderToggles: Генерация биомов
+
+        EvilToggle.Label: "[i:86] Мировое зло"
+        DungeonToggle.Label: "[i:134] Темница"
+        OceanToggle.Label: "[i:2625] Океан"
+        DesertToggle.Label: "[i:276] Пустыня"
+        JungleToggle.Label: "[i:208] Джунгли"
+        IceToggle.Label: "[i:2358] Ледяной биом"
+        CavesToggle.Label: "[i:315] Пещеры"
+        MushroomToggle.Label: "[i:183] Грибные пещеры"
+        UnderworldToggle.Label: "[i:318] Преисподняя"
+        AetherToggle.Label: "[i:5340] Эфир"
+
+        HeaderExtras: Дополнительные настройки
+
+        SecondDungeon.Label: "[i:1169] Две темницы"
+        liquidReplace.Label: "[i:3031][i:4820][i:5302][i:5364] Замена всех жидкостей"
+        EarlyHardMode.Label: "[i:3335] Начало игры в хардмоде"
+        spawnLocation.Label: "[i:267] Точка появления"
+        BothEvilsSpawnSafety.Label: Защита точки появления от мирового зла
+        startingNPC.Label: "[i:267] Первые жители"
+    }
+
+    LiquidReplace: {
+        None.Label: Без замены
+        Water.Label: Вода
+        Lava.Label: Лава
+        Honey.Label: Мёд
+        Shimmer.Label: Мерцание
+        Random.Label: Перемешать
+    }
+
+    SpawnLocation: {
+        Normal.Label: Обычная
+        Ocean.Label: У океана
+        Underworld.Label: В преисподней
+        Random.Label: Случайная
+    }
+
+    StartingNPC: {
+        Guide.Label: Гид
+        PartyGirl.Label: Тусовщица
+        Merchant.Label: Торговец
+        Demolitionist.Label: Подрывник
+        PartyGroup.Label: Участники вечеринки
+        TaxCollector.Label: Налогосборщик
+        Angler.Label: Рыбак
+    }
+}
+
+WorldGenMenu: {
+    StandardSetting: Стандартные настройки мира
+    ModSetting: Настройки мира из модов
+    EmodeTag: Рекомендуется для режима Вечность!
+
+    Header: {
+        NewFeatures: Новые места
+        Overhauls: Изменения генерации
+        VanillaFeatures: Особенности Terraria
+        Experimental: Экспериментальные настройки
+    }
+
+    Next: Далее
+    Reset: Сбросить настройки раздела
+
+    FishingShacks: {
+        Label: Рыбацкие хижины
+        Tooltip: Под землёй у водоёмов появляются рыбацкие хижины.
+    }
+
+    GrandCaverns: {
+        Label: Огромные пещеры
+        Tooltip: Под землёй появляются огромные пещеры. В них удобно сражаться и собирать добычу!
+    }
+
+    Mineshafts: {
+        Label: Подземные разломы
+        Tooltip: Под землёй появляются глубокие разломы, в которые можно спуститься по верёвкам.
+    }
+
+    Graveyard: {
+        Label: Кладбище
+        Tooltip: Где-то на поверхности появляется кладбище.
+    }
+
+    BothEvils: {
+        Label: Искажение и багрянец
+        Tooltip:
+            '''
+            Искажение и багрянец появляются на противоположных сторонах мира.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    BothOres: {
+        Label: Оба набора руд
+        Tooltip:
+            '''
+            При создании мира и разрушении алтарей появляются руды из обоих наборов.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    WavyCaves: {
+        Label: Извилистые пещеры
+        Tooltip:
+            '''
+            В пещерах становится больше проходов и длинных извилистых тоннелей. Меньше копать, больше исследовать!
+            Генерация мира «The Constant»
+            '''
+    }
+
+    RemixUnderworld: {
+        Label: Пепельный лес
+        Tooltip:
+            '''
+            В центре преисподней вырастает большой пепельный лес, а обсидиановые дома смещаются к краям. Удобно для боя со Стеной плоти!
+            Генерация мира «Remix»
+            '''
+    }
+
+    PyramidEntrance: {
+        Label: Пирамида у входа
+        Tooltip: У входа в подземную пустыню всегда появляется пирамида.
+    }
+
+    OceanCaves: {
+        Label: Пещера в океане
+        Tooltip:
+            '''
+            В одном из океанов всегда появляется пещера.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    BigHives: {
+        Label: Огромные ульи
+        Tooltip:
+            '''
+            Значительно увеличивает размер пчелиных ульев.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    LivingTrees: {
+        Label: Больше живых деревьев
+        Tooltip: Увеличивает количество живых деревьев в мире.
+    }
+
+    SurfaceMushroom: {
+        Label: Грибы на поверхности
+        Tooltip: На поверхности появляется небольшая грибная пустошь.
+    }
+
+    SurfaceMarble: {
+        Label: Мрамор на поверхности
+        Tooltip:
+            '''
+            На поверхности или чуть ниже появляются участки мрамора со статуями.
+            Генерация мира «The Constant»
+            '''
+    }
+
+    SurfaceSpiders: {
+        Label: Пауки на поверхности
+        Tooltip:
+            '''
+            На поверхности появляются небольшие паучьи гнёзда.
+            Генерация мира «The Constant»
+            '''
+    }
+
+    HugeTemple: {
+        Label: Огромный храм джунглей
+        Tooltip: Значительно увеличивает размер храма джунглей.
+    }
+
+    SecondShimmer: {
+        Label: Второе озеро мерцания
+        Tooltip: На другой стороне мира появляется ещё одно озеро мерцания.
+    }
+
+    CaveMultiplier: {
+        Label: Пещеры
+        Tooltip: Умножает количество пещер в мире на выбранное число.
+    }
+
+    TreeMultiplier: {
+        Label: Деревья
+        Tooltip: Умножает количество деревьев в мире на выбранное число.
+    }
+
+    MarbleMultiplier: {
+        Label: Мраморные пещеры
+        Tooltip: Умножает количество мраморных пещер в мире на выбранное число.
+    }
+
+    GraniteMultiplier: {
+        Label: Гранитные пещеры
+        Tooltip: Умножает количество гранитных пещер в мире на выбранное число.
+    }
+
+    SpiderMultiplier: {
+        Label: Паучьи пещеры
+        Tooltip: Умножает количество паучьих пещер в мире на выбранное число.
+    }
+
+    HiveMultiplier: {
+        Label: Пчелиные ульи
+        Tooltip: Умножает количество пчелиных ульев в мире на выбранное число.
+    }
+
+    OreMultiplier: {
+        Label: Руды
+        Tooltip: Умножает количество обычных руд в мире на выбранное число.
+    }
+
+    GemMultiplier: {
+        Label: Самоцветы
+        Tooltip: Умножает количество самоцветов в мире на выбранное число.
+    }
+
+    ChestMultiplier: {
+        Label: Сундуки
+        Tooltip: Умножает количество сундуков в мире на выбранное число.
+    }
+
+    PotMultiplier: {
+        Label: Горшки
+        Tooltip: Умножает количество горшков в мире на выбранное число.
+    }
+
+    LifeCrystalMultiplier: {
+        Label: Кристаллы жизни
+        Tooltip: Умножает количество кристаллов жизни в мире на выбранное число.
+    }
+
+    StatueMultiplier: {
+        Label: Статуи
+        Tooltip: Умножает количество статуй в мире на выбранное число.
+    }
+
+    TrapMultiplier: {
+        Label: Ловушки
+        Tooltip: Умножает количество ловушек в мире на выбранное число.
+    }
+
+    SurfaceTemple: {
+        Label: Храм на поверхности
+        Tooltip:
+            '''
+            Храм джунглей переносится на поверхность.
+            Генерация мира «Remix»
+            '''
+    }
+
+    EvilSurface: {
+        Label: Заражённая поверхность
+        Tooltip:
+            '''
+            Вся поверхность мира покрывается искажением или багрянцем.
+            Генерация мира «Remix»
+            '''
+    }
+
+    NoTraps: {
+        Label: «Никаких» ловушек
+        Tooltip:
+            '''
+            Значительно увеличивает количество ловушек в мире.
+            Генерация мира «No Traps»
+            '''
+    }
+
+    MushroomLayer: {
+        Label: Слой грибных пещер
+        Tooltip:
+            '''
+            Над преисподней появляется слой грибных пещер.
+            Генерация мира «Remix»
+            '''
+    }
+
+    RainbowCabins: {
+        Label: Радужные хижины
+        Tooltip:
+            '''
+            Подземные хижины раскрашиваются во все цвета радуги или строятся из радужных кирпичей.
+            Генерация мира «CelebrationMK10»
+            '''
+    }
+
+    PaintEverything: {
+        Label: Раскрасить всё
+        Tooltip:
+            '''
+            Раскрашивает весь мир.
+            Генерация мира «CelebrationMK10»
+            '''
+    }
+
+    MahoganyTrees: {
+        Label: Живые красные деревья
+        Tooltip:
+            '''
+            Живые красные деревья могут расти по всему слою пещер.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    UndergroundDungeon: {
+        Label: Подземная темница
+        Tooltip:
+            '''
+            Вход в темницу скрыт в стволе засохшего живого дерева.
+            Генерация мира «Drunk»
+            '''
+    }
+
+    MarbleGraniteSwapped: {
+        Label: Мрамор и гранит
+        Tooltip:
+            '''
+            Мраморные и гранитные пещеры меняются местами и принимают форму друг друга.
+            Генерация мира «Drunk»
+            '''
+    }
+}
+
+WorldGenMessages: {
+    Mineshafts: Спуск верёвок в заброшенные шахты...
+    FishingShacks: Сокрытие рыбных мест...
+    GrandCaverns: Генерация огромных пещер...
+    Graveyard: Погребение усопших...
+}

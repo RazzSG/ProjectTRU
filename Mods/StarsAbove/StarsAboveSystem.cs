@@ -11,6 +11,7 @@ using StarsAbove.Systems;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Core;
 using Terraria.UI;
@@ -40,6 +41,12 @@ public partial class StarsAboveSystem : ModSystem
         return ModInstances.StarsAbove != null && TRuConfig.Instance.StarsAboveLocalization && TranslationHelper.IsRussianLanguage;
     }
     
+    public override void Load()
+    {
+        Language.GetOrRegister("Mods.StarsAbove.BuffDescription.DarkAuraBuff");
+        Language.GetOrRegister("Mods.StarsAbove.BuffDescription.PowerStrikeBuff");
+    }
+
     public override void PostSetupContent()
     {
         if (Main.dedServ)
@@ -49,6 +56,12 @@ public partial class StarsAboveSystem : ModSystem
         StarsAboveUI ui = ModContent.GetInstance<StarsAboveUI>();
         if (ui.GetMemberValue<UIState>("StellarNovaUI") is UIState stellarNova)
             SetupStellarNovaUI(stellarNova);
+
+        UIText starfarerText = ui.GetMemberValue<UIState>("StarfarerText")?.GetMemberValue<UIText>("text");
+        starfarerText?.SetText(starfarerText.Text, 1.05f, false);
+
+        UIText vnText = ui.GetMemberValue<UIState>("VN")?.GetMemberValue<UIText>("text");
+        vnText?.SetText(vnText.Text, 1.05f, false);
         
         UIElement tsukiyomi = ui.GetMemberValue<UIState>("CutsceneUI")?.GetMemberValue<UIElement>("_tsukiCutsceneVideo");
         tsukiyomi?.GetType().FindProperty("StartSound")?.SetValue(tsukiyomi, null);

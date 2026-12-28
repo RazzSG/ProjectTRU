@@ -8,6 +8,7 @@ public static class ModInstances
     public static Mod Thorium => ModLoader.TryGetMod("ThoriumMod", out Mod thorium) ? thorium : null;
     public static Mod Fargowiltas => ModLoader.TryGetMod("Fargowiltas", out Mod fargowiltas) ? fargowiltas : null;
     public static Mod FargowiltasSouls => ModLoader.TryGetMod("FargowiltasSouls", out Mod fargowiltasSouls) ? fargowiltasSouls : null;
+    public static Mod FargoSeeds => ModLoader.TryGetMod("FargoSeeds", out Mod fargoSeeds) ? fargoSeeds : null;
     public static Mod Redemption => ModLoader.TryGetMod("Redemption", out Mod redemption) ? redemption : null;
     public static Mod StarsAbove => ModLoader.TryGetMod("StarsAbove", out Mod starsAbove) ? starsAbove : null;
     public static Mod Wikithis => ModLoader.TryGetMod("Wikithis", out Mod wikithis) ? wikithis : null;

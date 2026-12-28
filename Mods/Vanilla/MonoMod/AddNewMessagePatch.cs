@@ -34,13 +34,19 @@ public class AddNewMessagePatch : ILoadable
         if (text.Contains("A new item has been unlocked in"))
         {
             text = text.Replace("A new item has been unlocked in", "В магазине НИПа");
-            text = text.Replace("'s shop!", "появился новый предмет!");
+            text = text.Replace("Deviantt", "Девиантт");
+            text = text.Replace("Abominationn", "Мерзостть");
+            text = text.Replace("'s shop!", " появился новый предмет!");
         }
         
         text = text.Replace("Battle Cry activated for", "Боевой клич активирован для игрока");
         text = text.Replace("Battle Cry deactivated for", "Боевой клич деактивирован для игрока");
         text = text.Replace("Calming Cry activated for", "Умиротворяющий клич активирован для игрока");
         text = text.Replace("Calming Cry deactivated for", "Умиротворяющий клич деактивирован для игрока");
+        text = text.Replace("War Cry activated for", "Боевой клич активирован для игрока");
+        text = text.Replace("War Cry deactivated for", "Боевой клич деактивирован для игрока");
+        text = text.Replace("Peace Cry activated for", "Умиротворяющий клич активирован для игрока");
+        text = text.Replace("Peace Cry deactivated for", "Умиротворяющий клич деактивирован для игрока");
 
         // StarsAbove
         text = text.Replace("was obliterated!", "был стёрт с лица земли!");
@@ -72,10 +78,10 @@ public class AddNewMessagePatch : ILoadable
             "Spawn point set!" => "Точка воскрешения задана!",
             
             // Fargo
-            "Journey mode is now enabled!" => "Мир переключён в режим Путешествия!",
-            "Normal mode is now enabled!" => "Мир переключён в обычный режим!",
-            "Expert mode is now enabled!" => "Мир переключён в режим Эксперта!",
-            "Master mode is now enabled!" => "Мир переключён в режим Мастера!",
+            "Journey mode is now enabled!" => "Включён режим Путешествие!",
+            "Normal mode is now enabled!" => "Включён режим Классика!",
+            "Expert mode is now enabled!" => "Включён режим Эксперт!",
+            "Master mode is now enabled!" => "Включён режим Мастер!",
             "The invaders have left!" => "Вторженцы отступают!",
             "The Pumpkin Moon is lowering..." => "Тыквенная луна заходит за горизонт...",
             "The Frost Moon is lowering..." => "Морозная луна заходит за горизонт...",
@@ -88,9 +94,8 @@ public class AddNewMessagePatch : ILoadable
             "The rain has ended!" => "Дождь прекратился!",
             "The wind begins howling." => "Поднимается сильный ветер.",
             "A sandstorm has begun." => "Началась песчаная буря.",
-            "Lantern Night rate increased!" => "Шанс на ночь фонарей увеличен!",
-            "Lantern Night rate restored to default." => "Шанс на ночь фонарей возвращён к изначальному.",
-            "The Celestial Pillars have awoken!" => "Неземные башни пробудились!",
+            "Lantern Night rate increased!" => "Шанс наступления ночи фонарей увеличен!",
+            "Lantern Night rate restored to default." => "Шанс наступления ночи фонарей возвращён к исходному значению.",
             "Rain clouds cover the sky." => "Дождевые тучи затягивают небо.",
             
             // Redemption

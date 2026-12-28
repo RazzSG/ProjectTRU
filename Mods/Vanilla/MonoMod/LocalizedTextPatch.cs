@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.MonoMod;
+using Terraria;
 using Terraria.Localization;
 
 namespace CalamityRuTranslate.Mods.Vanilla.MonoMod;
@@ -21,6 +22,13 @@ public class LocalizedTextPatch : OnPatcher
 
     private string Translation(Func<LocalizedText, object[], string> orig, LocalizedText self, params object[] args)
     {
+        if (self.Key == "Game.Time" && args is [string])
+        {
+            TimeSpan start = Main.dayTime ? new TimeSpan(4, 30, 0) : new TimeSpan(19, 30, 0);
+            TimeSpan time = start + TimeSpan.FromSeconds(Main.time);
+            args = [$"{time.Hours}:{time.Minutes:00}"];
+        }
+
         string value = self.Value;
         bool hasReplacements = value.Contains("{r");
         bool hasPlurals = value.Contains("{^");

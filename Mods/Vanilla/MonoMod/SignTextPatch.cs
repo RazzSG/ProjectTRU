@@ -8,13 +8,16 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace CalamityRuTranslate.Mods.Redemption.MonoMod;
+namespace CalamityRuTranslate.Mods.Vanilla.MonoMod;
 
 public class SignTextPatch : ILoadable
 {
+    private static bool FargoSeedsEnabled => ModInstances.FargoSeeds != null;
+    private static bool RedemptionEnabled => ModInstances.Redemption != null && TRuConfig.Instance.RedemptionLocalization;
+
     public bool IsLoadingEnabled(Mod mod)
     {
-        return ModInstances.Redemption != null && TRuConfig.Instance.RedemptionLocalization && TranslationHelper.IsRussianLanguage;
+        return TranslationHelper.IsRussianLanguage && (FargoSeedsEnabled || RedemptionEnabled);
     }
 
     public void Load(Mod mod)
@@ -46,6 +49,12 @@ public class SignTextPatch : ILoadable
 
         return text switch
         {
+            // Fargo's Best of Both Worlds
+            "-- Gravedigger's Station --" when FargoSeedsEnabled => "-- Домик могильщика --",
+            "-- John Doe --\n\n???? - 2007" when FargoSeedsEnabled => "-- Джон Доу --\n\n???? - 2007",
+
+            // Mod of Redemption
+            _ when !RedemptionEnabled => text,
             "\"This bastion is protected under Noza, Tamer of Evil!\nMass refurnishing due for our arrival.\nNO TOUCHING THIS PLACE, GOT IT!?\"\n - Kindest Regards, Noza ♥♥" => "«Бастион охраняет Ноза, Укротительница зла!\nК нашему приезду тут сменят всю обстановку.\nНИЧЕГО ЗДЕСЬ НЕ ТРОГАТЬ, ЯСНО?!»\n — С наилучшими пожеланиями, Ноза ♥♥",
             "\"This dumb tomb for those 'Obsidian Watchers' will be a good place for a LIVE MUSICAL BAND!\"\n - Noza ♥" => "«А в дурацкой гробнице этих „Обсидиановых наблюдателей“ пусть ГРУППА ИГРАЕТ ВЖИВУЮ!»\n — Ноза ♥",
             "\"A perfect fit for me, the Tamer of Evil!\nNOBODY ELSE MAY SIT ON THIS THRONE!\"\n - Noza ♥" => "«В самый раз для меня, Укротительницы зла!\nНА ЭТОМ ТРОНЕ МОГУ СИДЕТЬ ТОЛЬКО Я!»\n — Ноза ♥",

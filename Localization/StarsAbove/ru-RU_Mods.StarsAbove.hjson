@@ -14087,16 +14087,7 @@ Buffs: {
         Description: Невозможно активировать кипящую кровь
     }
 
-    PowerStrikeBuff: {
-        DisplayName: Силовой удар
-        Description:
-            '''
-            {0}/5 стаков
-            Урон увеличен на {1}%
-            Защита увеличена на {2}
-            «Чувствуешь рёв этой бензопилы?»
-            '''
-    }
+    PowerStrikeBuff.DisplayName: Силовой удар
 
     BloodOfTheDragon: {
         DisplayName: Кровь дракона
@@ -15841,10 +15832,7 @@ Buffs: {
         Description: Клеймённый на смерть
     }
 
-    DarkAura: {
-        DisplayName: Тёмная аура
-        Description: ""
-    }
+    DarkAura.DisplayName: Тёмная аура
 
     DeifiedBuff: {
         DisplayName: Обожествление
@@ -15884,8 +15872,6 @@ Buffs: {
         DisplayName: Истощение маны
         Description: Весь урон снижен на {0}%
     }
-
-    DarkAuraBuff.Description: "{^0:Была;Были;Было} {^0:пожертвована;пожертвованы;пожертвовано} {0} {^0:жертва;жертвы;жертв}"
 
     SpectrumAbsorption: {
         DisplayName: Преломляющее поглощение
@@ -16790,6 +16776,18 @@ Buffs: {
         DisplayName: Чёрная убийца
         Description: Приносит неудачу?
     }
+}
+
+BuffDescription: {
+    DarkAuraBuff: "{^0:Была;Были;Было} {^0:пожертвована;пожертвованы;пожертвовано} {0} {^0:жертва;жертвы;жертв}"
+
+    PowerStrikeBuff:
+        '''
+        {0}/5 стаков
+        Урон увеличен на {1}%
+        Защита увеличена на {2}
+        «Чувствуешь рёв этой бензопилы?»
+        '''
 }
 
 Bestiary: {
