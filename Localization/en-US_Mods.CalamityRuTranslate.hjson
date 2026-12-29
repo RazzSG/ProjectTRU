@@ -109,7 +109,7 @@ Configs: {
         
         VanillaLocalization: {
             Label: Terraria
-            Tooltip: Включает русский перевод Terraria от Project tRU.
+            Tooltip: Включает русский перевод Террарии от Project tRU.
         }
     }
 }

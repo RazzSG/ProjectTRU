@@ -1,41 +1,36 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using CalamityRuTranslate.Common;
 using CalamityRuTranslate.Common.Utilities;
 using CalamityRuTranslate.Core.Config;
 using CalamityRuTranslate.Core.MonoMod;
+using MonoMod.Cil;
 using Redemption.UI.ChatUI;
 
 namespace CalamityRuTranslate.Mods.Redemption.MonoMod;
 
-public class ChatUIPatch : OnPatcher
+public class ChatUIPatch : ILPatcher
 {
     public override bool AutoLoad => ModInstances.Redemption != null && TRuConfig.Instance.RedemptionLocalization && TranslationHelper.IsRussianLanguage;
 
-    public override MethodInfo ModifiedMethod => typeof(ChatUI).FindMethod(nameof(ChatUI.Add));
+    public override MethodBase ModifiedMethod => typeof(Dialogue).GetConstructors().Single();
 
-    public override Delegate Delegate => Translation;
-
-    private static void Translation(Action<IDialogue> orig, IDialogue entry)
+    public override ILContext.Manipulator PatchMethod { get; } = il =>
     {
-        if (entry is DialogueChain chain)
-        {
-            foreach (Dialogue part in chain.Dialogue)
-                Translate(part);
-        }
-        else if (entry is Dialogue dialogue)
-            Translate(dialogue);
+        ILCursor cursor = new(il);
+        cursor.GotoNext(MoveType.AfterLabel, i => i.MatchStfld<Dialogue>(nameof(Dialogue.text)));
+        cursor.EmitDelegate(Translate);
+    };
 
-        orig(entry);
-    }
-
-    private static void Translate(Dialogue dialogue)
+    private static string Translate(string text)
     {
         const string mopLine = "[0.3] Darn mops hittin' my noggin!";
-        bool hitByMop = dialogue.text.EndsWith(mopLine, StringComparison.Ordinal);
-        string text = hitByMop ? dialogue.text[..^mopLine.Length] : dialogue.text;
+        bool hitByMop = text.EndsWith(mopLine, StringComparison.Ordinal);
+        if (hitByMop)
+            text = text[..^mopLine.Length];
 
-        dialogue.text = text switch
+        text = text switch
         {
             "Oru'takh!" => "Ору'такх!",
             "Eye beam!" => "Лазер!",
@@ -59,7 +54,6 @@ public class ChatUIPatch : OnPatcher
             _ => text
         };
 
-        if (hitByMop)
-            dialogue.text += "[0.3] Чёртовы швабры бьют по голове!";
+        return hitByMop ? text + "[0.3] Чёртовы швабры бьют по голове!" : text;
     }
 }
