@@ -1,0 +1,5 @@
+Items: {
+    JungleEnchant.VanityTooltip: "{$LegacyTooltip.1}"
+    ChlorophyteEnchant.VanityTooltip: "{$LegacyTooltip.1}"
+    NatureForce.VanityTooltip: "{$LegacyTooltip.1}"
+}
