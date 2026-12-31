@@ -879,7 +879,11 @@ Buffs: {
 
     LowGroundBuff: {
         DisplayName: Низина
-        Description: Нельзя использовать крюки и летающих ездовых питомцев, а также стоять на платформах или на поверхности жидкостей
+        Description:
+            '''
+            Крюком можно зацепиться только за блоки ниже вас
+            Нельзя использовать летающих ездовых питомцев, стоять на платформах и ходить по поверхности жидкостей
+            '''
     }
 
     LowGroundEridanusBuff: {
@@ -2223,7 +2227,7 @@ Items: {
         Tooltip:
             '''
             Каждое убийство врага засчитывается дважды при заполнении бестиария и получении знамён
-            Чем полнее ваш бестиарий, тем больше скидка у продавцов
+            Чем полнее ваш бестиарий, тем больше скидка на покупки за монеты
             Текущая скидка: {0}% (действует и в инвентаре, и в слотах для украшений)
             «Магазинщики ненавидят этот трюк»
             '''
@@ -2383,7 +2387,7 @@ Items: {
             [i:FargowiltasSouls/PearlwoodEnchant] В это время буря листьев срабатывает в 4 раза чаще
             [i:FargowiltasSouls/RichMahoganyEnchant] Все крюки вылетают, притягивают и возвращаются вдвое быстрее
             [i:FargowiltasSouls/WoodEnchant] Ускоряет заполнение бестиария и получение знамён за убийства врагов
-            [i:FargowiltasSouls/WoodEnchant] Чем полнее ваш бестиарий, тем больше скидка у продавцов
+            [i:FargowiltasSouls/WoodEnchant] Чем полнее ваш бестиарий, тем больше скидка на покупки за монеты
             [i:FargowiltasSouls/WoodEnchant] Скидка действует, пока предмет находится в инвентаре или в слотах для украшений
             «Пахнет столярным клеем»
             '''
@@ -2779,7 +2783,7 @@ Items: {
         DisplayName: Жало королевы
         Tooltip:
             '''
-            Даёт невосприимчивость к дебаффу «{$Buffs.SwarmingBuff.DisplayName}»
+            Даёт невосприимчивость к дебаффам «{$Buffs.SwarmingBuff.DisplayName}» и «{$Buffs.BeeDamageBuff.DisplayName}»
             Бафф «{$BuffName.Honey}» увеличивает пробивание брони на 7
             Пчёлы и слабые шершни становятся дружелюбными
             «Источает тошнотворно-сладкий аромат»
@@ -2908,7 +2912,9 @@ Items: {
             '''
         RuminateTooltip:
             '''
-            Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/SlimyShield] «{$BuffName.Slimed}», [i:FargowiltasSouls/AgitatingLens] «{$Buffs.BerserkedBuff.DisplayName}», [i:FargowiltasSouls/QueenStinger] «{$Buffs.SwarmingBuff.DisplayName}», [i:FargowiltasSouls/Deerclawps] «{$BuffName.Slow}», «{$BuffName.Frozen}» и [i:FargowiltasSouls/NecromanticBrew] «{$Buffs.BoneFractureBuff.DisplayName}»
+            Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/SlimyShield] «{$BuffName.Slimed}» и [i:FargowiltasSouls/AgitatingLens] «{$Buffs.BerserkedBuff.DisplayName}»
+            [i:FargowiltasSouls/QueenStinger] Даёт невосприимчивость к дебаффам «{$Buffs.SwarmingBuff.DisplayName}» и «{$Buffs.BeeDamageBuff.DisplayName}»
+            Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/Deerclawps] «{$BuffName.Slow}», «{$BuffName.Frozen}» и [i:FargowiltasSouls/NecromanticBrew] «{$Buffs.BoneFractureBuff.DisplayName}»
             Значительно увеличивает [i:FargowiltasSouls/Deerclawps] скорость рывков и [i:FargowiltasSouls/SlimyShield] скорость падения; удерживайте ВНИЗ, чтобы быстро проходить сквозь платформы
             [i:FargowiltasSouls/NecromanticBrew][i:FargowiltasSouls/SlimyShield] Призывает руки Скелетрона, которые бьют врагов и накладывают на них дебафф «{$BuffName.Slimed}»
             [i:FargowiltasSouls/Deerclawps] Во время рывка вы оставляете след из кровавых шипов и получаете 20% сопротивления урону
@@ -3170,7 +3176,7 @@ Items: {
             [i:FargowiltasSouls/TerraForce] Увеличивает радиус подбора предметов, а подобранные предметы дают сопротивление урону
             [i:FargowiltasSouls/TimberForce] Подбор звёзд маны и других бонусов даёт дополнительный шанс нанести критический удар в случае неудачи
             [i:FargowiltasSouls/TimberForce] При этом разряды Терры усиливаются и снижают защиту врагов
-            [i:FargowiltasSouls/TimberForce] Улучшает крюки, ускоряет заполнение бестиария и даёт скидку у продавцов
+            [i:FargowiltasSouls/TimberForce] Улучшает крюки, ускоряет заполнение бестиария и даёт скидку на покупки за монеты
             [i:FargowiltasSouls/TimberForce] При попадании ваши атаки иногда создают звёзды маны
             «Истинный мастер Террарии»
             '''
@@ -4881,7 +4887,7 @@ Items: {
             '''
             Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/IceQueensTiara] «{$BuffName.Frozen}», [i:FargowiltasSouls/SaucerControlConsole] «{$BuffName.VortexDebuff}» и «{$Buffs.UnstableBuff.DisplayName}»
             [i:FargowiltasSouls/BetsysHeart] Даёт невосприимчивость к дебаффам «{$BuffName.OgreSpit}», «{$BuffName.WitheredWeapon}» и «{$BuffName.WitheredArmor}»
-            [i:FargowiltasSouls/MutantAntibodies] Даёт невосприимчивость к дебаффу «{$Buffs.OceanicMaulBuff.DisplayName}» и дебаффам от воды
+            [i:FargowiltasSouls/MutantAntibodies] Даёт невосприимчивость к дебаффу «{$Buffs.OceanicMaulBuff.DisplayName}»
             Даёт невосприимчивость к дебаффам [i:FargowiltasSouls/PrecisionSeal] «{$Buffs.SmiteBuff.DisplayName}» и [i:FargowiltasSouls/ChaliceofTheMoon] «{$Buffs.CurseoftheMoonBuff.DisplayName}»
             Увеличивает [i:FargowiltasSouls/MutantAntibodies] урон и [i:FargowiltasSouls/PumpkingsCape] шанс критического удара на 8%, а также [i:FargowiltasSouls/IceQueensTiara] сопротивление урону на 5%
             [i:FargowiltasSouls/ChaliceofTheMoon] Даёт большинство обычных баффов от зелий, даже если предмет находится в инвентаре или в слотах для украшений
@@ -6952,6 +6958,16 @@ Configs: {
         BossBarVisualStyle: {
             Label: Стиль шкалы здоровья боссов
             Tooltip: Задаёт внешний вид шкалы здоровья боссов этого мода.
+        }
+
+        NoCopyright: {
+            Label: Режим для стримеров
+            Tooltip:
+                '''
+                Заменяет временные темы Мутанта и чемпионов иномирной музыкой из Террарии.
+                Это поможет избежать претензий правообладателей.
+                В одном из будущих обновлений у Мутанта появится собственная тема!
+                '''
         }
 
         ParticleLimit: {
